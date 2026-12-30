@@ -30,8 +30,8 @@ This starts the site and a small local API server on port 3101. That server load
 | Top-bar tabs, academy sidebar and which pages are locked | `src/components/layout/nav.js` |
 | Wording that shows even if the database is down | `src/data/staticContent.js` |
 | Optional analytics and marketing scripts, loaded only after Accept | `src/context/CookieContext.jsx` |
-| Colours (Burgundy #660033 and Warm Ivory #FAF7F2 only) | `src/index.css` |
-| Tab photos (StockSnap, CC0, turned into burgundy duotones) | `public/tabs/` |
+| Colours (Navy #0B1F4B and White #FFFFFF only) | `src/index.css` |
+| Tab photos (StockSnap, CC0, turned into navy duotones) | `public/tabs/` |
 
 The connection string is only read on the server. Nothing under `src/` touches the database directly.
 

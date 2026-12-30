@@ -66,17 +66,17 @@ function MarketSessions() {
             <li key={s.city}>
               <div className="flex items-center justify-between gap-2 text-sm">
                 <span className="flex items-center gap-2 font-semibold">
-                  <span className={`size-2 rounded-full ${open ? 'bg-[var(--burgundy)]' : 'bg-[var(--line)]'}`} aria-hidden="true" />
+                  <span className={`size-2 rounded-full ${open ? 'bg-[var(--navy)]' : 'bg-[var(--line)]'}`} aria-hidden="true" />
                   {t(s.city)}
                   <span className="font-normal text-muted" dir="ltr">{localHour(s.open)} – {localHour(s.close)}</span>
                 </span>
-                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${open ? 'bg-[var(--burgundy)] text-[var(--ivory)]' : 'border border-line text-muted'}`}>
+                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${open ? 'bg-[var(--navy)] text-[var(--white)]' : 'border border-line text-muted'}`}>
                   {open ? t('Open') : t('Closed')}
                 </span>
               </div>
               <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--bg-2)]" aria-hidden="true" dir="ltr">
-                <span className="absolute inset-y-0 rounded-full bg-[var(--burgundy)]/70" style={{ left: `${start}%`, width: `${Math.min(length, 100 - start)}%` }} />
-                {start + length > 100 && <span className="absolute inset-y-0 left-0 rounded-full bg-[var(--burgundy)]/70" style={{ width: `${start + length - 100}%` }} />}
+                <span className="absolute inset-y-0 rounded-full bg-[var(--navy)]/70" style={{ left: `${start}%`, width: `${Math.min(length, 100 - start)}%` }} />
+                {start + length > 100 && <span className="absolute inset-y-0 left-0 rounded-full bg-[var(--navy)]/70" style={{ width: `${start + length - 100}%` }} />}
                 <span className="absolute inset-y-[-2px] w-0.5 bg-[var(--ink)]" style={{ left: `${(h / 24) * 100}%` }} />
               </div>
             </li>
@@ -94,8 +94,8 @@ function Ring({ percent, label }) {
   return (
     <div className="relative grid size-28 shrink-0 place-items-center">
       <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden="true">
-        <circle cx="50" cy="50" r={r} fill="none" stroke="rgb(250 247 242 / 0.2)" strokeWidth="8" />
-        <circle cx="50" cy="50" r={r} fill="none" stroke="var(--ivory)" strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - percent / 100)} style={{ transition: 'stroke-dashoffset 0.8s ease' }} />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="rgb(255 255 255 / 0.2)" strokeWidth="8" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="var(--white)" strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - percent / 100)} style={{ transition: 'stroke-dashoffset 0.8s ease' }} />
       </svg>
       <span className="text-center">
         <b className="block font-display text-2xl">{percent}%</b>
@@ -134,18 +134,18 @@ export default function Dashboard() {
 
   return (
     <div className="pt-6 pb-10">
-      <Reveal className="relative overflow-hidden rounded-[2rem] bg-[var(--burgundy)] p-6 text-[var(--ivory)] md:p-8">
-        <div className="pointer-events-none absolute -end-20 -bottom-24 size-72 rounded-full bg-[var(--ivory)]/6 blur-2xl" aria-hidden="true" />
+      <Reveal className="relative overflow-hidden rounded-[2rem] bg-[var(--navy)] p-6 text-[var(--white)] md:p-8">
+        <div className="pointer-events-none absolute -end-20 -bottom-24 size-72 rounded-full bg-[var(--white)]/6 blur-2xl" aria-hidden="true" />
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div>
             <h1 className="text-3xl font-semibold md:text-4xl">{t('Hello, {name}', { name: first })} 👋</h1>
-            <p className="mt-2 text-[var(--ivory)]/85">{t('Keep going on your journey.')}</p>
+            <p className="mt-2 text-[var(--white)]/85">{t('Keep going on your journey.')}</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link to="/learning" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--ivory)] px-5 text-sm font-semibold text-[var(--burgundy)]">
+              <Link to="/learning" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--white)] px-5 text-sm font-semibold text-[var(--navy)]">
                 {t('Continue learning')}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              <Link to="/how2sell" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--ivory)]/40 px-5 text-sm font-semibold">
+              <Link to="/how2sell" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--white)]/40 px-5 text-sm font-semibold">
                 <Megaphone className="size-4" aria-hidden="true" />
                 {t('How2Sell course')}
               </Link>

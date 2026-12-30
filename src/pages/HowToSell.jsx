@@ -49,7 +49,7 @@ function Module({ module, index, open, onOpen, done, onToggle }) {
           className="flex w-full items-center gap-4 p-5 text-start md:p-6"
         >
           <span
-            className={`grid size-11 shrink-0 place-items-center rounded-2xl font-display text-lg font-semibold ${done ? 'bg-[var(--burgundy)] text-[var(--ivory)]' : 'bg-blue/10 text-blue'}`}
+            className={`grid size-11 shrink-0 place-items-center rounded-2xl font-display text-lg font-semibold ${done ? 'bg-[var(--navy)] text-[var(--white)]' : 'bg-blue/10 text-blue'}`}
             aria-hidden="true"
           >
             {done ? <Check className="size-5" strokeWidth={3} /> : index + 1}
@@ -80,7 +80,7 @@ function Module({ module, index, open, onOpen, done, onToggle }) {
               <ul className="mt-4 grid gap-2.5">
                 {module.points.map((p) => (
                   <li key={p} className="flex items-start gap-2.5 text-sm leading-relaxed">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--burgundy)]" aria-hidden="true" />
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--navy)]" aria-hidden="true" />
                     {t(p)}
                   </li>
                 ))}
@@ -129,12 +129,12 @@ export default function HowToSell() {
         <div>
           <Reveal className="relative overflow-hidden rounded-[2rem]">
             <SwapImage images={tab.images} className="aspect-[21/9] w-full" />
-            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#33001a]/85 to-transparent p-5 md:p-7">
-              <div className="w-full text-[var(--ivory)]">
+            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#06122e]/85 to-transparent p-5 md:p-7">
+              <div className="w-full text-[var(--white)]">
                 <p className="text-sm font-semibold">{t('Your progress')}</p>
                 <div className="mt-2 flex items-center gap-3">
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--ivory)]/25" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={t('Your progress')}>
-                    <div className="h-full rounded-full bg-[var(--ivory)] transition-all" style={{ width: `${percent}%` }} />
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--white)]/25" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={t('Your progress')}>
+                    <div className="h-full rounded-full bg-[var(--white)] transition-all" style={{ width: `${percent}%` }} />
                   </div>
                   <span className="text-sm font-semibold">{t('{done} of {n}', { done: done.size, n: modules.length })}</span>
                 </div>

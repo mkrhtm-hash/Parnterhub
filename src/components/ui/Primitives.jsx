@@ -19,7 +19,7 @@ export function Reveal({ children, delay = 0, className = '', as = 'div' }) {
 }
 
 // Plain-string eyebrows, titles and intros are translated here, so pages can pass English.
-export function SectionHeading({ eyebrow, title, intro, align = 'left', as: Heading = 'h2', className = '' }) {
+export function SectionHeading({ eyebrow, title, intro, align = 'center', as: Heading = 'h2', className = '' }) {
   const centered = align === 'center';
   const t = useT();
   const tx = (v) => (typeof v === 'string' ? t(v) : v);

@@ -49,7 +49,7 @@ export function TabPopup({ tab, onClose }) {
 
   return (
     <motion.div className="fixed inset-0 z-[70] grid place-items-center p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <button type="button" aria-label={t('Close')} onClick={onClose} className="absolute inset-0 bg-[#33001a]/60 backdrop-blur-sm" />
+      <button type="button" aria-label={t('Close')} onClick={onClose} className="absolute inset-0 bg-[#06122e]/60 backdrop-blur-sm" />
       <motion.div
         role="dialog"
         aria-modal="true"
@@ -58,7 +58,7 @@ export function TabPopup({ tab, onClose }) {
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.85, opacity: 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-        className="relative max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-[2rem] border border-line bg-[var(--ivory)] text-ink shadow-2xl"
+        className="relative max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-[2rem] border border-line bg-[var(--white)] text-ink shadow-2xl"
       >
         <SwapImage images={tab.images} className="aspect-[16/9] w-full" />
         <button
@@ -66,7 +66,7 @@ export function TabPopup({ tab, onClose }) {
           type="button"
           onClick={onClose}
           aria-label={t('Close')}
-          className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-[var(--ivory)] text-[var(--burgundy)] shadow"
+          className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-[var(--white)] text-[var(--navy)] shadow"
         >
           <X className="size-5" aria-hidden="true" />
         </button>
@@ -77,7 +77,7 @@ export function TabPopup({ tab, onClose }) {
           <ul className="mt-4 grid gap-1.5 text-sm">
             {tab.points.map((p) => (
               <li key={p} className="flex items-start gap-2">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--burgundy)]" aria-hidden="true" />
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--navy)]" aria-hidden="true" />
                 {t(p)}
               </li>
             ))}

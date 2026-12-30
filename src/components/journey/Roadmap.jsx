@@ -3,7 +3,7 @@ import { findJourney } from '../../../shared/journeys';
 import { useI18n } from '../../i18n/I18nContext';
 
 const icons = { 'broker-selection': Compass, 'account-opening': Handshake, 'conditions-review': ChartLine, 'ongoing-support': LifeBuoy };
-const GOLD = 'var(--burgundy)';
+const GOLD = 'var(--navy)';
 const ROW = 108; // card height, px
 const GAP = 28; // space between rows, px
 const GUTTER = 112; // width of the trail between the two columns, px
@@ -19,7 +19,7 @@ export const longDate = (iso, locale) =>
  */
 export function flatten(journeys) {
   const stops = journeys.flatMap((j, order) => {
-    const meta = findJourney(j.service) ?? { title: j.service, color: '#660033' };
+    const meta = findJourney(j.service) ?? { title: j.service, color: '#0b1f4b' };
     return j.stops.map((s) => ({ ...s, order, service: j.service, serviceTitle: meta.title, color: meta.color }));
   });
   stops.sort((a, b) => (a.dueOn ?? '9999').localeCompare(b.dueOn ?? '9999') || a.order - b.order || a.position - b.position);
@@ -41,8 +41,8 @@ function StopCard({ stop, state, side }) {
     >
       <span
         aria-hidden="true"
-        className="absolute -start-2 -top-2 grid size-5 place-items-center rounded-full text-[var(--ivory)] shadow"
-        style={{ background: state === 'done' ? GOLD : 'color-mix(in srgb, var(--burgundy) 45%, var(--ivory))' }}
+        className="absolute -start-2 -top-2 grid size-5 place-items-center rounded-full text-[var(--white)] shadow"
+        style={{ background: state === 'done' ? GOLD : 'color-mix(in srgb, var(--navy) 45%, var(--white))' }}
       >
         {state === 'done' ? <Check className="size-3" strokeWidth={3} /> : state === 'upcoming' ? <Lock className="size-2.5" strokeWidth={3} /> : null}
       </span>
@@ -59,7 +59,7 @@ function StopCard({ stop, state, side }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className="flex min-w-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide">
-          <span className="shrink-0 rounded px-1.5 py-0.5 text-[var(--ivory)]" style={{ background: stop.color }}>
+          <span className="shrink-0 rounded px-1.5 py-0.5 text-[var(--white)]" style={{ background: stop.color }}>
             {t('Stop {n}', { n: stop.number })}
           </span>
           <span className="truncate" style={{ color: stop.color }}>{t(stop.serviceTitle)}</span>
@@ -67,11 +67,11 @@ function StopCard({ stop, state, side }) {
         <p className="mt-1 line-clamp-2 text-sm font-semibold leading-snug">{t(stop.title)}</p>
         <div className="mt-1 flex items-center justify-end gap-2">
           {state === 'done' && (
-            <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase" style={{ background: GOLD, color: 'var(--ivory)' }}>
+            <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase" style={{ background: GOLD, color: 'var(--white)' }}>
               {t('Done')}
             </span>
           )}
-          {state === 'current' && <span className="shrink-0 rounded-full bg-blue px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--ivory)]">{t('You are here')}</span>}
+          {state === 'current' && <span className="shrink-0 rounded-full bg-blue px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--white)]">{t('You are here')}</span>}
         </div>
       </div>
     </div>
@@ -156,7 +156,7 @@ export function JourneySummary({ journeys }) {
   const done = stops.filter((s) => s.doneAt).length;
   const percent = stops.length ? Math.round((done / stops.length) * 100) : 0;
   const dates = stops.map((s) => s.dueOn).filter(Boolean).sort();
-  const colors = journeys.map((j) => findJourney(j.service)?.color ?? '#660033');
+  const colors = journeys.map((j) => findJourney(j.service)?.color ?? '#0b1f4b');
 
   return (
     <div className="mx-auto max-w-xl">

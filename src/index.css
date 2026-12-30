@@ -18,30 +18,30 @@
 }
 
 :root {
-  /* The site uses two colours only: Burgundy and Warm Ivory. Every other tone is one of them mixed with the other. */
+  /* The site uses two colours only: Navy blue and White. Every other tone is one of them mixed with the other. */
   color-scheme: light;
-  --burgundy: #660033;
-  --ivory: #faf7f2;
-  --bg: var(--ivory);
-  --bg-2: color-mix(in srgb, var(--burgundy) 5%, var(--ivory));
-  --ink: var(--burgundy);
-  --muted: color-mix(in srgb, var(--burgundy) 78%, var(--ivory));
-  --faint: color-mix(in srgb, var(--burgundy) 64%, var(--ivory));
-  --line: rgb(102 0 51 / 0.15);
-  --glass: rgb(250 247 242 / 0.78);
-  --glass-hi: color-mix(in srgb, var(--burgundy) 4%, var(--ivory));
-  --glass-solid: rgb(250 247 242 / 0.96);
-  --blue: var(--burgundy);
-  --green: var(--burgundy);
-  --red: var(--burgundy);
-  --danger: var(--burgundy);
-  --on-accent: var(--ivory);
-  --shadow: 0 22px 50px -30px rgb(102 0 51 / 0.35);
-  --glow-1: rgb(102 0 51 / 0.08);
-  --glow-2: rgb(102 0 51 / 0.05);
-  --net-node: 102, 0, 51;
-  --net-line: 102, 0, 51;
-  --net-chart: 102, 0, 51;
+  --navy: #0b1f4b;
+  --white: #ffffff;
+  --bg: var(--white);
+  --bg-2: color-mix(in srgb, var(--navy) 5%, var(--white));
+  --ink: var(--navy);
+  --muted: color-mix(in srgb, var(--navy) 78%, var(--white));
+  --faint: color-mix(in srgb, var(--navy) 64%, var(--white));
+  --line: rgb(11 31 75 / 0.15);
+  --glass: rgb(255 255 255 / 0.78);
+  --glass-hi: color-mix(in srgb, var(--navy) 4%, var(--white));
+  --glass-solid: rgb(255 255 255 / 0.96);
+  --blue: var(--navy);
+  --green: var(--navy);
+  --red: var(--navy);
+  --danger: var(--navy);
+  --on-accent: var(--white);
+  --shadow: 0 22px 50px -30px rgb(11 31 75 / 0.35);
+  --glow-1: rgb(11 31 75 / 0.08);
+  --glow-2: rgb(11 31 75 / 0.05);
+  --net-node: 11, 31, 75;
+  --net-line: 11, 31, 75;
+  --net-chart: 11, 31, 75;
 }
 
 @layer base {
@@ -136,14 +136,14 @@
   }
 
   .text-brand {
-    background: linear-gradient(100deg, var(--burgundy) 0%, var(--burgundy) 45%, color-mix(in srgb, var(--burgundy) 70%, var(--ivory)) 100%);
+    background: linear-gradient(100deg, var(--navy) 0%, var(--navy) 45%, color-mix(in srgb, var(--navy) 70%, var(--white)) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .bg-brand {
-    background: var(--burgundy);
+    background: var(--navy);
     color: var(--on-accent);
   }
 
@@ -282,11 +282,11 @@ html[lang='ar'] :is(h1, h2, h3, h4) {
   }
 }
 
-/* Landing headline: a soft ivory glow on the burgundy panel. */
+/* Landing headline: a soft white glow on the dark photo. */
 .hero-glow {
   text-shadow:
-    0 0 12px rgb(250 247 242 / 0.55),
-    0 0 32px rgb(250 247 242 / 0.3);
+    0 0 12px rgb(255 255 255 / 0.55),
+    0 0 32px rgb(255 255 255 / 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {

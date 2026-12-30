@@ -62,7 +62,7 @@ export default function MobileNav() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-40 bg-[#33001a]/50 xl:hidden"
+              className="fixed inset-0 z-40 bg-[#06122e]/50 xl:hidden"
             />
             <motion.nav
               aria-label={t('More pages')}

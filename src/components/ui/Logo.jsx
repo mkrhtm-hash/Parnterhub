@@ -33,15 +33,15 @@ function Letters({ id, draw }) {
     <>
       {/* Cut shadow: sits a little lower so the letters look carved into the face. */}
       <g transform="translate(0 0.9)" opacity="0.55">
-        <Path d={M_PATH} stroke="#33001a" {...stroke} {...anim(0)} />
-        <Path d={K_PATH} stroke="#33001a" {...stroke} {...anim(0.35)} />
+        <Path d={M_PATH} stroke="#06122e" {...stroke} {...anim(0)} />
+        <Path d={K_PATH} stroke="#06122e" {...stroke} {...anim(0.35)} />
       </g>
       <Path d={M_PATH} stroke={`url(#${id}-m)`} {...stroke} {...anim(0)} />
       <Path d={K_PATH} stroke={`url(#${id}-k)`} {...stroke} {...anim(0.35)} />
       {/* Bevel highlight along the top edge of each stroke. */}
       <g transform="translate(-0.45 -0.6)" opacity="0.35">
-        <Path d={M_PATH} stroke="#faf7f2" {...stroke} strokeWidth="0.7" {...anim(0.1)} />
-        <Path d={K_PATH} stroke="#faf7f2" {...stroke} strokeWidth="0.7" {...anim(0.45)} />
+        <Path d={M_PATH} stroke="#ffffff" {...stroke} strokeWidth="0.7" {...anim(0.1)} />
+        <Path d={K_PATH} stroke="#ffffff" {...stroke} strokeWidth="0.7" {...anim(0.45)} />
       </g>
     </>
   );

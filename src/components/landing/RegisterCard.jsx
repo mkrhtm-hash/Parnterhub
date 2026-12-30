@@ -43,8 +43,8 @@ export default function RegisterCard() {
   if (status === 'signedIn') {
     return (
       <div id="register" className="glass scroll-mt-24 p-6 md:p-8">
-        <p className="eyebrow">{t('Welcome back')}</p>
-        <h2 className="mt-2 text-2xl font-semibold">{t('Hello, {name}', { name: data.client.name.split(' ')[0] })}</h2>
+        <p className="eyebrow text-center">{t('Welcome back')}</p>
+        <h2 className="mt-2 text-center text-2xl font-semibold">{t('Hello, {name}', { name: data.client.name.split(' ')[0] })}</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{t('Every tab is open for you. Pick up where you left off.')}</p>
         <div className="mt-6 grid gap-3">
           <Button to="/dashboard">
@@ -95,7 +95,7 @@ export default function RegisterCard() {
       <ol className="grid grid-cols-3 gap-2" aria-label={t('Steps')}>
         {steps.map((label, i) => (
           <li key={label} aria-current={i === step ? 'step' : undefined}>
-            <span className={`block h-1 rounded-full ${i <= step ? 'bg-[var(--burgundy)]' : 'bg-[var(--line)]'}`} />
+            <span className={`block h-1 rounded-full ${i <= step ? 'bg-[var(--navy)]' : 'bg-[var(--line)]'}`} />
             <span className={`mt-2 block text-xs font-semibold ${i <= step ? 'text-ink' : 'text-faint'}`}>
               {i + 1} · {t(label)}
             </span>
@@ -103,8 +103,8 @@ export default function RegisterCard() {
         ))}
       </ol>
 
-      <h2 className="mt-6 text-2xl font-semibold md:text-[1.7rem]">{t('Register for free')}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{t('One account opens every tab: Learn2Trade, How2Sell, Partners/IB, About and your journey roadmap.')}</p>
+      <h2 className="mt-6 text-center text-2xl font-semibold md:text-[1.7rem]">{t('Register for free')}</h2>
+      <p className="mt-2 text-center text-sm leading-relaxed text-muted">{t('One account opens every tab: Learn2Trade, How2Sell, Partners/IB, About and your journey roadmap.')}</p>
 
       {step === 0 && (
         <form onSubmit={next} noValidate className="mt-6 grid gap-4">
@@ -151,7 +151,7 @@ export default function RegisterCard() {
           </div>
           <div>
             <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
-              <input type="checkbox" checked={form.consent} onChange={update('consent')} className="mt-1 size-4 shrink-0 accent-[var(--burgundy)]" />
+              <input type="checkbox" checked={form.consent} onChange={update('consent')} className="mt-1 size-4 shrink-0 accent-[var(--navy)]" />
               <span>
                 {t('I agree to the')} <Link to="/terms" className="underline underline-offset-2">{t('Terms')}</Link> {t('and the')}{' '}
                 <Link to="/privacy" className="underline underline-offset-2">{t('Privacy Policy')}</Link>

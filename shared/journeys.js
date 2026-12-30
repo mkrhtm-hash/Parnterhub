@@ -13,7 +13,7 @@ export const journeys = [
   {
     id: 'broker-selection',
     title: 'Broker selection consulting',
-    color: '#660033',
+    color: '#0b1f4b',
     stops: [
       { day: 0, title: 'Welcome call and your goals', note: 'We get to know your experience, priorities and where you live.' },
       { day: 3, title: 'Protections that apply to you', note: 'Which regulators cover clients in your country, and what that means for you.' },
@@ -27,7 +27,7 @@ export const journeys = [
   {
     id: 'account-opening',
     title: 'Account opening support',
-    color: '#843159',
+    color: '#34548a',
     stops: [
       { day: 0, title: 'Kick-off call', note: 'We walk through the account opening steps before you start.' },
       { day: 2, title: 'Documents brokers usually ask for', note: 'Proof of identity and address, and how to get them ready.' },
@@ -41,7 +41,7 @@ export const journeys = [
   {
     id: 'conditions-review',
     title: 'Trading conditions review',
-    color: '#4a0025',
+    color: '#071636',
     stops: [
       { day: 0, title: 'Your trading profile', note: 'What you trade, how often and on which account type.' },
       { day: 3, title: 'Spreads and commissions', note: 'What your trades actually cost, beyond the headline spread.' },
@@ -54,7 +54,7 @@ export const journeys = [
   {
     id: 'ongoing-support',
     title: 'Ongoing relationship support',
-    color: '#a1637f',
+    color: '#6f87b3',
     stops: [
       { day: 0, title: 'Welcome and support plan', note: 'How to reach us, and what we can and cannot help with.' },
       { day: 7, title: 'Your broker contacts', note: 'Who to contact at your broker, and how to escalate an issue.' },

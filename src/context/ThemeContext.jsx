@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect } from 'react';
 
-// The site has one look: Burgundy and Warm Ivory, light only. Kept as a provider so older code can still ask for the theme.
+// The site has one look: Navy blue and White, light only. Kept as a provider so older code can still ask for the theme.
 const ThemeContext = createContext({ theme: 'light', toggle: () => {} });
 
 export function ThemeProvider({ children }) {

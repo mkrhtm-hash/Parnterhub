@@ -109,7 +109,7 @@ function VideoDialog({ video, onClose }) {
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby="video-title"
-      className="m-auto w-[min(60rem,calc(100vw-1.5rem))] rounded-3xl border border-line text-ink shadow-2xl backdrop:bg-[#33001a]/70 backdrop:backdrop-blur-sm"
+      className="m-auto w-[min(60rem,calc(100vw-1.5rem))] rounded-3xl border border-line text-ink shadow-2xl backdrop:bg-[#06122e]/70 backdrop:backdrop-blur-sm"
       style={{ background: 'var(--bg-2)' }}
     >
       <div className="flex items-center justify-between gap-3 p-4 md:p-5">
@@ -118,7 +118,7 @@ function VideoDialog({ video, onClose }) {
           <X className="size-4" aria-hidden="true" />
         </button>
       </div>
-      <div className="aspect-video bg-[#33001a]">
+      <div className="aspect-video bg-[#06122e]">
         {embed ? (
           <iframe src={embed} title={video.title} className="size-full" allow="encrypted-media; picture-in-picture; fullscreen" />
         ) : (

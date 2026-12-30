@@ -15,8 +15,8 @@ import { useI18n } from '../i18n/I18nContext';
 /** Small label above a heading: a dot, then the text. */
 function Eyebrow({ children, light = false, className = '' }) {
   return (
-    <p className={`flex items-center gap-2 text-sm font-medium ${light ? 'text-[var(--ivory)]/75' : 'text-muted'} ${className}`}>
-      <span className={`size-1.5 rounded-full ${light ? 'bg-[var(--ivory)]' : 'bg-[var(--burgundy)]'}`} aria-hidden="true" />
+    <p className={`flex items-center gap-2 text-sm font-medium ${light ? 'text-[var(--white)]/75' : 'text-muted'} ${className}`}>
+      <span className={`size-1.5 rounded-full ${light ? 'bg-[var(--white)]' : 'bg-[var(--navy)]'}`} aria-hidden="true" />
       {children}
     </p>
   );
@@ -36,7 +36,7 @@ function Hero() {
 
   return (
     <section className="shell pt-4 md:pt-6">
-      <div className="relative isolate flex min-h-[34rem] overflow-hidden rounded-[2rem] bg-[#1a000d] md:min-h-[40rem]">
+      <div className="relative isolate flex min-h-[34rem] overflow-hidden rounded-[2rem] bg-[#030a1c] md:min-h-[40rem]">
         <AnimatePresence initial={false}>
           <motion.img
             key={tabs[i].id}
@@ -48,28 +48,28 @@ function Hero() {
             className="absolute inset-0 -z-10 size-full object-cover"
           />
         </AnimatePresence>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#1a000d]/90 via-[#33001a]/60 to-transparent rtl:bg-gradient-to-l" aria-hidden="true" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1a000d]/70 via-transparent to-transparent" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[#030a1c]/55" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_55%,rgb(3_10_28/0.55),transparent)]" aria-hidden="true" />
 
-        <div className="mt-auto max-w-3xl p-6 text-[var(--ivory)] sm:p-10 md:p-14">
-          <Eyebrow light>{t('Free to join · FX and CFD broker introducer')}</Eyebrow>
+        <div className="m-auto max-w-4xl p-6 text-center text-[var(--white)] sm:p-10 md:p-14">
+          <Eyebrow light className="justify-center">{t('Free to join · FX and CFD broker introducer')}</Eyebrow>
           <h1 className="hero-glow mt-4 text-[2rem] leading-[1.06] font-bold tracking-wide uppercase sm:text-5xl md:text-[3.6rem]">
             {ti('Find the right broker. {em}', { em: <span className="italic opacity-90">{t('Learn to trade. Learn to sell.')}</span> })}
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ivory)]/85 md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--white)]/85 md:text-lg">
             {t('We introduce you to regulated brokers that suit you, and teach you how trading and introducing clients really work. Register once, free, and every section opens.')}
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             {member ? (
-              <Link to="/dashboard" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--ivory)] px-7 text-sm font-semibold text-[var(--burgundy)]">
+              <Link to="/dashboard" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--white)] px-7 text-sm font-semibold text-[var(--navy)]">
                 {t('Go to my dashboard')} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
             ) : (
               <>
-                <a href="#register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--ivory)] px-7 text-sm font-semibold text-[var(--burgundy)]">
+                <a href="#register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--white)] px-7 text-sm font-semibold text-[var(--navy)]">
                   <UserPlus className="size-4" aria-hidden="true" /> {t('Register free')}
                 </a>
-                <Link to="/account?mode=signin" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--ivory)]/50 px-7 text-sm font-semibold text-[var(--ivory)] hover:bg-[var(--ivory)]/10">
+                <Link to="/account?mode=signin" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--white)]/50 px-7 text-sm font-semibold text-[var(--white)] hover:bg-[var(--white)]/10">
                   <LogIn className="size-4" aria-hidden="true" /> {t('Sign in')}
                 </Link>
               </>
@@ -86,26 +86,18 @@ function About() {
   const { t } = useI18n();
   return (
     <section className="shell py-16 md:py-24">
-      <div className="grid gap-6 md:grid-cols-12 md:gap-10">
-        <Reveal className="md:col-span-4">
-          <Eyebrow>{t('About MKPips')}</Eyebrow>
-        </Reveal>
-        <Reveal className="md:col-span-8">
-          <h2 className="text-3xl leading-tight font-semibold md:text-[2.6rem]">{t('A broker introducer and a free academy, in one place.')}</h2>
-          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-            {t('MKPips helps people choose a regulated FX and CFD broker that accepts clients from their country, and explains costs and risks in plain words before anyone opens an account. Our free academy teaches new traders the basics, and teaches introducers how to refer clients honestly.')}
-          </p>
-        </Reveal>
-        <Reveal className="md:col-span-4 md:self-end">
-          <p className="text-xs font-bold tracking-wider text-[var(--burgundy)] uppercase">{t('What we value')}</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{t('Honesty, plain words, regulated brokers and no pressure.')}</p>
-        </Reveal>
-        <Reveal className="md:col-span-8 md:self-end">
-          <Link to="/about" className="inline-flex items-center gap-1.5 border-b border-[var(--burgundy)] pb-1 text-sm font-semibold">
-            {t('Discover more about us')} <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-          </Link>
-        </Reveal>
-      </div>
+      <Reveal className="mx-auto max-w-3xl text-center">
+        <Eyebrow className="justify-center">{t('About MKPips')}</Eyebrow>
+        <h2 className="mt-4 text-3xl leading-tight font-semibold md:text-[2.6rem]">{t('A broker introducer and a free academy, in one place.')}</h2>
+        <p className="mt-5 leading-relaxed text-muted">
+          {t('MKPips helps people choose a regulated FX and CFD broker that accepts clients from their country, and explains costs and risks in plain words before anyone opens an account. Our free academy teaches new traders the basics, and teaches introducers how to refer clients honestly.')}
+        </p>
+        <p className="mt-6 text-xs font-bold tracking-wider text-[var(--navy)] uppercase">{t('What we value')}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{t('Honesty, plain words, regulated brokers and no pressure.')}</p>
+        <Link to="/about" className="mt-6 inline-flex items-center gap-1.5 border-b border-[var(--navy)] pb-1 text-sm font-semibold">
+          {t('Discover more about us')} <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+        </Link>
+      </Reveal>
       <Reveal className="mt-10 md:mt-14">
         <img src="/tabs/partners-hd.webp" alt="" loading="lazy" className="aspect-[16/9] w-full rounded-[2rem] object-cover sm:aspect-[21/8]" />
       </Reveal>
@@ -125,12 +117,12 @@ function StandFor() {
   return (
     <section className="shell pb-16 md:pb-24">
       <Reveal className="rounded-[2rem] border border-line bg-[var(--bg-2)] p-7 md:p-12">
-        <h2 className="text-3xl font-semibold md:text-4xl">{t('What we stand for')}</h2>
+        <h2 className="text-center text-3xl font-semibold md:text-4xl">{t('What we stand for')}</h2>
         <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
           {items.map(({ Icon, title, text }) => (
-            <div key={title}>
-              <p className="flex items-center gap-3 text-lg font-semibold">
-                <span className="grid size-9 place-items-center rounded-xl border border-line bg-[var(--ivory)]">
+            <div key={title} className="text-center">
+              <p className="flex flex-col items-center gap-3 text-lg font-semibold">
+                <span className="grid size-9 place-items-center rounded-xl border border-line bg-[var(--white)]">
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
                 {t(title)}
@@ -164,15 +156,15 @@ function WhatYouGet() {
               type="button"
               onClick={() => setOpen(tab)}
               aria-haspopup="dialog"
-              className="group relative block aspect-[4/3] w-full sm:aspect-[4/5] overflow-hidden rounded-[1.5rem] text-start text-[var(--ivory)]"
+              className="group relative block aspect-[4/3] w-full sm:aspect-[4/5] overflow-hidden rounded-[1.5rem] text-start text-[var(--white)]"
             >
               <img src={tab.hero} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute inset-0 bg-gradient-to-b from-[#1a000d]/70 via-[#1a000d]/10 to-[#1a000d]/85" aria-hidden="true" />
+              <span className="absolute inset-0 bg-gradient-to-b from-[#030a1c]/70 via-[#030a1c]/10 to-[#030a1c]/85" aria-hidden="true" />
               <span className="absolute inset-x-0 top-0 p-5">
                 <span className="block text-xl font-semibold">{t(tab.label)}</span>
               </span>
               <span className="absolute inset-x-0 bottom-0 p-5">
-                <span className="block text-sm leading-snug text-[var(--ivory)]/90">{t(tab.title)}</span>
+                <span className="block text-sm leading-snug text-[var(--white)]/90">{t(tab.title)}</span>
                 <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold">
                   {t('See what is inside')} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
                 </span>
@@ -200,23 +192,23 @@ function Steps() {
   const go = (d) => setI((n) => (n + d + steps.length) % steps.length);
   return (
     <section className="shell pb-16 md:pb-24">
-      <Reveal className="relative overflow-hidden rounded-[2rem] bg-[var(--burgundy)] p-7 text-[var(--ivory)] md:p-12">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <Reveal className="relative overflow-hidden rounded-[2rem] bg-[var(--navy)] p-7 text-[var(--white)] md:p-12">
+        <div className="flex flex-col items-center gap-5 text-center">
           <div>
-            <Eyebrow light>{t('How it works')}</Eyebrow>
+            <Eyebrow light className="justify-center">{t('How it works')}</Eyebrow>
             <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{t('Your path with MKPips')}</h2>
           </div>
           <div className="flex gap-2" dir="ltr">
-            <button type="button" onClick={() => go(-1)} aria-label={t('Previous step')} className="grid size-11 place-items-center rounded-xl border border-[var(--ivory)]/30 hover:bg-[var(--ivory)]/10">
+            <button type="button" onClick={() => go(-1)} aria-label={t('Previous step')} className="grid size-11 place-items-center rounded-xl border border-[var(--white)]/30 hover:bg-[var(--white)]/10">
               <ArrowLeft className="size-4" aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label={t('Next step')} className="grid size-11 place-items-center rounded-xl border border-[var(--ivory)]/30 hover:bg-[var(--ivory)]/10">
+            <button type="button" onClick={() => go(1)} aria-label={t('Next step')} className="grid size-11 place-items-center rounded-xl border border-[var(--white)]/30 hover:bg-[var(--white)]/10">
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="mt-10 grid min-h-[11rem] items-end gap-6 md:grid-cols-[auto_1fr] md:gap-12">
+        <div className="mx-auto mt-8 grid min-h-[11rem] max-w-3xl items-end gap-6 md:grid-cols-[auto_1fr] md:gap-12">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={i}
@@ -233,17 +225,17 @@ function Steps() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className="max-w-xl pb-3" aria-live="polite">
               <p className="text-2xl font-semibold">{t(steps[i].title)}</p>
-              <p className="mt-2 leading-relaxed text-[var(--ivory)]/80">{t(steps[i].text)}</p>
+              <p className="mt-2 leading-relaxed text-[var(--white)]/80">{t(steps[i].text)}</p>
             </motion.div>
           </AnimatePresence>
         </div>
 
-        <ol className="mt-8 grid grid-cols-4 border-t border-[var(--ivory)]/20">
+        <ol className="mt-8 grid grid-cols-4 border-t border-[var(--white)]/20">
           {steps.map((s, n) => (
             <li key={s.title}>
               <button type="button" onClick={() => setI(n)} aria-label={t(s.title)} aria-current={n === i ? 'step' : undefined} className="relative w-full pt-4 text-start">
-                <span className={`absolute -top-px start-0 h-0.5 transition-all duration-500 ${n === i ? 'w-full bg-[var(--ivory)]' : 'w-0'}`} aria-hidden="true" />
-                <span className={`block text-xs font-semibold sm:text-sm ${n === i ? 'text-[var(--ivory)]' : 'text-[var(--ivory)]/55'}`}>
+                <span className={`absolute -top-px start-0 h-0.5 transition-all duration-500 ${n === i ? 'w-full bg-[var(--white)]' : 'w-0'}`} aria-hidden="true" />
+                <span className={`block text-xs font-semibold sm:text-sm ${n === i ? 'text-[var(--white)]' : 'text-[var(--white)]/55'}`}>
                   <span className="sm:hidden" dir="ltr">0{n + 1}</span>
                   <span className="hidden sm:inline">{t(s.title)}</span>
                 </span>
@@ -270,21 +262,21 @@ function Numbers() {
   ];
   return (
     <section className="shell pb-16 md:pb-24">
-      <Reveal className="rounded-[2rem] bg-[#33001a] p-7 text-[var(--ivory)] md:p-12">
-        <div className="grid gap-6 md:grid-cols-2 md:gap-12">
+      <Reveal className="rounded-[2rem] bg-[#06122e] p-7 text-[var(--white)] md:p-12">
+        <div className="mx-auto max-w-2xl text-center">
           <div>
-            <Eyebrow light>{t('In numbers')}</Eyebrow>
+            <Eyebrow light className="justify-center">{t('In numbers')}</Eyebrow>
             <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{t('MKPips at a glance')}</h2>
           </div>
-          <p className="leading-relaxed text-[var(--ivory)]/80">
+          <p className="mt-4 leading-relaxed text-[var(--white)]/80">
             {t('No promises about profits. Just experience in the industry, a free academy in three languages, and introductions to regulated brokers.')}
           </p>
         </div>
-        <dl className="mt-10 grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[var(--ivory)]/15 rtl:lg:divide-x-reverse">
+        <dl className="mt-10 grid grid-cols-2 gap-y-8 text-center sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[var(--white)]/15 rtl:lg:divide-x-reverse">
           {items.map(([n, label]) => (
-            <div key={label} className="lg:px-6 lg:first:ps-0">
+            <div key={label} className="lg:px-4">
               <dd className="font-latin font-display text-4xl font-light md:text-5xl" dir="ltr">{n}</dd>
-              <dt className="mt-2 text-xs text-[var(--ivory)]/70">{t(label)}</dt>
+              <dt className="mt-2 text-xs text-[var(--white)]/70">{t(label)}</dt>
             </div>
           ))}
         </dl>
@@ -299,13 +291,13 @@ function Register() {
   return (
     <section className="shell">
       <div className="grid gap-5 rounded-[2rem] border border-line bg-[var(--bg-2)] p-3 md:grid-cols-[0.9fr_1.1fr] md:p-4">
-        <div className="relative isolate flex min-h-[18rem] overflow-hidden rounded-[1.5rem] text-[var(--ivory)]">
+        <div className="relative isolate flex min-h-[18rem] overflow-hidden rounded-[1.5rem] text-[var(--white)]">
           <img src="/tabs/about-hd.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1a000d]/90 via-[#1a000d]/40 to-[#1a000d]/20" aria-hidden="true" />
-          <div className="mt-auto p-6 md:p-8">
-            <Eyebrow light>{t('Register')}</Eyebrow>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#030a1c]/90 via-[#030a1c]/40 to-[#030a1c]/20" aria-hidden="true" />
+          <div className="mt-auto p-6 text-center md:p-8">
+            <Eyebrow light className="justify-center">{t('Register')}</Eyebrow>
             <h2 className="mt-3 text-3xl leading-tight font-semibold">{t('Start today. It is free.')}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--ivory)]/85">
+            <p className="mt-3 text-sm leading-relaxed text-[var(--white)]/85">
               {t('One account opens Learn2Trade, How2Sell, Partners/IB and your own journey roadmap. Prefer to talk first? Register, then book a free call.')}
             </p>
           </div>

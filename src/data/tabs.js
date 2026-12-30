@@ -1,7 +1,7 @@
 /**
  * The four areas shown in the landing page's showcase and on the dashboard.
  * Photos: `hero` (1920x1080) from Pexels (Pexels License: free for commercial use, no attribution needed); the
- * others from StockSnap (CC0). All turned into Burgundy and Ivory duotones and kept in public/tabs. Examples are illustrations, not real clients or results.
+ * others from StockSnap (CC0). All turned into Navy and White duotones and kept in public/tabs. Examples are illustrations, not real clients or results.
  */
 export const tabs = [
   {

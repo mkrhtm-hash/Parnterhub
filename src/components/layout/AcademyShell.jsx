@@ -25,7 +25,7 @@ function Sidebar() {
                     to={to}
                     end={to === '/dashboard'}
                     className={({ isActive }) =>
-                      `flex min-h-10 items-center gap-2.5 rounded-xl px-3 text-sm font-medium transition-colors ${isActive ? 'bg-[var(--burgundy)] text-[var(--ivory)]' : 'text-muted hover:bg-blue/8 hover:text-ink'}`
+                      `flex min-h-10 items-center gap-2.5 rounded-xl px-3 text-sm font-medium transition-colors ${isActive ? 'bg-[var(--navy)] text-[var(--white)]' : 'text-muted hover:bg-blue/8 hover:text-ink'}`
                     }
                   >
                     <Icon className="size-4 shrink-0" aria-hidden="true" />

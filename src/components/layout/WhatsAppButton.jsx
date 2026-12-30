@@ -23,7 +23,7 @@ export default function WhatsAppButton() {
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       whileHover={{ scale: 1.07 }}
-      className="fixed end-4 z-30 grid size-13 place-items-center rounded-full bg-[var(--burgundy)] text-[var(--ivory)] shadow-xl bottom-[calc(4.75rem+env(safe-area-inset-bottom))] xl:end-6 xl:bottom-6"
+      className="fixed end-4 z-30 grid size-13 place-items-center rounded-full bg-[var(--navy)] text-[var(--white)] shadow-xl bottom-[calc(4.75rem+env(safe-area-inset-bottom))] xl:end-6 xl:bottom-6"
     >
       <MessageCircle className="size-6" aria-hidden="true" />
     </motion.a>

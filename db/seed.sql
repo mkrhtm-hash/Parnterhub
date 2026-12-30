@@ -32,15 +32,16 @@ INSERT INTO countries (code, name, home_regulator, sort_order) VALUES
   ('SG', 'Singapore', 'MAS', 10),
   ('ZA', 'South Africa', 'FSCA', 11),
   ('AE', 'United Arab Emirates', NULL, 12),
-  ('NG', 'Nigeria', NULL, 13),
-  ('KE', 'Kenya', NULL, 14),
-  ('MY', 'Malaysia', NULL, 15),
-  ('TH', 'Thailand', NULL, 16),
-  ('US', 'United States', NULL, 17),
-  ('CA', 'Canada', NULL, 18),
-  ('JP', 'Japan', NULL, 19),
-  ('IN', 'India', NULL, 20),
-  ('OTHER', 'My country is not listed', NULL, 21)
+  ('PK', 'Pakistan', NULL, 13),
+  ('NG', 'Nigeria', NULL, 14),
+  ('KE', 'Kenya', NULL, 15),
+  ('MY', 'Malaysia', NULL, 16),
+  ('TH', 'Thailand', NULL, 17),
+  ('US', 'United States', NULL, 18),
+  ('CA', 'Canada', NULL, 19),
+  ('JP', 'Japan', NULL, 20),
+  ('IN', 'India', NULL, 21),
+  ('OTHER', 'My country is not listed', NULL, 22)
 ON CONFLICT (code) DO NOTHING;
 
 INSERT INTO brokers (id, name, is_sample, min_deposit, spreads, commission, support, platforms, instruments, available_in, strengths, suited_to, sort_order) VALUES

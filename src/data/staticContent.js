@@ -36,6 +36,7 @@ export const testBooking = {
     { code: 'DE', name: 'Germany' },
     { code: 'AU', name: 'Australia' },
     { code: 'AE', name: 'United Arab Emirates' },
+    { code: 'PK', name: 'Pakistan' },
   ],
   options: {
     experienceLevels: [

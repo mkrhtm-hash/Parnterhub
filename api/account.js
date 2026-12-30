@@ -51,7 +51,6 @@ export default route({
       if (name.length < 2) return bad(res, 'name', 'Please enter your full name.');
       if (!EMAIL.test(email)) return bad(res, 'email', 'Please enter a valid email address.');
       if (password.length < 8 || password.length > 200) return bad(res, 'password', 'Please use at least 8 characters.');
-      if (!services.length) return bad(res, 'services', 'Please choose at least one service.');
       if (body.consent !== true) return bad(res, 'consent', 'Please agree to the Privacy Policy to continue.');
 
       const passwordHash = await hashPassword(password);
@@ -61,7 +60,7 @@ export default route({
         ON CONFLICT (email) DO NOTHING
         RETURNING id, name, email, phone, country, password_hash AS "passwordHash", created_at AS "createdAt"`;
       if (!client) return res.status(409).json({ error: 'email_taken', field: 'email', message: 'An account with this email already exists. Please sign in instead.' });
-      await addServices(sql, client.id, services);
+      if (services.length) await addServices(sql, client.id, services);
       setClientSession(res, client);
       return res.status(201).json(await profile(sql, client));
     }

@@ -60,7 +60,7 @@ export default function BrokerCard({ broker, selected, onToggleCompare }) {
       {broker.highlights?.length > 0 && (
         <ul className="mt-4 grid gap-2">
           {broker.highlights.map(({ title, note }) => (
-            <li key={title} className="flex items-center gap-3 rounded-2xl border border-[#e8b73a]/40 bg-gradient-to-r from-[#f6c945]/14 to-transparent p-2.5 pe-3 rtl:bg-gradient-to-l">
+            <li key={title} className="flex items-center gap-3 rounded-2xl border border-[#660033]/30 bg-gradient-to-r from-[#660033]/8 to-transparent p-2.5 pe-3 rtl:bg-gradient-to-l">
               <SmileCoin className="size-10 shrink-0" />
               <span>
                 <span className="block text-sm font-semibold">{title}</span>

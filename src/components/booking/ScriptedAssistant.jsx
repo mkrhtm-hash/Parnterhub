@@ -241,7 +241,7 @@ export default function ScriptedAssistant({ ticket }) {
       {finished && (
         <>
           {phase === 'done' && <p className="mt-5 rounded-2xl bg-[var(--bg-2)] p-4 leading-relaxed">{t(noorScript.at(-1).text)}</p>}
-          {saveError && <p role="alert" className="mt-3 text-sm text-[#f87171]">{saveError}</p>}
+          {saveError && <p role="alert" className="mt-3 text-sm text-danger">{saveError}</p>}
         </>
       )}
     </div>

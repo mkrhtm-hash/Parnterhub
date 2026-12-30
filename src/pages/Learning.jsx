@@ -109,7 +109,7 @@ function VideoDialog({ video, onClose }) {
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby="video-title"
-      className="m-auto w-[min(60rem,calc(100vw-1.5rem))] rounded-3xl border border-line text-ink shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="m-auto w-[min(60rem,calc(100vw-1.5rem))] rounded-3xl border border-line text-ink shadow-2xl backdrop:bg-[#33001a]/70 backdrop:backdrop-blur-sm"
       style={{ background: 'var(--bg-2)' }}
     >
       <div className="flex items-center justify-between gap-3 p-4 md:p-5">
@@ -118,7 +118,7 @@ function VideoDialog({ video, onClose }) {
           <X className="size-4" aria-hidden="true" />
         </button>
       </div>
-      <div className="aspect-video bg-black">
+      <div className="aspect-video bg-[#33001a]">
         {embed ? (
           <iframe src={embed} title={video.title} className="size-full" allow="encrypted-media; picture-in-picture; fullscreen" />
         ) : (
@@ -200,7 +200,7 @@ export default function Learning() {
   const { section: slug } = useParams();
   const section = sections.find((s) => s.slug === slug);
   const { t } = useI18n();
-  usePageMeta(section ? `${t(section.label)} | ${t('Learning')}` : 'Learning', 'A step-by-step learning pathway with videos, ebooks and webinars on brokers, CFDs, leverage and trading costs, plus one-to-one sessions with a market expert.');
+  usePageMeta(section ? `${t(section.label)} | ${t('Learn2Trade')}` : 'Learn2Trade', 'A step-by-step learning pathway with videos, ebooks and webinars on brokers, CFDs, leverage and trading costs, plus one-to-one sessions with a market expert.');
   const [video, setVideo] = useState(null);
 
   if (!section) return <Navigate to="/learning/start-here" replace />;
@@ -209,7 +209,7 @@ export default function Learning() {
   return (
     <>
       <PageHeader
-        eyebrow="Learning"
+        eyebrow="Learn2Trade"
         title="Understand it before you trade it."
         intro="Short videos, ebooks and webinars in plain English. Each one shows what you will learn before you start."
       />

@@ -42,8 +42,8 @@ const paths = [
     audience: 'Retail traders',
     title: 'Start with the protections that apply to you.',
     text: 'We focus on suitable regulation, clear costs and sensible account set-up. If you are new, we will also tell you what to learn first.',
-    cta: 'Find my broker match',
-    to: '/broker-match',
+    cta: 'Start with Learn2Trade',
+    to: '/learning',
   },
   {
     Icon: BriefcaseBusiness,

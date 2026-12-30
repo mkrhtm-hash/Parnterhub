@@ -4,7 +4,7 @@ import Logo from '../ui/Logo';
 import { isBlank, PlaceholderText } from '../ui/Primitives';
 import { useCookies } from '../../context/CookieContext';
 import { useCompliance, useSiteData } from '../../context/SiteDataContext';
-import { mainLinks } from './Navbar';
+import { mainLinks } from './nav';
 import { useT } from '../../i18n/I18nContext';
 
 const legalLinks = [
@@ -29,7 +29,7 @@ export default function Footer() {
       ].filter(([, value]) => !isBlank(value))
     : [];
   return (
-    <footer className="mt-20 border-t border-line pb-20 lg:pb-0">
+    <footer className="mt-20 border-t border-line pb-20 xl:pb-0">
       <section aria-label={t('Risk warning')} className="border-b border-line bg-red/8">
         <div className="shell flex gap-3 py-5 text-sm leading-relaxed">
           <TriangleAlert className="mt-0.5 size-5 shrink-0 text-red" aria-hidden="true" />

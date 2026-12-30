@@ -26,7 +26,7 @@ export default function CookieBanner() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 40, opacity: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="fixed inset-x-3 z-[60] mx-auto max-w-xl rounded-3xl border border-line p-4 shadow-2xl bottom-[calc(4.25rem+env(safe-area-inset-bottom))] lg:end-6 lg:bottom-6 lg:start-auto lg:mx-0 lg:p-5"
+          className="fixed inset-x-3 z-[60] mx-auto max-w-xl rounded-3xl border border-line p-4 shadow-2xl bottom-[calc(4.25rem+env(safe-area-inset-bottom))] xl:end-6 xl:bottom-6 xl:start-auto xl:mx-0 xl:p-5"
           style={{ background: 'var(--glass-solid)' }}
         >
           <div className="flex gap-3">

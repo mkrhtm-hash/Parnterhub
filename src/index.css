@@ -17,53 +17,31 @@
   --color-on-accent: var(--on-accent);
 }
 
-:root,
-[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #060d1c;
-  --bg-2: #0b1630;
-  --ink: #f2f6f5;
-  --muted: #aab7c8;
-  --faint: #8493a8;
-  --line: rgb(255 255 255 / 0.1);
-  --glass: rgb(255 255 255 / 0.045);
-  --glass-hi: rgb(255 255 255 / 0.09);
-  --glass-solid: rgb(13 24 49 / 0.92);
-  --blue: #5b9dff;
-  --green: #3ddc97;
-  --red: #ff6b7a;
-  --danger: #fda4af;
-  --on-accent: #050b18;
-  --shadow: 0 24px 60px -28px rgb(0 0 0 / 0.75);
-  --glow-1: rgb(91 157 255 / 0.16);
-  --glow-2: rgb(255 107 122 / 0.08);
-  --net-node: 91, 157, 255;
-  --net-line: 140, 170, 210;
-  --net-chart: 61, 220, 151;
-}
-
-[data-theme='light'] {
+:root {
+  /* The site uses two colours only: Burgundy and Warm Ivory. Every other tone is one of them mixed with the other. */
   color-scheme: light;
-  --bg: #f4f5ef;
-  --bg-2: #ffffff;
-  --ink: #0a1830;
-  --muted: #47566b;
-  --faint: #5d6b7e;
-  --line: rgb(10 24 48 / 0.13);
-  --glass: rgb(255 255 255 / 0.72);
-  --glass-hi: rgb(255 255 255 / 0.95);
-  --glass-solid: rgb(255 255 255 / 0.95);
-  --blue: #1d4ed8;
-  --green: #047857;
-  --red: #c8102e;
-  --danger: #be123c;
-  --on-accent: #ffffff;
-  --shadow: 0 22px 50px -30px rgb(10 24 48 / 0.35);
-  --glow-1: rgb(29 78 216 / 0.1);
-  --glow-2: rgb(200 16 46 / 0.06);
-  --net-node: 29, 78, 216;
-  --net-line: 70, 90, 130;
-  --net-chart: 4, 120, 87;
+  --burgundy: #660033;
+  --ivory: #faf7f2;
+  --bg: var(--ivory);
+  --bg-2: color-mix(in srgb, var(--burgundy) 5%, var(--ivory));
+  --ink: var(--burgundy);
+  --muted: color-mix(in srgb, var(--burgundy) 78%, var(--ivory));
+  --faint: color-mix(in srgb, var(--burgundy) 64%, var(--ivory));
+  --line: rgb(102 0 51 / 0.15);
+  --glass: rgb(250 247 242 / 0.78);
+  --glass-hi: color-mix(in srgb, var(--burgundy) 4%, var(--ivory));
+  --glass-solid: rgb(250 247 242 / 0.96);
+  --blue: var(--burgundy);
+  --green: var(--burgundy);
+  --red: var(--burgundy);
+  --danger: var(--burgundy);
+  --on-accent: var(--ivory);
+  --shadow: 0 22px 50px -30px rgb(102 0 51 / 0.35);
+  --glow-1: rgb(102 0 51 / 0.08);
+  --glow-2: rgb(102 0 51 / 0.05);
+  --net-node: 102, 0, 51;
+  --net-line: 102, 0, 51;
+  --net-chart: 102, 0, 51;
 }
 
 @layer base {
@@ -130,6 +108,12 @@
     }
   }
 
+  /* Pages inside the academy area already sit in a padded column beside the sidebar. */
+  .academy-main .shell {
+    max-width: none;
+    padding-inline: 0;
+  }
+
   .glass {
     background: var(--glass);
     border: 1px solid var(--line);
@@ -152,14 +136,14 @@
   }
 
   .text-brand {
-    background: linear-gradient(100deg, var(--blue) 0%, var(--blue) 30%, var(--green) 100%);
+    background: linear-gradient(100deg, var(--burgundy) 0%, var(--burgundy) 45%, color-mix(in srgb, var(--burgundy) 70%, var(--ivory)) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .bg-brand {
-    background: linear-gradient(100deg, var(--blue), var(--green));
+    background: var(--burgundy);
     color: var(--on-accent);
   }
 
@@ -225,9 +209,8 @@
   }
 }
 
-/* Logos that come in a light-background and a dark-background version. */
-[data-theme='light'] .logo-on-dark,
-:root:not([data-theme='light']) .logo-on-light {
+/* Partner logos come in a light-background and a dark-background version. The site is light only. */
+.logo-on-dark {
   display: none;
 }
 
@@ -277,8 +260,7 @@ html[lang='ar'] :is(h1, h2, h3, h4) {
 
 /* Printing or saving an eBook as PDF: black on white, without the site's header, footer or floating buttons. */
 @media print {
-  :root,
-  [data-theme] {
+  :root {
     --bg: #ffffff;
     --ink: #000000;
     --muted: #222222;
@@ -300,7 +282,29 @@ html[lang='ar'] :is(h1, h2, h3, h4) {
   }
 }
 
+/* Landing page orbit: the bubbles circle the centre and stay upright. Hover or keyboard focus pauses it. */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-spin {
+  animation: orbit-spin 60s linear infinite;
+}
+.orbit-counter {
+  animation: orbit-spin 60s linear infinite reverse;
+}
+.orbit:hover :is(.orbit-spin, .orbit-counter),
+.orbit:focus-within :is(.orbit-spin, .orbit-counter) {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .orbit-spin,
+  .orbit-counter {
+    animation: none !important;
+  }
+
   html {
     scroll-behavior: auto;
   }

@@ -67,7 +67,7 @@ export default function HowItWorks() {
         </div>
         <Reveal className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <Button to="/book">{t('Book a Free Consultation')}</Button>
-          <Button to="/broker-match" variant="ghost">{t('Find My Broker Match')}</Button>
+          <Button to="/learning" variant="ghost">{t('Open Learn2Trade')}</Button>
         </Reveal>
       </section>
     </>

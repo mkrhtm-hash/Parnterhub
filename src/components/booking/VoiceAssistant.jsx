@@ -110,7 +110,7 @@ export default function VoiceAssistant({ ticket, firstName }) {
           <p className="mt-4 text-xs leading-relaxed text-muted">
             {t('Noor is an AI, not a person, and does not give financial advice. The call runs through our voice provider, ElevenLabs, and a transcript is kept so your consultant can prepare. Your browser will ask to use your microphone.')}
           </p>
-          {error && <p role="alert" className="mt-3 text-sm text-[var(--red,#f87171)]">{error}</p>}
+          {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
           <Button type="button" onClick={start} className="mt-4 w-full sm:w-auto">
             <Mic className="size-4" aria-hidden="true" />
             {t(state === 'idle' ? 'Start voice call' : 'Call again')}

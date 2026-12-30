@@ -43,14 +43,14 @@ function Frame({ innerRef, play, label, children }) {
             <circle cx="1" cy="1" r="0.9" fill={line} />
           </pattern>
           <filter id={`${id}-blur`} x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="26" /></filter>
-          <filter id={`${id}-shadow`} x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="5" floodColor="#000" floodOpacity="0.28" /></filter>
+          <filter id={`${id}-shadow`} x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="5" floodColor="#33001a" floodOpacity="0.28" /></filter>
           <filter id={`${id}-glow`} x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="3.5" result="b" />
             <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
           <linearGradient id={`${id}-bg`} x1="0" x2="1"><stop offset="0" stopColor={blue} /><stop offset="1" stopColor={green} /></linearGradient>
           <linearGradient id={`${id}-gr`} x1="0" x2="1"><stop offset="0" stopColor={green} /><stop offset="1" stopColor={red} /></linearGradient>
-          <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.14" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#faf7f2" stopOpacity="0.14" /><stop offset="0.5" stopColor="#faf7f2" stopOpacity="0" /></linearGradient>
         </defs>
         <motion.circle cx="70" cy="40" r="70" fill={blue} opacity="0.22" filter={`url(#${id}-blur)`} {...drift(40, 30, 9)} />
         <motion.circle cx="330" cy="150" r="70" fill={green} opacity="0.18" filter={`url(#${id}-blur)`} {...drift(-50, -25, 11)} />
@@ -64,7 +64,7 @@ function Frame({ innerRef, play, label, children }) {
 const Tick = ({ r = 9, color = green }) => (
   <g>
     <circle r={r} fill={color} />
-    <path d={`M${-r * 0.45} 0 L${-r * 0.1} ${r * 0.36} L${r * 0.5} ${-r * 0.36}`} fill="none" stroke="#fff" strokeWidth={r * 0.24} strokeLinecap="round" strokeLinejoin="round" />
+    <path d={`M${-r * 0.45} 0 L${-r * 0.1} ${r * 0.36} L${r * 0.5} ${-r * 0.36}`} fill="none" stroke="#faf7f2" strokeWidth={r * 0.24} strokeLinecap="round" strokeLinejoin="round" />
   </g>
 );
 
@@ -130,7 +130,7 @@ function Selection() {
           </motion.g>
           <motion.g style={{ originX: '50%', originY: '50%' }} {...loop({ opacity: [0, 0, 1, 1, 0], scale: [0.8, 0.8, 1, 1, 0.8] }, [0, 0.52, 0.58, 0.9, 0.97], { opacity: 1, scale: 1 })}>
             <rect x="148" y="150" width="104" height="24" rx="12" fill={`url(#${id}-bg)`} filter={`url(#${id}-glow)`} />
-            <text x="200" y="166.5" fontSize="12.5" fontWeight="700" fill="#fff" textAnchor="middle">{T('3 matches')}</text>
+            <text x="200" y="166.5" fontSize="12.5" fontWeight="700" fill="#faf7f2" textAnchor="middle">{T('3 matches')}</text>
           </motion.g>
         </>
       )}
@@ -159,7 +159,7 @@ function Opening() {
                 <Glass id={id} x={0} y={0} w={116} h={84} r={11} />
                 <path d="M0 11 a11 11 0 0 1 11 -11 h94 a11 11 0 0 1 11 11 v7 h-116 Z" fill={color} />
                 <path d="M0 11 a11 11 0 0 1 11 -11 h94 a11 11 0 0 1 11 11 v7 h-116 Z" fill={`url(#${id}-sheen)`} />
-                <text x="10" y="13" fontSize="9" fontWeight="700" fill="#fff" letterSpacing="0.5">{T(label).toUpperCase()}</text>
+                <text x="10" y="13" fontSize="9" fontWeight="700" fill="#faf7f2" letterSpacing="0.5">{T(label).toUpperCase()}</text>
                 {label === 'ID' ? (
                   <g transform="translate(25 50)">
                     <circle r="15" fill={color} opacity="0.18" />
@@ -187,7 +187,7 @@ function Opening() {
           ))}
           <motion.g style={{ originX: '50%', originY: '50%' }} {...loop({ opacity: [0, 0, 1, 1, 0], scale: [0.85, 0.85, 1, 1, 0.85] }, [0, 0.62, 0.68, 0.9, 0.97], { opacity: 1, scale: 1 })}>
             <rect x="262" y="136" width="108" height="22" rx="11" fill={`url(#${id}-bg)`} filter={`url(#${id}-glow)`} />
-            <text x="316" y="151" fontSize="12" fontWeight="700" fill="#fff" textAnchor="middle">{T('Account ready')}</text>
+            <text x="316" y="151" fontSize="12" fontWeight="700" fill="#faf7f2" textAnchor="middle">{T('Account ready')}</text>
           </motion.g>
           <rect x="26" y="164" width="214" height="7" rx="3.5" fill={line} />
           <motion.rect x="26" y="164" width="214" height="7" rx="3.5" fill={`url(#${id}-bg)`} style={{ originX: 0 }} filter={`url(#${id}-glow)`}
@@ -244,7 +244,7 @@ function Conditions() {
             'linear',
           )}>
             <circle r="9" fill={blue} opacity="0.25" />
-            <circle r="4.5" fill="#fff" stroke={blue} strokeWidth="2.5" />
+            <circle r="4.5" fill="#faf7f2" stroke={blue} strokeWidth="2.5" />
           </motion.g>
           <motion.g {...loop({ opacity: [0, 0, 1, 1, 0] }, [0, 0.58, 0.64, 0.9, 0.97], { opacity: 1 })}>
             <path d="M250 46 V57 M246 46 H254 M246 57 H254" stroke={ink} strokeWidth="1.5" />
@@ -278,13 +278,13 @@ function MkMark({ id, x, y, size }) {
         <linearGradient id={`${id}-k`} gradientUnits="userSpaceOnUse" x1="26" y1="15" x2="36" y2="33"><stop offset="0" stopColor={green} /><stop offset="1" stopColor={red} /></linearGradient>
       </defs>
       <g fill="none" strokeWidth="4.2" strokeLinecap="square" strokeLinejoin="miter" strokeMiterlimit="6">
-        <g transform="translate(0 1)" stroke="#020611" opacity="0.45">
+        <g transform="translate(0 1)" stroke="#33001a" opacity="0.45">
           <path d="M12 33 L12 15 L19 25 L26 15 L26 33" />
           <path d="M35 15 L26 25.5 M29.6 21.4 L36 33" />
         </g>
         <path d="M12 33 L12 15 L19 25 L26 15 L26 33" stroke={`url(#${id}-m)`} />
         <path d="M35 15 L26 25.5 M29.6 21.4 L36 33" stroke={`url(#${id}-k)`} />
-        <g transform="translate(-0.5 -0.6)" stroke="#fff" strokeWidth="0.8" opacity="0.4">
+        <g transform="translate(-0.5 -0.6)" stroke="#faf7f2" strokeWidth="0.8" opacity="0.4">
           <path d="M12 33 L12 15 L19 25 L26 15 L26 33" />
           <path d="M35 15 L26 25.5 M29.6 21.4 L36 33" />
         </g>
@@ -377,7 +377,7 @@ function Support() {
                 <rect x="-18" y="-11" width="36" height="22" rx="11" fill={color} />
                 <path d="M-4 10 L0 16 L4 10 Z" fill={color} />
               </g>
-              {[-7.5, 0, 7.5].map((cx) => <circle key={cx} cx={cx} cy="0" r="2.3" fill="#fff" />)}
+              {[-7.5, 0, 7.5].map((cx) => <circle key={cx} cx={cx} cy="0" r="2.3" fill="#faf7f2" />)}
             </motion.g>
           ))}
           <motion.g style={{ originX: '50%', originY: '50%' }} {...loop({ scale: [0, 0, 1.25, 1, 0] }, [0, 0.93, 0.96, 0.98, 1], { scale: 0 })}>

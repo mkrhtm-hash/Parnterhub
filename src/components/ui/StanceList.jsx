@@ -33,7 +33,7 @@ export default function StanceList({ items, kind, large = false }) {
             <span className={`relative grid shrink-0 place-items-center rounded-xl ${large ? 'size-11' : 'size-9'} ${doing ? 'bg-blue/12 text-blue' : 'bg-red/12 text-red'}`} aria-hidden="true">
               <Icon className={large ? 'size-5' : 'size-[18px]'} />
               <span className={`absolute -end-1 -bottom-1 grid size-4 place-items-center rounded-full ring-2 ring-[var(--bg-2)] ${doing ? 'bg-blue' : 'bg-red'}`}>
-                <Badge className="size-2.5 text-white" strokeWidth={3.5} />
+                <Badge className="size-2.5 text-[var(--ivory)]" strokeWidth={3.5} />
               </span>
             </span>
             <span className="leading-snug">{t(item)}</span>

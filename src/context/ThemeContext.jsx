@@ -1,24 +1,17 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 
-const ThemeContext = createContext(null);
-const KEY = 'partnerhub-theme';
+// The site has one look: Burgundy and Warm Ivory, light only. Kept as a provider so older code can still ask for the theme.
+const ThemeContext = createContext({ theme: 'light', toggle: () => {} });
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
-
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#060d1c' : '#f4f5ef');
     try {
-      localStorage.setItem(KEY, theme);
+      localStorage.removeItem('partnerhub-theme');
     } catch {
-      /* Private browsing can block storage. The theme still works for this visit. */
+      /* Private browsing can block storage. */
     }
-  }, [theme]);
-
-  const toggle = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
-
-  return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
+  }, []);
+  return <ThemeContext.Provider value={{ theme: 'light', toggle: () => {} }}>{children}</ThemeContext.Provider>;
 }
 
 export const useTheme = () => useContext(ThemeContext);

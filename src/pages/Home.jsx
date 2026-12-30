@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CalendarDays, ChartLine, Compass, Globe, GraduationCap, Handshake, LifeBuoy, ShieldCheck, TriangleAlert } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChartLine, Compass, Globe, GraduationCap, Handshake, LifeBuoy, Megaphone, ShieldCheck, TriangleAlert, UserPlus } from 'lucide-react';
+import LandingHero from '../components/landing/LandingHero';
 import NetworkCanvas from '../components/hero/NetworkCanvas';
 import HubVisual from '../components/hero/HubVisual';
 import Button from '../components/ui/Button';
@@ -76,13 +77,7 @@ export default function Home() {
   const { t, ti } = useI18n();
   return (
     <>
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <NetworkCanvas />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
-        </div>
-
-        <div className="border-b border-line bg-red/8">
+      <div className="border-b border-line bg-red/8">
           <p className="shell flex gap-2 py-2.5 text-xs leading-relaxed">
             <TriangleAlert className="mt-px size-4 shrink-0 text-red" aria-hidden="true" />
             <span>
@@ -95,6 +90,15 @@ export default function Home() {
               <Link to="/risk-disclosure" className="font-medium whitespace-nowrap underline underline-offset-2">{t('Full risk disclosure')}</Link>
             </span>
           </p>
+      </div>
+
+
+      <LandingHero />
+
+      <section className="relative isolate overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <NetworkCanvas />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
         </div>
 
         <div className="shell grid items-center gap-8 pt-8 pb-10 md:pt-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-6 lg:pt-14 lg:pb-14">
@@ -113,9 +117,9 @@ export default function Home() {
                 <CalendarDays className="size-4" aria-hidden="true" />
                 {t('Book a Free Consultation')}
               </Button>
-              <Button to="/broker-match" variant="ghost">
-                {t('Find My Broker Match')}
-                <ArrowRight className="size-4" aria-hidden="true" />
+              <Button href="#register" variant="ghost" target={undefined} rel={undefined}>
+                <UserPlus className="size-4" aria-hidden="true" />
+                {t('Register free')}
               </Button>
             </motion.div>
           </div>
@@ -176,12 +180,12 @@ export default function Home() {
 
       <section className="shell grid gap-4 pb-14 md:grid-cols-2 md:pb-24">
         <Reveal>
-          <Link to="/broker-match" className="glass lift group block h-full p-7 md:p-10">
-            <IconTile icon={Compass} />
-            <h2 className="mt-6 text-2xl font-semibold md:text-3xl">{t('Six questions. Three brokers worth a closer look.')}</h2>
-            <p className="mt-3 leading-relaxed text-muted">{t('Each match explains why it fits you, and what you should check.')}</p>
+          <Link to="/how2sell" className="glass lift group block h-full p-7 md:p-10">
+            <IconTile icon={Megaphone} />
+            <h2 className="mt-6 text-2xl font-semibold md:text-3xl">{t('Introduce clients the right way.')}</h2>
+            <p className="mt-3 leading-relaxed text-muted">{t('How2Sell: seven short modules for IBs and introducers, with example wording and the rules to follow.')}</p>
             <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue">
-              {t('Find my broker match')} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+              {t('Open How2Sell')} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true" />
             </span>
           </Link>
         </Reveal>
@@ -191,7 +195,7 @@ export default function Home() {
             <h2 className="mt-6 text-2xl font-semibold md:text-3xl">{t('Learn the basics before you risk real money.')}</h2>
             <p className="mt-3 leading-relaxed text-muted">{t('Short videos and ebooks, each showing exactly what you will learn.')}</p>
             <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-green">
-              {t('Explore learning')} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+              {t('Open Learn2Trade')} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true" />
             </span>
           </Link>
         </Reveal>
@@ -214,7 +218,7 @@ export default function Home() {
               <CalendarDays className="size-4" aria-hidden="true" />
               {t('Book a Free Consultation')}
             </Button>
-            <Button to="/broker-match" variant="ghost">{t('Find My Broker Match')}</Button>
+            <Button href="#register" variant="ghost" target={undefined} rel={undefined}>{t('Register free')}</Button>
           </div>
         </Reveal>
       </section>

@@ -7,6 +7,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { CookieProvider } from './context/CookieContext';
 import { SiteDataProvider } from './context/SiteDataContext';
+import { ClientProvider } from './context/ClientContext';
 import { I18nProvider } from './i18n/I18nContext';
 import './index.css';
 
@@ -19,7 +20,9 @@ createRoot(document.getElementById('root')).render(
             <ToastProvider>
               <CookieProvider>
                 <SiteDataProvider>
-                  <App />
+                  <ClientProvider>
+                    <App />
+                  </ClientProvider>
                 </SiteDataProvider>
               </CookieProvider>
             </ToastProvider>

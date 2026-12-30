@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, KeyRound, LoaderCircle, LogIn, LogOut, Plus, RotateCcw, TriangleAlert, UserPlus } from 'lucide-react';
 import Button from '../components/ui/Button';
 import { PageHeader } from '../components/ui/Primitives';
@@ -8,18 +8,9 @@ import { useSiteData } from '../context/SiteDataContext';
 import { useI18n } from '../i18n/I18nContext';
 import { journeys as serviceList } from '../../shared/journeys';
 import Roadmap, { JourneySummary } from '../components/journey/Roadmap';
-
-async function call(method, body) {
-  const res = await fetch('/api/account', {
-    method,
-    cache: 'no-store',
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data.message || 'We could not do that just now. Please try again.'), { status: res.status, field: data.field });
-  return data;
-}
+import { AcademyFrame } from '../components/layout/AcademyShell';
+import { accountCall as call, useClient } from '../context/ClientContext';
+import { mainLinks } from '../components/layout/nav';
 
 function Field({ id, label, error, hint, children }) {
   const { t } = useI18n();
@@ -43,7 +34,7 @@ function ServicePicker({ value, onChange, error }) {
   const toggle = (id) => onChange(value.includes(id) ? value.filter((v) => v !== id) : [...value, id]);
   return (
     <fieldset>
-      <legend className="mb-1.5 text-sm font-medium">{t('Services you would like')}</legend>
+      <legend className="mb-1.5 text-sm font-medium">{t('Services you would like (optional)')}</legend>
       <div className="grid gap-2 sm:grid-cols-2">
         {serviceList.map((s) => {
           const on = value.includes(s.id);
@@ -85,7 +76,6 @@ function SignUp({ onDone }) {
     if (form.name.trim().length < 2) found.name = 'Please enter your full name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) found.email = 'Please enter a valid email address.';
     if (form.password.length < 8) found.password = 'Please use at least 8 characters.';
-    if (!form.services.length) found.services = 'Please choose at least one service.';
     if (!form.consent) found.consent = 'Please agree to the Privacy Policy to continue.';
     setErrors(found);
     if (Object.keys(found).length) return;
@@ -271,64 +261,69 @@ function MyJourney({ data, onChange, onSignOut }) {
   );
 }
 
+/** Where to go after signing in: the locked tab the visitor asked for, or the dashboard. */
+function safeNext(value) {
+  return typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') ? value : '/dashboard';
+}
+
 export default function Account() {
   const { t } = useI18n();
-  usePageMeta('My Journey', 'Sign in to see your roadmap with MKPips, stop by stop.');
-  const [state, setState] = useState({ status: 'loading' });
-  const [mode, setMode] = useState('signup');
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const { status, data, refresh, signedIn, signOut } = useClient();
+  const next = params.get('next');
+  const wanted = next ? mainLinks.find((l) => next.startsWith(l.to)) : null;
+  const [mode, setMode] = useState(params.get('mode') === 'signin' ? 'signin' : 'signup');
+  const isMember = status === 'signedIn';
+  usePageMeta(isMember ? 'My Journey' : 'Register', 'Create a free account to open Learn2Trade, How2Sell, Partners/IB and your journey with MKPips.');
 
-  const load = useCallback(async () => {
-    setState({ status: 'loading' });
-    try {
-      setState({ status: 'ready', data: await call('GET') });
-    } catch (err) {
-      setState({ status: err.status === 401 ? 'signedOut' : 'error' });
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  const signOut = async () => {
-    await call('DELETE').catch(() => {});
-    setMode('signin');
-    setState({ status: 'signedOut' });
-  };
-  const ready = (data) => {
-    window.scrollTo({ top: 0 });
-    setState({ status: 'ready', data });
+  const ready = (profile) => {
+    signedIn(profile);
+    navigate(safeNext(next), { replace: true });
   };
 
-  const signedIn = state.status === 'ready';
+  if (isMember) {
+    return (
+      <AcademyFrame>
+        <PageHeader eyebrow="My Journey" title="Your journey with MKPips" intro="Every step of the services you chose, in order. We tick each stop as it is done." />
+        <section className="shell min-h-[40vh] pb-16">
+          {data.journeys.length === 0 && (
+            <p className="glass mx-auto mb-8 max-w-3xl p-5 text-sm leading-relaxed text-muted">
+              {t('You have not chosen a service yet. Add one below and its roadmap appears here.')}
+            </p>
+          )}
+          <MyJourney data={data} onChange={signedIn} onSignOut={async () => { await signOut(); navigate('/'); }} />
+        </section>
+      </AcademyFrame>
+    );
+  }
+
   return (
     <>
       <PageHeader
-        eyebrow={signedIn ? 'My Journey' : 'Client account'}
-        title={signedIn ? 'Your journey with MKPips' : 'Follow your journey with MKPips'}
-        intro={signedIn
-          ? 'Every step of the services you chose, in order. We tick each stop as it is done.'
-          : 'Create an account to see your roadmap for each service you choose, from the first call to the last check-in.'}
+        eyebrow={wanted ? 'Opens after registration' : 'Client account'}
+        title={wanted ? t('Register free to open {tab}', { tab: t(wanted.label) }) : 'Create your free MKPips account'}
+        intro="One account opens every tab: Learn2Trade, How2Sell, Partners/IB, About, Services and your own journey roadmap."
       />
       <section className="shell min-h-[40vh] pb-16">
-        {state.status === 'loading' && (
+        {status === 'loading' && (
           <p role="status" className="flex items-center justify-center gap-2 py-10 text-sm text-muted">
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
             {t('Loading')}
           </p>
         )}
 
-        {state.status === 'error' && (
+        {status === 'error' && (
           <div role="alert" className="glass mx-auto max-w-md p-8 text-center">
             <p className="text-sm text-muted">{t('We could not load this right now.')}</p>
-            <Button variant="ghost" className="mt-5" onClick={load}>
+            <Button variant="ghost" className="mt-5" onClick={refresh}>
               <RotateCcw className="size-4" aria-hidden="true" />
               {t('Try again')}
             </Button>
           </div>
         )}
 
-        {state.status === 'signedOut' && (
+        {status === 'signedOut' && (
           <div className="glass mx-auto max-w-2xl p-5 md:p-8">
             <div role="group" aria-label={t('Account')} className="mb-6 grid grid-cols-2 gap-1 rounded-2xl border border-line bg-[var(--glass)] p-1.5">
               {[['signup', 'Create account'], ['signin', 'Sign in']].map(([id, label]) => (
@@ -350,8 +345,6 @@ export default function Account() {
             </p>
           </div>
         )}
-
-        {signedIn && <MyJourney data={state.data} onChange={(data) => setState({ status: 'ready', data })} onSignOut={signOut} />}
       </section>
     </>
   );

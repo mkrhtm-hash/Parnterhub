@@ -48,7 +48,7 @@ export default function CompareDialog({ open, brokers, onClose }) {
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby="compare-title"
-      className="m-auto max-h-[92dvh] w-[min(64rem,calc(100vw-1.5rem))] rounded-3xl border border-line text-ink shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[92dvh] w-[min(64rem,calc(100vw-1.5rem))] rounded-3xl border border-line text-ink shadow-2xl backdrop:bg-[#33001a]/60 backdrop:backdrop-blur-sm"
       style={{ background: 'var(--bg-2)' }}
     >
       <div className="flex items-center justify-between gap-3 border-b border-line p-5">

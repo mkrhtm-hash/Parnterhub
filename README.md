@@ -1,6 +1,6 @@
 # MKPips
 
-Consultancy website for FX and CFD traders. React, Vite, Tailwind CSS, Framer Motion, React Router and lucide-react, with a Neon Postgres database behind functions in `/api`.
+Broker-introducer and academy website for FX and CFD traders and introducers. React, Vite, Tailwind CSS, Framer Motion, React Router and lucide-react, with a Neon Postgres database behind functions in `/api`.
 
 ## Run it
 
@@ -25,10 +25,13 @@ This starts the site and a small local API server on port 3101. That server load
 | Tables | `db/schema.sql` |
 | Starting data | `db/seed.sql` |
 | API routes | `api/` (`_lib` holds shared helpers and is not a route) |
-| Match scoring | `src/lib/matchEngine.js` |
+| Landing orbit gallery and sign-up card | `src/components/landing/`, tab texts in `src/data/tabs.js` |
+| How2Sell course | `src/data/how2sell.js` |
+| Top-bar tabs, academy sidebar and which pages are locked | `src/components/layout/nav.js` |
 | Wording that shows even if the database is down | `src/data/staticContent.js` |
 | Optional analytics and marketing scripts, loaded only after Accept | `src/context/CookieContext.jsx` |
-| Colours and theme | `src/index.css` |
+| Colours (Burgundy #660033 and Warm Ivory #FAF7F2 only) | `src/index.css` |
+| Tab photos (StockSnap, CC0, turned into burgundy duotones) | `public/tabs/` |
 
 The connection string is only read on the server. Nothing under `src/` touches the database directly.
 
@@ -110,9 +113,18 @@ SELECT * FROM consultations ORDER BY created_at DESC;
 
 You can also read bookings and opinions at `/admin`, which is protected by the `ADMIN_PASSWORD` environment variable. Set it in `.env` and in Vercel. To change the password, update it in Vercel and redeploy. Only `/api/admin` returns these rows, and only after sign-in. Nothing notifies you yet when a request arrives. To add an email or CRM notification, edit `api/consultations.js`.
 
+## Registration, the academy and locked tabs
+
+Visitors see only the landing page (the burgundy panel with the orbit gallery, the sign-up card, and the earlier landing content below), the sign-in page and the legal pages. Every other tab (About, Partners/IB, Learn2Trade, How2Sell, Services, How It Works, Book a call) shows a lock and opens after registration. A visitor who opens a locked link is sent to `/account?next=...` and returns to that tab once registered. Signed-in clients land on `/dashboard` and see the academy sidebar beside each page.
+
+- Locking is done by `RequireClient` in `src/components/layout/AcademyShell.jsx`; the list of locked pages is the `RequireClient` block in `src/App.jsx`.
+- The legal pages stay public on purpose: the sign-up consent links to the Terms and Privacy Policy, so people must be able to read them first.
+- How2Sell progress ("Mark as done") is kept in the visitor's browser, not in the database.
+- Broker Match has been removed; `/broker-match` now goes to the landing page. `/learn2trade` goes to Learn2Trade (`/learning`).
+
 ## Client accounts and My Journey
 
-Clients create an account at `/account` (the person icon in the header, or "My Journey" in the phone menu) with their name, email, a password and the services they want. Each service gives them a roadmap of stops, shown as one trail in date order with a "You are here" marker on the first stop not yet done. A link like `/account?service=account-opening` ticks that service in advance.
+Clients create an account from the landing page card or at `/account` with their name, email and a password. Choosing a service is optional and can be done later from My Journey. Each service gives them a roadmap of stops, shown as one trail in date order with a "You are here" marker on the first stop not yet done. A link like `/account?service=account-opening` ticks that service in advance.
 
 - **The stops for each service** are in `shared/journeys.js` (title, short note, and how many days after sign-up each stop is due). Changing that file affects new sign-ups only. If you change a stop's wording, add its Urdu and Arabic in `src/i18n/ur.json` and `ar.json` too.
 - **Updating a client's roadmap:** in `/admin`, open **Clients**, then a client. Tick a stop when it is done, change its date, or edit its note. You can also add or remove a service.

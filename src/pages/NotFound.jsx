@@ -13,7 +13,7 @@ export default function NotFound() {
       <p className="mt-3 text-muted">{t("Let's get you back on track.")}</p>
       <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
         <Button to="/">{t('Back to home')}</Button>
-        <Button to="/broker-match" variant="ghost">{t('Find My Broker Match')}</Button>
+        <Button to="/dashboard" variant="ghost">{t('Go to my dashboard')}</Button>
       </div>
     </section>
   );

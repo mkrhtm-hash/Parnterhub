@@ -103,7 +103,7 @@ export default function Ebook() {
       </div>
 
       <div className="mt-4 max-w-3xl">
-        <p className="eyebrow flex items-center gap-2"><BookOpen className="size-4" aria-hidden="true" />{t('MKPips eBook')}</p>
+        <p className="eyebrow flex items-center gap-2"><BookOpen className="size-4" aria-hidden="true" />{t('TradeStep eBook')}</p>
         <h1 className="mt-3 text-4xl font-semibold md:text-5xl">{book.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted">{book.subtitle}</p>
       </div>
@@ -172,7 +172,7 @@ export default function Ebook() {
             <PageBody page={p} number={i + 1} />
           </section>
         ))}
-        <p className="mt-10 text-xs">{notAdvice} {t('© MKPips. Written for MKPips readers.')}</p>
+        <p className="mt-10 text-xs">{notAdvice} {t('© TradeStep. Written for TradeStep readers.')}</p>
       </div>
     </article>
   );

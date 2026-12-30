@@ -121,7 +121,7 @@ function SignUp({ onDone }) {
         <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
           <input type="checkbox" checked={form.consent} onChange={update('consent')} className="mt-1 size-4 shrink-0 accent-[var(--blue)]" />
           <span>
-            {t('I agree that MKPips keeps my details and my roadmap to provide the services I chose, as set out in the')}{' '}
+            {t('I agree that TradeStep keeps my details and my roadmap to provide the services I chose, as set out in the')}{' '}
             <Link to="/privacy" className="underline underline-offset-2">{t('Privacy Policy')}</Link>.
           </span>
         </label>
@@ -255,7 +255,7 @@ function MyJourney({ data, onChange, onSignOut }) {
       </div>
 
       <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-muted">
-        {t('MKPips does not give investment advice. Every decision about brokers and trading is yours. CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.')}
+        {t('TradeStep does not give investment advice. Every decision about brokers and trading is yours. CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.')}
       </p>
     </>
   );
@@ -275,7 +275,7 @@ export default function Account() {
   const wanted = next ? mainLinks.find((l) => next.startsWith(l.to)) : null;
   const [mode, setMode] = useState(params.get('mode') === 'signin' ? 'signin' : 'signup');
   const isMember = status === 'signedIn';
-  usePageMeta(isMember ? 'My Journey' : 'Register', 'Create a free account to open Learn2Trade, How2Sell, Partners/IB and your journey with MKPips.');
+  usePageMeta(isMember ? 'My Journey' : 'Register', 'Create a free account to open Learn2Trade, How2Sell, Partners/IB and your journey with TradeStep.');
 
   const ready = (profile) => {
     signedIn(profile);
@@ -285,7 +285,7 @@ export default function Account() {
   if (isMember) {
     return (
       <AcademyFrame>
-        <PageHeader eyebrow="My Journey" title="Your journey with MKPips" intro="Every step of the services you chose, in order. We tick each stop as it is done." />
+        <PageHeader eyebrow="My Journey" title="Your journey with TradeStep" intro="Every step of the services you chose, in order. We tick each stop as it is done." />
         <section className="shell min-h-[40vh] pb-16">
           {data.journeys.length === 0 && (
             <p className="glass mx-auto mb-8 max-w-3xl p-5 text-sm leading-relaxed text-muted">
@@ -302,7 +302,7 @@ export default function Account() {
     <>
       <PageHeader
         eyebrow={wanted ? 'Opens after registration' : 'Client account'}
-        title={wanted ? t('Register free to open {tab}', { tab: t(wanted.label) }) : 'Create your free MKPips account'}
+        title={wanted ? t('Register free to open {tab}', { tab: t(wanted.label) }) : 'Create your free TradeStep account'}
         intro="One account opens every tab: Learn2Trade, How2Sell, Partners/IB, About, Services and your own journey roadmap."
       />
       <section className="shell min-h-[40vh] pb-16">

@@ -269,7 +269,7 @@ function Conditions() {
   );
 }
 
-/** The engraved MK monogram from the site logo, as a nested SVG. */
+/** The engraved TS monogram from the site logo, as a nested SVG. */
 function MkMark({ id, x, y, size }) {
   return (
     <svg x={x - size / 2} y={y - size / 2} width={size} height={size} viewBox="0 0 48 48" overflow="visible">
@@ -277,23 +277,23 @@ function MkMark({ id, x, y, size }) {
         <linearGradient id={`${id}-m`} gradientUnits="userSpaceOnUse" x1="12" y1="15" x2="26" y2="33"><stop offset="0" stopColor={blue} /><stop offset="1" stopColor={green} /></linearGradient>
         <linearGradient id={`${id}-k`} gradientUnits="userSpaceOnUse" x1="26" y1="15" x2="36" y2="33"><stop offset="0" stopColor={green} /><stop offset="1" stopColor={red} /></linearGradient>
       </defs>
-      <g fill="none" strokeWidth="4.2" strokeLinecap="square" strokeLinejoin="miter" strokeMiterlimit="6">
+      <g fill="none" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" strokeMiterlimit="6">
         <g transform="translate(0 1)" stroke="#06122e" opacity="0.45">
-          <path d="M12 33 L12 15 L19 25 L26 15 L26 33" />
-          <path d="M35 15 L26 25.5 M29.6 21.4 L36 33" />
+          <path d="M11 15 L25 15 M18 15 L18 33" />
+          <path d="M36 16.6 Q33.6 15 31 15 Q26.8 15 26.8 19.2 Q26.8 22.6 31.2 23.8 Q35.6 25 35.6 28.8 Q35.6 33 31 33 Q28.2 33 26 31.2" />
         </g>
-        <path d="M12 33 L12 15 L19 25 L26 15 L26 33" stroke={`url(#${id}-m)`} />
-        <path d="M35 15 L26 25.5 M29.6 21.4 L36 33" stroke={`url(#${id}-k)`} />
+        <path d="M11 15 L25 15 M18 15 L18 33" stroke={`url(#${id}-m)`} />
+        <path d="M36 16.6 Q33.6 15 31 15 Q26.8 15 26.8 19.2 Q26.8 22.6 31.2 23.8 Q35.6 25 35.6 28.8 Q35.6 33 31 33 Q28.2 33 26 31.2" stroke={`url(#${id}-k)`} />
         <g transform="translate(-0.5 -0.6)" stroke="#ffffff" strokeWidth="0.8" opacity="0.4">
-          <path d="M12 33 L12 15 L19 25 L26 15 L26 33" />
-          <path d="M35 15 L26 25.5 M29.6 21.4 L36 33" />
+          <path d="M11 15 L25 15 M18 15 L18 33" />
+          <path d="M36 16.6 Q33.6 15 31 15 Q26.8 15 26.8 19.2 Q26.8 22.6 31.2 23.8 Q35.6 25 35.6 28.8 Q35.6 33 31 33 Q28.2 33 26 31.2" />
         </g>
       </g>
     </svg>
   );
 }
 
-/* 4. Ongoing support: you, MKPips and your broker, with messages travelling between you. */
+/* 4. Ongoing support: you, TradeStep and your broker, with messages travelling between you. */
 function Support() {
   const T = useT();
   const D = 7;
@@ -314,7 +314,7 @@ function Support() {
     { ...along(hub, you, 0.78, 0.94), color: green },
   ];
   return (
-    <Frame innerRef={ref} play={play} label="You, MKPips and your broker are connected. A message travels from you to MKPips and on to the broker, and a reply comes back the same way.">
+    <Frame innerRef={ref} play={play} label="You, TradeStep and your broker are connected. A message travels from you to TradeStep and on to the broker, and a reply comes back the same way.">
       {(id) => (
         <>
           <defs>
@@ -333,7 +333,7 @@ function Support() {
             </g>
           ))}
 
-          {/* MKPips hub: pulse, a slowly turning ring and the engraved MK mark. */}
+          {/* TradeStep hub: pulse, a slowly turning ring and the engraved TS mark. */}
           <motion.circle cx={hub[0]} cy={hub[1]} r="30" fill="none" stroke={green} strokeWidth="2" style={{ originX: '50%', originY: '50%' }}
             {...loop({ scale: [1, 1.65, 1.65], opacity: [0.55, 0, 0] }, [0, 0.35, 1], { scale: 1, opacity: 0 }, 'easeOut')} />
           <g filter={`url(#${id}-shadow)`}>
@@ -348,7 +348,7 @@ function Support() {
             <circle cx={hub[0] - 30.3} cy={hub[1] + 17.5} r="3" fill={red} />
           </g>
           <MkMark id={id} x={hub[0]} y={hub[1]} size={46} />
-          <text x={hub[0]} y={hub[1] + 56} fontSize="16" fontWeight="800" letterSpacing="-0.3" textAnchor="middle" fill={`url(#${id}-word)`}>MKPips</text>
+          <text x={hub[0]} y={hub[1] + 56} fontSize="16" fontWeight="800" letterSpacing="-0.3" textAnchor="middle" fill={`url(#${id}-word)`}>TradeStep</text>
 
           {/* You */}
           <g filter={`url(#${id}-shadow)`}>

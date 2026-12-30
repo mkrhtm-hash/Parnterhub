@@ -21,7 +21,7 @@ export const academyGroups = [
     ],
   },
   {
-    title: 'MKPips',
+    title: 'TradeStep',
     links: [
       { to: '/services', label: 'Services', Icon: Layers },
       { to: '/how-it-works', label: 'How It Works', Icon: ListChecks },

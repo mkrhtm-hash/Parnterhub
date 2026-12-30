@@ -1,4 +1,4 @@
-# MKPips
+# TradeStep
 
 Broker-introducer and academy website for FX and CFD traders and introducers. React, Vite, Tailwind CSS, Framer Motion, React Router and lucide-react, with a Neon Postgres database behind functions in `/api`.
 
@@ -101,7 +101,7 @@ node scripts/i18n-extract.js
 
 It updates `source.json` and reports how many strings each language is missing. Add the new translations to `ur.json` and `ar.json` under the codes listed in `source.json`. Keep placeholders such as `{name}` exactly as they are.
 
-The translations were drafted for MKPips and have not yet been reviewed by native speakers. Have the legal pages, risk warnings and broker details checked before you rely on them. The translated legal pages say that the English version is the legally binding one.
+The translations were drafted for TradeStep and have not yet been reviewed by native speakers. Have the legal pages, risk warnings and broker details checked before you rely on them. The translated legal pages say that the English version is the legally binding one.
 
 ## Consultation requests
 

@@ -82,16 +82,16 @@ function Hero() {
   );
 }
 
-/** 2. About: one clear statement of what MKPips is. */
+/** 2. About: one clear statement of what TradeStep is. */
 function About() {
   const { t } = useI18n();
   return (
     <section className="shell py-16 md:py-24">
       <Reveal className="mx-auto max-w-3xl text-center">
-        <Eyebrow className="justify-center">{t('About MKPips')}</Eyebrow>
+        <Eyebrow className="justify-center">{t('About TradeStep')}</Eyebrow>
         <h2 className="mt-4 text-3xl leading-tight font-semibold md:text-[2.6rem]">{t('A broker introducer and a free academy, in one place.')}</h2>
         <p className="mt-5 leading-relaxed text-muted">
-          {t('MKPips helps people choose a regulated FX and CFD broker that accepts clients from their country, and explains costs and risks in plain words before anyone opens an account. Our free academy teaches new traders the basics, and teaches introducers how to refer clients honestly.')}
+          {t('TradeStep helps people choose a regulated FX and CFD broker that accepts clients from their country, and explains costs and risks in plain words before anyone opens an account. Our free academy teaches new traders the basics, and teaches introducers how to refer clients honestly.')}
         </p>
         <p className="mt-6 text-xs font-bold tracking-wider text-[var(--navy)] uppercase">{t('What we value')}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">{t('Honesty, plain words, regulated brokers and no pressure.')}</p>
@@ -197,7 +197,7 @@ function Steps() {
         <div className="flex flex-col items-center gap-5 text-center">
           <div>
             <Eyebrow light className="justify-center">{t('How it works')}</Eyebrow>
-            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{t('Your path with MKPips')}</h2>
+            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{t('Your path with TradeStep')}</h2>
           </div>
           <div className="flex gap-2" dir="ltr">
             <button type="button" onClick={() => go(-1)} aria-label={t('Previous step')} className="grid size-11 place-items-center rounded-xl border border-[var(--white)]/30 hover:bg-[var(--white)]/10">
@@ -267,7 +267,7 @@ function Numbers() {
         <div className="mx-auto max-w-2xl text-center">
           <div>
             <Eyebrow light className="justify-center">{t('In numbers')}</Eyebrow>
-            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{t('MKPips at a glance')}</h2>
+            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{t('TradeStep at a glance')}</h2>
           </div>
           <p className="mt-4 leading-relaxed text-[var(--white)]/80">
             {t('No promises about profits. Just experience in the industry, a free academy in three languages, and introductions to regulated brokers.')}

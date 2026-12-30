@@ -103,7 +103,7 @@ export default function Footer() {
             <strong className="font-medium text-muted">{t('General information only:')} </strong>
             {compliance.notAdvice}
           </p>
-          <p>{t('© {year} MKPips. All rights reserved.', { year: new Date().getFullYear() })}</p>
+          <p>{t('© {year} TradeStep. All rights reserved.', { year: new Date().getFullYear() })}</p>
         </div>
       </div>
     </footer>

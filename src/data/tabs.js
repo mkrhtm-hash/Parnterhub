@@ -11,7 +11,7 @@ export const tabs = [
     hero: '/tabs/about-hd.webp',
     images: ['/tabs/about-hd.webp', '/tabs/about-1.webp', '/tabs/about-2.webp'],
     title: 'An introducer you can talk to',
-    intro: 'MKPips introduces clients to regulated FX and CFD brokers and runs a free academy, guided by 15+ years in the industry. We explain your options; the decision is always yours.',
+    intro: 'TradeStep introduces clients to regulated FX and CFD brokers and runs a free academy, guided by 15+ years in the industry. We explain your options; the decision is always yours.',
     example: 'A first-time trader in Dubai wants a broker regulated in the UAE. We show them which regulator to look for, how to check a licence on the official register, and what to ask before opening an account.',
     points: ['Who we are and how we work', 'How we are paid, stated up front', 'What we do and what we never do'],
   },

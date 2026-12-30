@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="512" height="512" role="img" aria-label="MKPips logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="512" height="512" role="img" aria-label="TradeStep logo">
   <defs>
     <linearGradient id="m" gradientUnits="userSpaceOnUse" x1="12" y1="15" x2="26" y2="33">
-      <stop offset="0" stop-color="#5b9dff"/>
-      <stop offset="1" stop-color="#3ddc97"/>
+      <stop offset="0" stop-color="#0b1f4b"/>
+      <stop offset="1" stop-color="#34548a"/>
     </linearGradient>
     <linearGradient id="k" gradientUnits="userSpaceOnUse" x1="26" y1="15" x2="36" y2="33">
-      <stop offset="0" stop-color="#3ddc97"/>
-      <stop offset="1" stop-color="#ff6b7a"/>
+      <stop offset="0" stop-color="#34548a"/>
+      <stop offset="1" stop-color="#6f87b3"/>
     </linearGradient>
     <radialGradient id="face" cx="0.38" cy="0.32" r="0.75">
-      <stop offset="0" stop-color="#5b9dff" stop-opacity="0.24"/>
-      <stop offset="1" stop-color="#5b9dff" stop-opacity="0.04"/>
+      <stop offset="0" stop-color="#0b1f4b" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#0b1f4b" stop-opacity="0.04"/>
     </radialGradient>
   </defs>
 
   <!-- Globe -->
-  <circle cx="24" cy="24" r="17.5" fill="url(#face)" stroke="#5b9dff" stroke-opacity="0.55" stroke-width="0.9"/>
-  <g fill="none" stroke="#5b9dff" stroke-opacity="0.28" stroke-width="0.6">
+  <circle cx="24" cy="24" r="17.5" fill="url(#face)" stroke="#0b1f4b" stroke-opacity="0.55" stroke-width="0.9"/>
+  <g fill="none" stroke="#0b1f4b" stroke-opacity="0.28" stroke-width="0.6">
     <ellipse cx="24" cy="24" rx="7.5" ry="17.5"/>
     <ellipse cx="24" cy="24" rx="14" ry="17.5"/>
     <path d="M8.2 16.5 Q24 21 39.8 16.5 M8.2 31.5 Q24 27 39.8 31.5"/>
@@ -26,26 +26,26 @@
   <g>
     <animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="24s" repeatCount="indefinite"/>
     <g fill="none" stroke-width="1.1" stroke-linecap="round" opacity="0.75">
-      <path d="M29.20 3.14 A21.5 21.5 0 0 1 44.67 29.93" stroke="#5b9dff"/>
-      <path d="M39.47 38.94 A21.5 21.5 0 0 1 8.53 38.94" stroke="#3ddc97"/>
-      <path d="M3.33 29.93 A21.5 21.5 0 0 1 18.80 3.14" stroke="#ff6b7a"/>
+      <path d="M29.20 3.14 A21.5 21.5 0 0 1 44.67 29.93" stroke="#0b1f4b"/>
+      <path d="M39.47 38.94 A21.5 21.5 0 0 1 8.53 38.94" stroke="#34548a"/>
+      <path d="M3.33 29.93 A21.5 21.5 0 0 1 18.80 3.14" stroke="#6f87b3"/>
     </g>
-    <circle cx="24" cy="2.5" r="3.3" fill="#5b9dff" opacity="0.25"/><circle cx="24" cy="2.5" r="2.1" fill="#5b9dff"/>
-    <circle cx="42.62" cy="34.75" r="3.3" fill="#3ddc97" opacity="0.25"/><circle cx="42.62" cy="34.75" r="2.1" fill="#3ddc97"/>
-    <circle cx="5.38" cy="34.75" r="3.3" fill="#ff6b7a" opacity="0.25"/><circle cx="5.38" cy="34.75" r="2.1" fill="#ff6b7a"/>
+    <circle cx="24" cy="2.5" r="3.3" fill="#0b1f4b" opacity="0.25"/><circle cx="24" cy="2.5" r="2.1" fill="#0b1f4b"/>
+    <circle cx="42.62" cy="34.75" r="3.3" fill="#34548a" opacity="0.25"/><circle cx="42.62" cy="34.75" r="2.1" fill="#34548a"/>
+    <circle cx="5.38" cy="34.75" r="3.3" fill="#6f87b3" opacity="0.25"/><circle cx="5.38" cy="34.75" r="2.1" fill="#6f87b3"/>
   </g>
 
-  <!-- Engraved MK: cut shadow, face, bevel highlight -->
-  <g fill="none" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="6">
-    <g transform="translate(0 0.9)" opacity="0.55" stroke="#020611">
-      <path d="M12 33 L12 15 L19 25 L26 15 L26 33"/>
-      <path d="M35 15 L26 25.5 M29.6 21.4 L36 33"/>
+  <!-- Engraved TS: cut shadow, face, bevel highlight -->
+  <g fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="6">
+    <g transform="translate(0 0.9)" opacity="0.55" stroke="#06122e">
+      <path d="M11 15 L25 15 M18 15 L18 33"/>
+      <path d="M36 16.6 Q33.6 15 31 15 Q26.8 15 26.8 19.2 Q26.8 22.6 31.2 23.8 Q35.6 25 35.6 28.8 Q35.6 33 31 33 Q28.2 33 26 31.2"/>
     </g>
-    <path d="M12 33 L12 15 L19 25 L26 15 L26 33" stroke="url(#m)"/>
-    <path d="M35 15 L26 25.5 M29.6 21.4 L36 33" stroke="url(#k)"/>
+    <path d="M11 15 L25 15 M18 15 L18 33" stroke="url(#m)"/>
+    <path d="M36 16.6 Q33.6 15 31 15 Q26.8 15 26.8 19.2 Q26.8 22.6 31.2 23.8 Q35.6 25 35.6 28.8 Q35.6 33 31 33 Q28.2 33 26 31.2" stroke="url(#k)"/>
     <g transform="translate(-0.45 -0.6)" opacity="0.35" stroke="#ffffff" stroke-width="0.7">
-      <path d="M12 33 L12 15 L19 25 L26 15 L26 33"/>
-      <path d="M35 15 L26 25.5 M29.6 21.4 L36 33"/>
+      <path d="M11 15 L25 15 M18 15 L18 33"/>
+      <path d="M36 16.6 Q33.6 15 31 15 Q26.8 15 26.8 19.2 Q26.8 22.6 31.2 23.8 Q35.6 25 35.6 28.8 Q35.6 33 31 33 Q28.2 33 26 31.2"/>
     </g>
   </g>
 </svg>

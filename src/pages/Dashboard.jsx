@@ -121,7 +121,7 @@ function StatCard({ Icon, label, value, note, to }) {
 
 export default function Dashboard() {
   const { t } = useI18n();
-  usePageMeta('Dashboard', 'Your MKPips dashboard.');
+  usePageMeta('Dashboard', 'Your TradeStep dashboard.');
   const { data } = useClient();
   const site = useSiteData();
   const { done } = useHow2SellProgress();
@@ -206,7 +206,7 @@ export default function Dashboard() {
       </div>
 
       <p className="mt-10 text-center text-xs leading-relaxed text-muted">
-        {t('For learning only. MKPips does not give investment advice. CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.')}
+        {t('For learning only. TradeStep does not give investment advice. CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.')}
       </p>
     </div>
   );

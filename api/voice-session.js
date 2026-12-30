@@ -2,7 +2,7 @@ import { getSql } from './_lib/db.js';
 import { route } from './_lib/handler.js';
 import { readVoiceTicket } from './_lib/voiceTicket.js';
 
-// Starts a voice call with the MKPips AI assistant (an ElevenLabs agent) for someone who has just booked.
+// Starts a voice call with the TradeStep AI assistant (an ElevenLabs agent) for someone who has just booked.
 // The ElevenLabs API key stays here on the server. The browser gets a one-off conversation token,
 // plus the booking details the assistant may mention, read from the database rather than from the browser.
 

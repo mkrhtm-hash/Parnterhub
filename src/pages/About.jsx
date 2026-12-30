@@ -16,7 +16,7 @@ const values = [
 
 export default function About() {
   const { company, founder } = useSiteData().data;
-  usePageMeta('About', 'Meet the founder of MKPips and the values behind the service: transparency, client-first advice and regulated partners only.');
+  usePageMeta('About', 'Meet the founder of TradeStep and the values behind the service: transparency, client-first advice and regulated partners only.');
   const lineRef = useRef(null);
   const t = useT();
   const { scrollYProgress } = useScroll({ target: lineRef, offset: ['start 80%', 'end 60%'] });
@@ -26,7 +26,7 @@ export default function About() {
 
   return (
     <>
-      <PageHeader eyebrow="About" title="Built on 15+ years of conversations with traders." intro="MKPips exists because choosing a broker should not depend on who has the loudest advert." />
+      <PageHeader eyebrow="About" title="Built on 15+ years of conversations with traders." intro="TradeStep exists because choosing a broker should not depend on who has the loudest advert." />
 
       <section className="shell">
         <Reveal className={`glass grid gap-8 p-6 md:p-10 ${founder.photo ? 'md:grid-cols-[17rem_1fr]' : ''}`}>

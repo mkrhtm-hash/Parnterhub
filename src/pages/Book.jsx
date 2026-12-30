@@ -131,7 +131,7 @@ export default function Book({ testMode = false, expert = false }) {
   const { countries, options } = source;
   const consultation = testMode ? testBooking.consultation : siteData.consultation;
   const { experienceLevels } = options;
-  usePageMeta(expert ? false : testMode ? 'Test Booking Form' : 'Book a Consultation', 'Book a free consultation with MKPips. Pick a time and tell us what you need. We never ask for passwords, payment details or ID documents here.');
+  usePageMeta(expert ? false : testMode ? 'Test Booking Form' : 'Book a Consultation', 'Book a free consultation with TradeStep. Pick a time and tell us what you need. We never ask for passwords, payment details or ID documents here.');
   const toast = useToast();
   const [params] = useSearchParams();
   const [date, setDate] = useState(null);
@@ -388,7 +388,7 @@ export default function Book({ testMode = false, expert = false }) {
                 {form.consent && <Check className="size-3.5" aria-hidden="true" />}
               </span>
               <span className="text-muted">
-                {ti('I agree that MKPips may contact me about this request and handle my details as set out in the {link}. I understand that CFDs carry a high risk of losing money and that MKPips may receive compensation from partner brokers.', {
+                {ti('I agree that TradeStep may contact me about this request and handle my details as set out in the {link}. I understand that CFDs carry a high risk of losing money and that TradeStep may receive compensation from partner brokers.', {
                   link: <Link to="/privacy" className="font-medium text-ink underline underline-offset-2">{t('Privacy Policy')}</Link>,
                 })}
               </span>

@@ -155,7 +155,7 @@ export default function RegisterCard() {
               <span>
                 {t('I agree to the')} <Link to="/terms" className="underline underline-offset-2">{t('Terms')}</Link> {t('and the')}{' '}
                 <Link to="/privacy" className="underline underline-offset-2">{t('Privacy Policy')}</Link>
-                {t(', and to MKPips contacting me about my account and learning.')}
+                {t(', and to TradeStep contacting me about my account and learning.')}
               </span>
             </label>
             <Problem text={errors.consent} />

@@ -3,10 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useT } from '../../i18n/I18nContext';
 
-// An engraved MK monogram inside a globe. The M's right leg is also the K's stem.
+// An engraved TS monogram inside a globe.
 // Three partner nodes (blue, green, red) circle the globe on a connected orbit.
-const M_PATH = 'M12 33 L12 15 L19 25 L26 15 L26 33';
-const K_PATH = 'M35 15 L26 25.5 M29.6 21.4 L36 33';
+const M_PATH = 'M11 15 L25 15 M18 15 L18 33';
+const K_PATH = 'M36 16.6 Q33.6 15 31 15 Q26.8 15 26.8 19.2 Q26.8 22.6 31.2 23.8 Q35.6 25 35.6 28.8 Q35.6 33 31 33 Q28.2 33 26 31.2';
 const ORBIT_R = 21.5;
 const NODES = [
   { angle: -90, color: 'var(--blue)' },
@@ -26,7 +26,7 @@ const links = NODES.map(({ angle }, i) => {
 });
 
 function Letters({ id, draw }) {
-  const stroke = { fill: 'none', strokeWidth: 3.8, strokeLinecap: 'square', strokeLinejoin: 'miter', strokeMiterlimit: 6 };
+  const stroke = { fill: 'none', strokeWidth: 3.8, strokeLinecap: 'round', strokeLinejoin: 'round', strokeMiterlimit: 6 };
   const Path = draw ? motion.path : 'path';
   const anim = (delay) => (draw ? { initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration: 0.9, delay, ease: 'easeInOut' } } : {});
   return (
@@ -108,10 +108,10 @@ export function LogoMark({ className = 'size-8' }) {
 export default function Logo({ className = '', tagline = true }) {
   const t = useT();
   return (
-    <Link to="/" aria-label={t('MKPips home')} className={`inline-flex min-h-11 items-center gap-2 ${className}`}>
+    <Link to="/" aria-label={t('TradeStep home')} className={`inline-flex min-h-11 items-center gap-2 ${className}`}>
       <LogoMark />
       <span className="flex flex-col leading-none">
-        <span className="text-brand font-latin font-display text-xl font-bold tracking-tight" dir="ltr">MKPips</span>
+        <span className="text-brand font-latin font-display text-xl font-bold tracking-tight" dir="ltr">TradeStep</span>
         {tagline && <span className="mt-1 text-[0.62rem] font-semibold tracking-wide whitespace-nowrap text-muted">{t('Learn to trade. Learn to sell.')}</span>}
       </span>
     </Link>

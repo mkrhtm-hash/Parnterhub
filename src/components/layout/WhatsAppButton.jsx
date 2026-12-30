@@ -19,7 +19,7 @@ export default function WhatsAppButton() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={t('Message MKPips on WhatsApp')}
+      aria-label={t('Message TradeStep on WhatsApp')}
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       whileHover={{ scale: 1.07 }}

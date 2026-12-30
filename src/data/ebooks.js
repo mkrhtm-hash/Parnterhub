@@ -1,5 +1,5 @@
 /**
- * The eBooks on the Learning page, written for MKPips. Each one is read on the site at
+ * The eBooks on the Learning page, written for TradeStep. Each one is read on the site at
  * /learning/ebooks/<id>, one short page at a time, and can be printed or saved as a PDF.
  *
  * Block types: p (paragraph), h (small heading), list (bullets), steps (numbered),

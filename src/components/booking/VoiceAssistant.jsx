@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n/I18nContext';
 import ScriptedAssistant from './ScriptedAssistant';
 
 /**
- * Optional voice call with Noor, the MKPips AI assistant, shown after a booking.
+ * Optional voice call with Noor, the TradeStep AI assistant, shown after a booking.
  * The call runs in the browser through ElevenLabs. The server checks the booking pass and hands out a
  * one-off token, so the ElevenLabs key never reaches the page. Until it is set up, the scripted Noor is shown.
  */
@@ -53,7 +53,7 @@ export default function VoiceAssistant({ ticket, firstName }) {
         overrides: {
           agent: {
             language: session.lang,
-            firstMessage: t("Hi {name}, I'm Noor, MKPips' AI assistant. Thanks for booking a call. Do you have a couple of minutes so I can confirm the details and pass a few notes to your consultant?", { name: firstName }),
+            firstMessage: t("Hi {name}, I'm Noor, TradeStep's AI assistant. Thanks for booking a call. Do you have a couple of minutes so I can confirm the details and pass a few notes to your consultant?", { name: firstName }),
           },
         },
         onConnect: () => setState('live'),

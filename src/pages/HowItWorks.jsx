@@ -16,7 +16,7 @@ const steps = [
 ];
 
 export default function HowItWorks() {
-  usePageMeta('How It Works', 'Four clear steps from a discovery call to guided onboarding, and a plain statement of what MKPips does and does not do.');
+  usePageMeta('How It Works', 'Four clear steps from a discovery call to guided onboarding, and a plain statement of what TradeStep does and does not do.');
   const timelineRef = useRef(null);
   const t = useT();
   const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 75%', 'end 60%'] });
@@ -61,7 +61,7 @@ export default function HowItWorks() {
             <h2 className="mt-5 text-2xl font-semibold md:text-3xl">{t("What we don't do")}</h2>
             <div className="mt-6"><StanceList items={weDont} kind="dont" large /></div>
             <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-muted">
-              {t('If anyone claiming to be from MKPips offers to do these things, please do not proceed. Contact us directly.')}
+              {t('If anyone claiming to be from TradeStep offers to do these things, please do not proceed. Contact us directly.')}
             </p>
           </Reveal>
         </div>

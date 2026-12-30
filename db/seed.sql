@@ -1,4 +1,4 @@
--- MKPips starting data. Safe to run repeatedly: rows that already exist are left alone,
+-- TradeStep starting data. Safe to run repeatedly: rows that already exist are left alone,
 -- so re-running this file never creates duplicates or overwrites details you have edited.
 -- Every broker here is fictional and marked is_sample = true. Licence numbers are dummies.
 
@@ -80,7 +80,7 @@ INSERT INTO broker_licences (broker_id, regulator_code, licence_number, sort_ord
 ON CONFLICT (broker_id, regulator_code) DO NOTHING;
 
 INSERT INTO site_content (key, value) VALUES ('company', '{
-  "name": "MKPips",
+  "name": "TradeStep",
   "tagline": "The right broker starts with the right partner.",
   "legalEntityName": "[Legal entity name]",
   "registrationNumber": "[Company registration number]",
@@ -89,7 +89,7 @@ INSERT INTO site_content (key, value) VALUES ('company', '{
   "email": "[hello@yourdomain.com]",
   "phone": "[+00 000 000 0000]",
   "whatsappNumber": "10000000000",
-  "whatsappMessage": "Hello MKPips, I would like to ask about finding a regulated broker.",
+  "whatsappMessage": "Hello TradeStep, I would like to ask about finding a regulated broker.",
   "yearsExperience": 15,
   "lastLegalUpdate": "[Date of last legal review]"
 }'::jsonb)
@@ -97,9 +97,9 @@ ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO site_content (key, value) VALUES ('founder', '{
   "name": "Muhammad Kaleem",
-  "role": "Founder, MKPips",
+  "role": "Founder, TradeStep",
   "photo": null,
-  "bio": "Muhammad Kaleem has spent more than 15 years on the sales side of FX and CFD brokerage in Dubai, at firms including Neomarkets, SquaredFinancial, ATFX, Hantec Markets, AxiCorp and Alpari. He has looked after retail and high-net-worth traders, and built introducing broker and partner networks across the Middle East and South-East Asia. He set up MKPips to help traders reach regulated brokers with clear information and no pressure.",
+  "bio": "Muhammad Kaleem has spent more than 15 years on the sales side of FX and CFD brokerage in Dubai, at firms including Neomarkets, SquaredFinancial, ATFX, Hantec Markets, AxiCorp and Alpari. He has looked after retail and high-net-worth traders, and built introducing broker and partner networks across the Middle East and South-East Asia. He set up TradeStep to help traders reach regulated brokers with clear information and no pressure.",
   "highlights": [
     "15+ years in Dubai''s FX and CFD industry",
     "Sales leadership across MENA and South-East Asia",
@@ -135,7 +135,7 @@ INSERT INTO site_content (key, value) VALUES ('compliance', '{
   "riskWarning": "CFDs are complex instruments and carry a high risk of losing money rapidly due to leverage. Only trade with money you can afford to lose.",
   "retailLossPercent": "[XX]",
   "retailLossSentence": "of retail accounts lose money when trading CFDs.",
-  "compensationDisclosure": "MKPips may receive compensation from partner brokers. Ask us about any arrangement that applies to a broker we discuss with you.",
+  "compensationDisclosure": "TradeStep may receive compensation from partner brokers. Ask us about any arrangement that applies to a broker we discuss with you.",
   "notAdvice": "Content on this site is general information, not investment advice. It does not take your personal circumstances into account."
 }'::jsonb)
 ON CONFLICT (key) DO NOTHING;
@@ -181,7 +181,7 @@ INSERT INTO site_content (key, value) VALUES ('legalPages', '{
       },
       {
         "heading": "Our service",
-        "body": "MKPips introduces traders to brokers and helps them compare options. We do not manage funds, hold client money, give trading signals or promise returns. [Confirm the wording against your licence status.]"
+        "body": "TradeStep introduces traders to brokers and helps them compare options. We do not manage funds, hold client money, give trading signals or promise returns. [Confirm the wording against your licence status.]"
       },
       {
         "heading": "No investment advice",
@@ -189,7 +189,7 @@ INSERT INTO site_content (key, value) VALUES ('legalPages', '{
       },
       {
         "heading": "Compensation",
-        "body": "MKPips may receive compensation from partner brokers. [Describe the arrangements.]"
+        "body": "TradeStep may receive compensation from partner brokers. [Describe the arrangements.]"
       },
       {
         "heading": "Liability and governing law",
@@ -264,7 +264,7 @@ ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO site_content (key, value) VALUES ('faqs', '[
   {
-    "q": "What does MKPips charge?",
+    "q": "What does TradeStep charge?",
     "a": "The first consultation is free. [Confirm whether any later service carries a fee, and list it here.]"
   },
   {
@@ -276,8 +276,8 @@ INSERT INTO site_content (key, value) VALUES ('faqs', '[
     "a": "It depends on where you live, because each broker can only accept clients from certain countries. The Broker Match tool shows what is available. If nothing fits, we will tell you plainly."
   },
   {
-    "q": "How is MKPips paid?",
-    "a": "MKPips may receive compensation from partner brokers. That is a potential conflict of interest, so you should know about it and ask us about it. Always compare the conditions yourself before you decide. [Describe your compensation model.]"
+    "q": "How is TradeStep paid?",
+    "a": "TradeStep may receive compensation from partner brokers. That is a potential conflict of interest, so you should know about it and ask us about it. Always compare the conditions yourself before you decide. [Describe your compensation model.]"
   },
   {
     "q": "Do you give trading advice or manage money?",
@@ -435,16 +435,19 @@ INSERT INTO learning_resources (id, kind, title, summary, topics, level, sort_or
    ARRAY['How leverage can magnify losses', 'What a stop order can and cannot do', 'Questions to ask yourself before you trade'], 'Beginner', 80)
 ON CONFLICT (id) DO NOTHING;
 
--- Brand rename: updates the name in content that already exists, and changes nothing else.
+-- Brand renames (Partnerhub, then MKPips, to TradeStep): update the name in content that already exists, and change nothing else.
 UPDATE site_content
-SET value = replace(value::text, 'Partnerhub', 'MKPips')::jsonb
-WHERE value::text LIKE '%Partnerhub%';
+SET value = replace(replace(value::text, 'Partnerhub', 'TradeStep'), 'MKPips', 'TradeStep')::jsonb
+WHERE value::text LIKE '%Partnerhub%' OR value::text LIKE '%MKPips%';
+UPDATE brokers
+SET highlights = replace(highlights::text, 'MKPips', 'TradeStep')::jsonb
+WHERE highlights::text LIKE '%MKPips%';
 
 -- The four Learning videos are served from public/videos. Only fills in rows that have no link yet.
 UPDATE learning_resources SET url = '/videos/' || id || '.mp4', length_label = '1 min'
 WHERE id IN ('what-a-broker-does', 'how-cfds-work', 'leverage-and-margin', 'what-trading-costs') AND url IS NULL;
 
--- Neomarkets: a real broker MKPips works with. It replaces the first sample listing (Sample Broker Aster).
+-- Neomarkets: a real broker TradeStep works with. It replaces the first sample listing (Sample Broker Aster).
 -- Figures from neomarkets.com (account types, deposit and withdrawal, partnership pages), checked 11 Nov 2026.
 DELETE FROM brokers WHERE id = 'aster';
 INSERT INTO brokers (id, name, is_sample, min_deposit, spreads, commission, support, verify_url, platforms, instruments, available_in, strengths, suited_to, sort_order, logo, highlights) VALUES
@@ -463,7 +466,7 @@ INSERT INTO broker_licences (broker_id, regulator_code, licence_number, sort_ord
    'Office 1112, Floor 11, The Onyx Tower 2, Al Thanya Third, Greens, Dubai, United Arab Emirates')
 ON CONFLICT DO NOTHING;
 
--- Hantec Markets: a real broker MKPips works with. It replaces the second sample listing (Sample Broker Birch).
+-- Hantec Markets: a real broker TradeStep works with. It replaces the second sample listing (Sample Broker Birch).
 -- Figures from hmarkets.com (Global account, funding and policies pages) and hpartners.com, checked 11 Nov 2026.
 -- Hantec says its service is not for residents of the US, the UAE or Japan, or of Iran, Myanmar, North Korea and Russia.
 DELETE FROM brokers WHERE id = 'birch';
@@ -491,10 +494,10 @@ UPDATE brokers SET leverage = v.leverage FROM (VALUES
 ) AS v (id, leverage)
 WHERE brokers.id = v.id AND brokers.leverage = '';
 
--- ZYZ Capital: a broker MKPips works with. It replaces the third sample listing (Sample Broker Cedar).
+-- ZYZ Capital: a broker TradeStep works with. It replaces the third sample listing (Sample Broker Cedar).
 -- From zyzcapitalltd.com (account types, licence and registration, partnership, regional restrictions), checked 13 Nov 2026.
 -- ZYZ publishes no regulator licence: it is a Saint Lucia International Business Company, so its listing shows a registration, not a licence.
--- Leverage and the rebate are not published by ZYZ; they are the figures ZYZ gave MKPips.
+-- Leverage and the rebate are not published by ZYZ; they are the figures ZYZ gave TradeStep.
 DELETE FROM brokers WHERE id = 'cedar';
 INSERT INTO regulators (code, name, jurisdiction, tier, register_url, segregation, negative_balance, compensation) VALUES
   ('IBC', 'Registrar of International Business Companies', 'Saint Lucia', 3, 'https://www.zyzcapitalltd.com/license-regulation/', 'Company registration only, not a financial services licence. Check how the firm holds client funds.', 'Check with the firm. Do not assume it applies.', 'No compensation scheme.')
@@ -503,7 +506,7 @@ INSERT INTO brokers (id, name, is_sample, min_deposit, spreads, commission, supp
   ('zyz', 'ZYZ Capital', false, 10, 'From 1.2 pips (Standard), 0.0 pips (Pro)', '$0 on the Standard account', '24/7 support', NULL,
    ARRAY['MT5'], ARRAY['forex', 'indices', 'commodities'],
    ARRAY['AE', 'NG', 'ZA', 'MY', 'OTHER'], ARRAY['lowDeposit', 'support'], ARRAY['new', 'some', 'experienced'], 2, '/brokers/zyz',
-   '[{"title": "Rebates up to 70%", "note": "IB rebate agreed with MKPips; ZYZ sets partner terms individually"}, {"title": "Withdrawal 100% Trusted", "note": "Instant withdrawals, returned only to your verified deposit method (per ZYZ Capital)"}]'::jsonb,
+   '[{"title": "Rebates up to 70%", "note": "IB rebate agreed with TradeStep; ZYZ sets partner terms individually"}, {"title": "Withdrawal 100% Trusted", "note": "Instant withdrawals, returned only to your verified deposit method (per ZYZ Capital)"}]'::jsonb,
    'Up to 1:500 (as advised by ZYZ Capital)')
 ON CONFLICT (id) DO NOTHING;
 INSERT INTO broker_licences (broker_id, regulator_code, licence_number, sort_order, entity, address, verify_url, kind) VALUES

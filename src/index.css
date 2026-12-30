@@ -217,7 +217,7 @@
 /*
  * Urdu and Arabic. The site switches to right-to-left (see src/i18n). Arabic uses IBM Plex Sans Arabic and
  * Urdu uses Noto Nastaliq Urdu, which needs taller lines. Letter-spacing is removed because it breaks the
- * joins between Arabic-script letters. Licence numbers (font-mono) and the MKPips wordmark keep their fonts.
+ * joins between Arabic-script letters. Licence numbers (font-mono) and the TradeStep wordmark keep their fonts.
  */
 html[lang='ar'] :where(body, h1, h2, h3, h4, button, input, select, textarea, .font-display, .font-sans) {
   font-family: 'IBM Plex Sans Arabic', 'Inter', ui-sans-serif, system-ui, sans-serif;

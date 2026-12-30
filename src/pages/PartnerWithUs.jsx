@@ -50,7 +50,7 @@ const expectations = [
 ];
 
 export default function PartnerWithUs() {
-  usePageMeta('Partner with us', 'Refer clients to regulated FX and CFD brokers with MKPips: a clear partner pathway, compliant marketing support and customised deals.');
+  usePageMeta('Partner with us', 'Refer clients to regulated FX and CFD brokers with TradeStep: a clear partner pathway, compliant marketing support and customised deals.');
   const t = useT();
 
   return (
@@ -168,7 +168,7 @@ export default function PartnerWithUs() {
           </Button>
         </Reveal>
         <p className="mt-6 text-xs leading-relaxed text-faint">
-          {t("MKPips introduces clients to regulated brokers and may receive compensation from them. Partner arrangements are subject to each broker's approval and to the rules where you and your clients are based.")}
+          {t("TradeStep introduces clients to regulated brokers and may receive compensation from them. Partner arrangements are subject to each broker's approval and to the rules where you and your clients are based.")}
         </p>
       </section>
     </>

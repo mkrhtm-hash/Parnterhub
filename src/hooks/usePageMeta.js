@@ -11,7 +11,7 @@ export function usePageMeta(rawTitle, rawDescription) {
   const description = rawDescription && t(rawDescription);
   useEffect(() => {
     if (title === false) return; // The page that embeds this component sets its own title.
-    const full = title ? `${title} | MKPips` : t('MKPips | Find a regulated FX and CFD broker with expert guidance');
+    const full = title ? `${title} | TradeStep` : t('TradeStep | Find a regulated FX and CFD broker with expert guidance');
     document.title = full;
     setMeta('meta[property="og:title"]', full);
     setMeta('meta[name="twitter:title"]', full);

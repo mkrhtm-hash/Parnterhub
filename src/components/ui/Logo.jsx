@@ -105,12 +105,15 @@ export function LogoMark({ className = 'size-8' }) {
   );
 }
 
-export default function Logo({ className = '' }) {
+export default function Logo({ className = '', tagline = true }) {
   const t = useT();
   return (
     <Link to="/" aria-label={t('MKPips home')} className={`inline-flex min-h-11 items-center gap-2 ${className}`}>
       <LogoMark />
-      <span className="text-brand font-latin font-display text-xl font-bold tracking-tight" dir="ltr">MKPips</span>
+      <span className="flex flex-col leading-none">
+        <span className="text-brand font-latin font-display text-xl font-bold tracking-tight" dir="ltr">MKPips</span>
+        {tagline && <span className="mt-1 text-[0.62rem] font-semibold tracking-wide whitespace-nowrap text-muted">{t('Learn to trade. Learn to sell.')}</span>}
+      </span>
     </Link>
   );
 }

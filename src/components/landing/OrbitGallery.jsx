@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Lightbulb, Lock, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { LogoMark } from '../ui/Logo';
 import { tabs } from '../../data/tabs';
 import { useT } from '../../i18n/I18nContext';
 import { useClient } from '../../context/ClientContext';
@@ -108,67 +107,101 @@ function TabPopup({ tab, onClose }) {
   );
 }
 
-const RADIUS = 38; // % of the gallery, from the centre to each bubble
+const RADIUS = 35; // % of the gallery, from the centre to each bubble
+const STEP = 2800; // ms each bubble stays in the spotlight
 
 /**
- * Four photo bubbles that circle the MKPips mark. Hovering pauses the orbit; choosing a bubble pops up
- * a card with the tab's introduction and an example.
+ * Four photo bubbles on a ring. They light up one after another in a loop; the centre shows the one in
+ * the spotlight. Hovering or focusing pauses the loop; choosing a bubble pops up its introduction card.
  */
 export default function OrbitGallery() {
   const t = useT();
+  const reduced = useReducedMotion();
   const [open, setOpen] = useState(null);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || open) return undefined;
+    const timer = setInterval(() => setActive((n) => (n + 1) % tabs.length), STEP);
+    return () => clearInterval(timer);
+  }, [paused, open]);
+
+  const current = tabs[active];
   return (
     <>
-      <div className="orbit group relative mx-auto aspect-square w-full max-w-[26rem]" dir="ltr">
-        <div className="absolute inset-[12%] rounded-full border border-[var(--ivory)]/25" aria-hidden="true" />
-        <div className="absolute inset-[27%] rounded-full border border-dashed border-[var(--ivory)]/20" aria-hidden="true" />
-        <div className="absolute inset-0 grid place-items-center" aria-hidden="true">
-          <motion.div
-            animate={{ scale: [1, 1.05, 1] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            className="grid size-[30%] place-items-center rounded-full bg-[var(--ivory)] shadow-[0_0_60px_-10px_rgb(250_247_242/0.6)]"
+      <div
+        className="relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[24rem]"
+        dir="ltr"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <div className="absolute inset-[15%] rounded-full border border-[var(--ivory)]/25" aria-hidden="true" />
+        <div className="absolute inset-[31%] rounded-full border border-dashed border-[var(--ivory)]/20" aria-hidden="true" />
+
+        {/* Centre: the tab in the spotlight. */}
+        <div className="absolute inset-0 grid place-items-center">
+          <button
+            type="button"
+            onClick={() => setOpen(current)}
+            aria-haspopup="dialog"
+            className="grid size-[31%] place-items-center rounded-full bg-[var(--ivory)] p-2 text-center text-[var(--burgundy)] shadow-[0_0_60px_-10px_rgb(250_247_242/0.7)] focus-visible:outline-[var(--ivory)]"
           >
-            <span className="flex flex-col items-center gap-0.5">
-              <LogoMark className="size-10" />
-              <span className="font-latin font-display text-sm font-bold text-[var(--burgundy)]">MKPips</span>
-            </span>
-          </motion.div>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={current.id}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.35 }}
+                className="flex flex-col items-center gap-0.5"
+              >
+                <span className="font-display text-sm font-bold leading-tight sm:text-base">{t(current.label)}</span>
+                <span className="text-[0.65rem] font-semibold opacity-75">{t('Tap to open')}</span>
+              </motion.span>
+            </AnimatePresence>
+          </button>
         </div>
 
-        <ul className="orbit-spin absolute inset-0">
+        <ul className="absolute inset-0">
           {tabs.map((tab, i) => {
             const angle = (i / tabs.length) * 2 * Math.PI - Math.PI / 2;
+            const on = i === active;
             return (
               <li
                 key={tab.id}
-                className="absolute"
-                style={{ left: `${50 + RADIUS * Math.cos(angle)}%`, top: `${50 + RADIUS * Math.sin(angle)}%`, transform: 'translate(-50%, -50%)' }}
+                className="absolute w-[24%]"
+                style={{ left: `${50 + RADIUS * Math.cos(angle)}%`, top: `${50 + RADIUS * Math.sin(angle)}%`, transform: 'translate(-50%, -50%)', zIndex: on ? 2 : 1 }}
               >
-                <div className="orbit-counter">
                 <motion.button
                   type="button"
                   onClick={() => setOpen(tab)}
-                  whileHover={{ scale: 1.1 }}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  animate={reduced ? { opacity: on ? 1 : 0.6 } : { scale: on ? 1.14 : 0.9, opacity: on ? 1 : 0.6 }}
                   whileTap={{ scale: 0.95 }}
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ y: { duration: 3.2 + i * 0.4, repeat: Infinity, ease: 'easeInOut' } }}
-                  className="flex flex-col items-center gap-1.5 focus-visible:outline-[var(--ivory)]"
+                  transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+                  className="relative block w-full focus-visible:outline-[var(--ivory)]"
                   aria-haspopup="dialog"
+                  aria-label={t(tab.label)}
                 >
                   <SwapImage
                     images={i % 2 ? [...tab.images].reverse() : tab.images}
                     every={3600 + i * 500}
-                    className="size-20 rounded-full border-[3px] border-[var(--ivory)] shadow-xl sm:size-24"
+                    className={`aspect-square w-full rounded-full border-[3px] border-[var(--ivory)] transition-shadow duration-500 ${on ? 'shadow-[0_0_0_5px_rgb(250_247_242/0.25),0_0_40px_rgb(250_247_242/0.45)]' : 'shadow-xl'}`}
                   />
-                  <span className="rounded-full bg-[var(--ivory)] px-3 py-1 text-xs font-bold whitespace-nowrap text-[var(--burgundy)] shadow">{t(tab.label)}</span>
+                  <span className="absolute inset-x-0 -bottom-2 mx-auto w-max rounded-full bg-[var(--ivory)] px-2.5 py-0.5 text-[0.7rem] font-bold whitespace-nowrap text-[var(--burgundy)] shadow">
+                    {t(tab.label)}
+                  </span>
                 </motion.button>
-                </div>
               </li>
             );
           })}
         </ul>
       </div>
-      <p className="mt-2 text-center text-xs text-[var(--ivory)]/75">{t('Tap a bubble to see what is inside.')}</p>
+      <p className="mt-3 text-center text-xs text-[var(--ivory)]/75">{t('Tap a bubble to see what is inside.')}</p>
       {createPortal(<AnimatePresence>{open && <TabPopup tab={open} onClose={() => setOpen(null)} />}</AnimatePresence>, document.body)}
     </>
   );

@@ -282,29 +282,14 @@ html[lang='ar'] :is(h1, h2, h3, h4) {
   }
 }
 
-/* Landing page orbit: the bubbles circle the centre and stay upright. Hover or keyboard focus pauses it. */
-@keyframes orbit-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.orbit-spin {
-  animation: orbit-spin 60s linear infinite;
-}
-.orbit-counter {
-  animation: orbit-spin 60s linear infinite reverse;
-}
-.orbit:hover :is(.orbit-spin, .orbit-counter),
-.orbit:focus-within :is(.orbit-spin, .orbit-counter) {
-  animation-play-state: paused;
+/* Landing headline: a soft ivory glow on the burgundy panel. */
+.hero-glow {
+  text-shadow:
+    0 0 12px rgb(250 247 242 / 0.55),
+    0 0 32px rgb(250 247 242 / 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit-spin,
-  .orbit-counter {
-    animation: none !important;
-  }
-
   html {
     scroll-behavior: auto;
   }

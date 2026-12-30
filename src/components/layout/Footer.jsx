@@ -49,7 +49,6 @@ export default function Footer() {
       <div className="shell grid gap-10 py-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{t('The right broker starts with the right partner.')}</p>
           {details.length > 0 && <dl className="mt-6 grid gap-1.5 text-xs text-muted">
             {details.map(([label, value]) => (
               <div key={label} className="flex flex-wrap gap-x-2 gap-y-1">

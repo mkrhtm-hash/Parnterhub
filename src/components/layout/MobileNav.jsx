@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useT } from '../../i18n/I18nContext';
-import { BookOpen, CalendarDays, CircleHelp, CircleUserRound, Ellipsis, GraduationCap, Handshake, House, LayoutDashboard, Layers, ListChecks, LogIn, LogOut, Megaphone, Network, UserPlus, UserRound, X } from 'lucide-react';
+import { BookOpen, CalendarDays, CircleUserRound, Ellipsis, GraduationCap, Handshake, House, LayoutDashboard, Layers, ListChecks, LogIn, LogOut, Megaphone, Network, UserPlus, UserRound, X } from 'lucide-react';
 import { useClient } from '../../context/ClientContext';
 
 const primary = [
@@ -19,7 +19,6 @@ const more = [
   { to: '/partner-with-us', label: 'Become an IB', Icon: Network },
   { to: '/book', label: 'Book a call', Icon: CalendarDays },
   { to: '/risk-disclosure', label: 'Risk Disclosure', Icon: BookOpen },
-  { to: '/#faq', label: 'FAQ', Icon: CircleHelp },
 ];
 
 const memberLinks = [

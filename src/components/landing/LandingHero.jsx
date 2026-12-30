@@ -34,8 +34,8 @@ export default function LandingHero() {
           <ShieldCheck className="size-3.5" aria-hidden="true" />
           {t('Free to join')}
         </span>
-        <h1 className="mt-5 text-[2.1rem] leading-[1.08] font-semibold sm:text-5xl">
-          {ti('Find the right broker. {em}', { em: <span className="italic opacity-85">{t('Learn to trade. Learn to sell.')}</span> })}
+        <h1 className="hero-glow mt-5 text-[1.9rem] leading-[1.08] font-bold tracking-wide uppercase sm:text-[2.6rem]">
+          {ti('Find the right broker. {em}', { em: <span className="italic opacity-90">{t('Learn to trade. Learn to sell.')}</span> })}
         </h1>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--ivory)]/85">
           {t('MKPips introduces clients to regulated brokers and runs a free academy for traders and introducers. Register once and every tab opens.')}

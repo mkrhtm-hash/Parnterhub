@@ -48,7 +48,7 @@ export default function LearningPathway() {
   const t = useT();
   return (
     <>
-      <Reveal className="mb-8 max-w-3xl">
+      <Reveal className="mx-auto mb-8 max-w-3xl text-center">
         <h2 className="text-2xl font-semibold md:text-3xl">{t('Your learning pathway')}</h2>
         <p className="mt-2 leading-relaxed text-muted">
           {t('Five steps, in order. Steps 1 to 4 are free and take under half an hour in total. Step 5 is optional.')}

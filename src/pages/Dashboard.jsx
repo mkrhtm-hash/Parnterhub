@@ -136,11 +136,11 @@ export default function Dashboard() {
     <div className="pt-6 pb-10">
       <Reveal className="relative overflow-hidden rounded-[2rem] bg-[var(--navy)] p-6 text-[var(--white)] md:p-8">
         <div className="pointer-events-none absolute -end-20 -bottom-24 size-72 rounded-full bg-[var(--white)]/6 blur-2xl" aria-hidden="true" />
-        <div className="flex flex-wrap items-center justify-between gap-6">
+        <div className="flex flex-col items-center gap-6 text-center">
           <div>
             <h1 className="text-3xl font-semibold md:text-4xl">{t('Hello, {name}', { name: first })} 👋</h1>
             <p className="mt-2 text-[var(--white)]/85">{t('Keep going on your journey.')}</p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
               <Link to="/learning" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--white)] px-5 text-sm font-semibold text-[var(--navy)]">
                 {t('Continue learning')}
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -187,7 +187,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <h2 className="mt-10 text-xl font-semibold">{t('Explore')}</h2>
+      <h2 className="mt-10 text-center text-xl font-semibold">{t('Explore')}</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {tabs.map((tab, i) => (
           <Reveal key={tab.id} delay={i * 0.05}>

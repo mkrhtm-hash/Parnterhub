@@ -256,7 +256,7 @@ export default function Learning() {
 
         <p className="mt-6 text-xs leading-relaxed text-faint">{notAdvice}</p>
 
-        {slug !== 'market-expert' && <Reveal className="glass mt-10 flex flex-col items-start justify-between gap-5 p-7 md:flex-row md:items-center md:p-10">
+        {slug !== 'market-expert' && <Reveal className="glass mt-10 flex flex-col items-center gap-5 p-7 text-center md:p-10">
           <div>
             <h2 className="text-2xl font-semibold">{t('Still unsure where to begin?')}</h2>
             <p className="mt-2 leading-relaxed text-muted">{t('Tell us your experience and we will point you to the right starting place.')}</p>

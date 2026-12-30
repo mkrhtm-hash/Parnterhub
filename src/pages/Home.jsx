@@ -48,7 +48,7 @@ function Hero() {
             className="absolute inset-0 -z-10 size-full object-cover"
           />
         </AnimatePresence>
-        <div className="absolute inset-0 -z-10 bg-[#030a1c]/55" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[#030a1c]/30" aria-hidden="true" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_55%,rgb(3_10_28/0.55),transparent)]" aria-hidden="true" />
 
         <div className="m-auto max-w-4xl p-6 text-center text-[var(--white)] sm:p-10 md:p-14">
@@ -159,7 +159,7 @@ function WhatYouGet() {
               className="group relative block aspect-[4/3] w-full sm:aspect-[4/5] overflow-hidden rounded-[1.5rem] text-start text-[var(--white)]"
             >
               <img src={tab.hero} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute inset-0 bg-gradient-to-b from-[#030a1c]/70 via-[#030a1c]/10 to-[#030a1c]/85" aria-hidden="true" />
+              <span className="absolute inset-0 bg-gradient-to-b from-[#030a1c]/45 via-transparent via-40% to-[#030a1c]/75" aria-hidden="true" />
               <span className="absolute inset-x-0 top-0 p-5">
                 <span className="block text-xl font-semibold">{t(tab.label)}</span>
               </span>
@@ -293,7 +293,7 @@ function Register() {
       <div className="grid gap-5 rounded-[2rem] border border-line bg-[var(--bg-2)] p-3 md:grid-cols-[0.9fr_1.1fr] md:p-4">
         <div className="relative isolate flex min-h-[18rem] overflow-hidden rounded-[1.5rem] text-[var(--white)]">
           <img src="/tabs/about-hd.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#030a1c]/90 via-[#030a1c]/40 to-[#030a1c]/20" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#030a1c]/85 via-[#030a1c]/20 via-45% to-transparent" aria-hidden="true" />
           <div className="mt-auto p-6 text-center md:p-8">
             <Eyebrow light className="justify-center">{t('Register')}</Eyebrow>
             <h2 className="mt-3 text-3xl leading-tight font-semibold">{t('Start today. It is free.')}</h2>

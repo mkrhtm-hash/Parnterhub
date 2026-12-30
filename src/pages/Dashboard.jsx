@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Clock, Flag, GraduationCap, Lightbulb, Megaphone, Route } from 'lucide-react';
 import Button from '../components/ui/Button';
 import { Reveal } from '../components/ui/Primitives';
-import { SwapImage } from '../components/landing/Showcase';
+import { SwapImage } from '../components/landing/TabPopup';
 import { flatten } from '../components/journey/Roadmap';
 import { useHow2SellProgress } from './HowToSell';
 import { usePageMeta } from '../hooks/usePageMeta';

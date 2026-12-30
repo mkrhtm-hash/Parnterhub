@@ -289,65 +289,6 @@ html[lang='ar'] :is(h1, h2, h3, h4) {
     0 0 32px rgb(250 247 242 / 0.3);
 }
 
-/* Landing showcase: a glassy, embossed frame around one cinematic picture at a time. */
-.cine-frame {
-  border: 1px solid rgb(250 247 242 / 0.28);
-  box-shadow:
-    inset 0 1px 0 rgb(250 247 242 / 0.45),
-    inset 0 -2px 0 rgb(26 0 13 / 0.5),
-    0 0 0 6px rgb(250 247 242 / 0.06),
-    0 30px 60px -20px rgb(26 0 13 / 0.8);
-}
-.cine-vignette {
-  background:
-    radial-gradient(120% 90% at 50% 40%, transparent 45%, rgb(26 0 13 / 0.75) 100%),
-    linear-gradient(to bottom, rgb(26 0 13 / 0.55), transparent 22%, transparent 55%, rgb(26 0 13 / 0.85));
-}
-.cine-sheen {
-  background: linear-gradient(125deg, rgb(250 247 242 / 0.18) 0%, rgb(250 247 242 / 0.04) 28%, transparent 45%);
-  mix-blend-mode: screen;
-}
-.cine-glass {
-  background: linear-gradient(135deg, rgb(250 247 242 / 0.16), rgb(250 247 242 / 0.05));
-  border: 1px solid rgb(250 247 242 / 0.28);
-  box-shadow:
-    inset 0 1px 0 rgb(250 247 242 / 0.4),
-    inset 0 -1px 0 rgb(26 0 13 / 0.35),
-    0 12px 30px -12px rgb(26 0 13 / 0.7);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-}
-.cine-pill {
-  background: rgb(250 247 242 / 0.14);
-  border: 1px solid rgb(250 247 242 / 0.35);
-  box-shadow: inset 0 1px 0 rgb(250 247 242 / 0.45);
-}
-.cine:hover .cine-pill {
-  background: rgb(250 247 242 / 0.24);
-}
-/* Embossed lettering: a light edge on top, a carved shadow below and a faint glow. */
-.cine-emboss {
-  color: var(--ivory);
-  text-shadow:
-    0 -1px 0 rgb(255 255 255 / 0.5),
-    0 2px 2px rgb(26 0 13 / 0.6),
-    0 0 22px rgb(250 247 242 / 0.35);
-}
-@keyframes cine-fill {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-.cine-fill {
-  width: 0;
-  animation-name: cine-fill;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -359,10 +300,5 @@ html[lang='ar'] :is(h1, h2, h3, h4) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  /* The showcase timer is not decoration: it sets how long each picture stays, so it keeps its pace. */
-  .cine .cine-fill {
-    animation-duration: 5000ms !important;
   }
 }

@@ -1,13 +1,322 @@
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { CalendarDays, TriangleAlert } from 'lucide-react';
-import LandingHero from '../components/landing/LandingHero';
-import Button from '../components/ui/Button';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Eye, HandCoins, LogIn, TriangleAlert, UserPlus } from 'lucide-react';
+import RegisterCard from '../components/landing/RegisterCard';
+import { TabPopup } from '../components/landing/TabPopup';
 import { isBlank, PlaceholderText, Reveal } from '../components/ui/Primitives';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { useCompliance } from '../context/SiteDataContext';
+import { useCompliance, useSiteData } from '../context/SiteDataContext';
+import { useClient } from '../context/ClientContext';
+import { tabs } from '../data/tabs';
 import { useI18n } from '../i18n/I18nContext';
 
-/** The landing page: the showcase panel and sign-up card, then a closing call to action. */
+/** Small label above a heading: a dot, then the text. */
+function Eyebrow({ children, light = false, className = '' }) {
+  return (
+    <p className={`flex items-center gap-2 text-sm font-medium ${light ? 'text-[var(--ivory)]/75' : 'text-muted'} ${className}`}>
+      <span className={`size-1.5 rounded-full ${light ? 'bg-[var(--ivory)]' : 'bg-[var(--burgundy)]'}`} aria-hidden="true" />
+      {children}
+    </p>
+  );
+}
+
+/** 1. Full-width photo header. The four HD photos cross-fade slowly behind the headline. */
+function Hero() {
+  const { t, ti } = useI18n();
+  const { status } = useClient();
+  const reduced = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setI((n) => (n + 1) % tabs.length), 6000);
+    return () => clearInterval(timer);
+  }, []);
+  const member = status === 'signedIn';
+
+  return (
+    <section className="shell pt-4 md:pt-6">
+      <div className="relative isolate flex min-h-[34rem] overflow-hidden rounded-[2rem] bg-[#1a000d] md:min-h-[40rem]">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={tabs[i].id}
+            src={tabs[i].hero}
+            alt=""
+            initial={{ opacity: 0, scale: reduced ? 1 : 1.08 }}
+            animate={{ opacity: 1, scale: 1, transition: { opacity: { duration: 1.4 }, scale: { duration: 7.4, ease: 'linear' } } }}
+            exit={{ opacity: 0, transition: { duration: 1.4 } }}
+            className="absolute inset-0 -z-10 size-full object-cover"
+          />
+        </AnimatePresence>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#1a000d]/90 via-[#33001a]/60 to-transparent rtl:bg-gradient-to-l" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1a000d]/70 via-transparent to-transparent" aria-hidden="true" />
+
+        <div className="mt-auto max-w-3xl p-6 text-[var(--ivory)] sm:p-10 md:p-14">
+          <Eyebrow light>{t('Free to join · FX and CFD broker introducer')}</Eyebrow>
+          <h1 className="hero-glow mt-4 text-[2rem] leading-[1.06] font-bold tracking-wide uppercase sm:text-5xl md:text-[3.6rem]">
+            {ti('Find the right broker. {em}', { em: <span className="italic opacity-90">{t('Learn to trade. Learn to sell.')}</span> })}
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ivory)]/85 md:text-lg">
+            {t('We introduce you to regulated brokers that suit you, and teach you how trading and introducing clients really work. Register once, free, and every section opens.')}
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            {member ? (
+              <Link to="/dashboard" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--ivory)] px-7 text-sm font-semibold text-[var(--burgundy)]">
+                {t('Go to my dashboard')} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            ) : (
+              <>
+                <a href="#register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--ivory)] px-7 text-sm font-semibold text-[var(--burgundy)]">
+                  <UserPlus className="size-4" aria-hidden="true" /> {t('Register free')}
+                </a>
+                <Link to="/account?mode=signin" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--ivory)]/50 px-7 text-sm font-semibold text-[var(--ivory)] hover:bg-[var(--ivory)]/10">
+                  <LogIn className="size-4" aria-hidden="true" /> {t('Sign in')}
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** 2. About: one clear statement of what MKPips is. */
+function About() {
+  const { t } = useI18n();
+  return (
+    <section className="shell py-16 md:py-24">
+      <div className="grid gap-6 md:grid-cols-12 md:gap-10">
+        <Reveal className="md:col-span-4">
+          <Eyebrow>{t('About MKPips')}</Eyebrow>
+        </Reveal>
+        <Reveal className="md:col-span-8">
+          <h2 className="text-3xl leading-tight font-semibold md:text-[2.6rem]">{t('A broker introducer and a free academy, in one place.')}</h2>
+          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+            {t('MKPips helps people choose a regulated FX and CFD broker that accepts clients from their country, and explains costs and risks in plain words before anyone opens an account. Our free academy teaches new traders the basics, and teaches introducers how to refer clients honestly.')}
+          </p>
+        </Reveal>
+        <Reveal className="md:col-span-4 md:self-end">
+          <p className="text-xs font-bold tracking-wider text-[var(--burgundy)] uppercase">{t('What we value')}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{t('Honesty, plain words, regulated brokers and no pressure.')}</p>
+        </Reveal>
+        <Reveal className="md:col-span-8 md:self-end">
+          <Link to="/about" className="inline-flex items-center gap-1.5 border-b border-[var(--burgundy)] pb-1 text-sm font-semibold">
+            {t('Discover more about us')} <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+          </Link>
+        </Reveal>
+      </div>
+      <Reveal className="mt-10 md:mt-14">
+        <img src="/tabs/partners-hd.webp" alt="" loading="lazy" className="aspect-[16/9] w-full rounded-[2rem] object-cover sm:aspect-[21/8]" />
+      </Reveal>
+    </section>
+  );
+}
+
+/** 3. What we stand for: vision, mission, and how we are paid. */
+function StandFor() {
+  const { t } = useI18n();
+  const compliance = useCompliance();
+  const items = [
+    { Icon: Eye, title: 'Vision', text: 'Every new trader starts with a regulated broker and a clear picture of the risks.' },
+    { Icon: Compass, title: 'Mission', text: 'Introduce clients to brokers that suit them, explain costs and risks in plain words, and teach introducers to refer people honestly.' },
+    { Icon: HandCoins, title: 'How we are paid', text: compliance.compensationDisclosure },
+  ];
+  return (
+    <section className="shell pb-16 md:pb-24">
+      <Reveal className="rounded-[2rem] border border-line bg-[var(--bg-2)] p-7 md:p-12">
+        <h2 className="text-3xl font-semibold md:text-4xl">{t('What we stand for')}</h2>
+        <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+          {items.map(({ Icon, title, text }) => (
+            <div key={title}>
+              <p className="flex items-center gap-3 text-lg font-semibold">
+                <span className="grid size-9 place-items-center rounded-xl border border-line bg-[var(--ivory)]">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                {t(title)}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{t(text)}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+/** 4. What you get: the four sections as staggered photo cards. Each opens its pop-up card. */
+function WhatYouGet() {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(null);
+  return (
+    <section className="shell pb-16 md:pb-24">
+      <Reveal className="text-center">
+        <Eyebrow className="justify-center">{t('What you get when you register')}</Eyebrow>
+        <h2 className="mx-auto mt-4 max-w-3xl text-3xl leading-tight font-semibold md:text-[2.6rem]">{t('Four sections, one free account.')}</h2>
+        <a href="#register" className="bg-brand mt-6 inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold">
+          {t('Register free')} <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+        </a>
+      </Reveal>
+      <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {tabs.map((tab, i) => (
+          <Reveal as="li" key={tab.id} delay={i * 0.06} className={i % 2 ? 'lg:mt-16' : ''}>
+            <button
+              type="button"
+              onClick={() => setOpen(tab)}
+              aria-haspopup="dialog"
+              className="group relative block aspect-[4/3] w-full sm:aspect-[4/5] overflow-hidden rounded-[1.5rem] text-start text-[var(--ivory)]"
+            >
+              <img src={tab.hero} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span className="absolute inset-0 bg-gradient-to-b from-[#1a000d]/70 via-[#1a000d]/10 to-[#1a000d]/85" aria-hidden="true" />
+              <span className="absolute inset-x-0 top-0 p-5">
+                <span className="block text-xl font-semibold">{t(tab.label)}</span>
+              </span>
+              <span className="absolute inset-x-0 bottom-0 p-5">
+                <span className="block text-sm leading-snug text-[var(--ivory)]/90">{t(tab.title)}</span>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold">
+                  {t('See what is inside')} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+                </span>
+              </span>
+            </button>
+          </Reveal>
+        ))}
+      </ul>
+      {createPortal(<AnimatePresence>{open && <TabPopup tab={open} onClose={() => setOpen(null)} />}</AnimatePresence>, document.body)}
+    </section>
+  );
+}
+
+const steps = [
+  { title: 'Register free', text: 'Create your account in two minutes. Every section opens straight away.' },
+  { title: 'Learn the basics', text: 'Use Learn2Trade to understand leverage, margin, costs and risk before you trade with real money.' },
+  { title: 'Talk to us', text: 'Book a free call. Tell us where you live, what you want to trade and what has gone wrong before.' },
+  { title: 'Get a broker shortlist', text: 'You get a short list of regulated brokers with reasons and licence details you can check yourself. Whether to open an account is your decision.' },
+];
+
+/** 5. How it works: a dark panel you step through, one step at a time. */
+function Steps() {
+  const { t } = useI18n();
+  const [i, setI] = useState(0);
+  const go = (d) => setI((n) => (n + d + steps.length) % steps.length);
+  return (
+    <section className="shell pb-16 md:pb-24">
+      <Reveal className="relative overflow-hidden rounded-[2rem] bg-[var(--burgundy)] p-7 text-[var(--ivory)] md:p-12">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <Eyebrow light>{t('How it works')}</Eyebrow>
+            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{t('Your path with MKPips')}</h2>
+          </div>
+          <div className="flex gap-2" dir="ltr">
+            <button type="button" onClick={() => go(-1)} aria-label={t('Previous step')} className="grid size-11 place-items-center rounded-xl border border-[var(--ivory)]/30 hover:bg-[var(--ivory)]/10">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => go(1)} aria-label={t('Next step')} className="grid size-11 place-items-center rounded-xl border border-[var(--ivory)]/30 hover:bg-[var(--ivory)]/10">
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-10 grid min-h-[11rem] items-end gap-6 md:grid-cols-[auto_1fr] md:gap-12">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p
+              key={i}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35 }}
+              className="font-latin font-display text-[5.5rem] leading-none font-light md:text-[8rem]"
+              dir="ltr"
+            >
+              0{i + 1}
+            </motion.p>
+          </AnimatePresence>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className="max-w-xl pb-3" aria-live="polite">
+              <p className="text-2xl font-semibold">{t(steps[i].title)}</p>
+              <p className="mt-2 leading-relaxed text-[var(--ivory)]/80">{t(steps[i].text)}</p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <ol className="mt-8 grid grid-cols-4 border-t border-[var(--ivory)]/20">
+          {steps.map((s, n) => (
+            <li key={s.title}>
+              <button type="button" onClick={() => setI(n)} aria-label={t(s.title)} aria-current={n === i ? 'step' : undefined} className="relative w-full pt-4 text-start">
+                <span className={`absolute -top-px start-0 h-0.5 transition-all duration-500 ${n === i ? 'w-full bg-[var(--ivory)]' : 'w-0'}`} aria-hidden="true" />
+                <span className={`block text-xs font-semibold sm:text-sm ${n === i ? 'text-[var(--ivory)]' : 'text-[var(--ivory)]/55'}`}>
+                  <span className="sm:hidden" dir="ltr">0{n + 1}</span>
+                  <span className="hidden sm:inline">{t(s.title)}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+    </section>
+  );
+}
+
+/** 6. In numbers: only figures we can stand behind. */
+function Numbers() {
+  const { t } = useI18n();
+  const { status, data } = useSiteData();
+  const years = status === 'ready' && data.stats?.years ? data.stats.years : 15;
+  const items = [
+    [`${years}+`, 'years in the industry'],
+    ['4', 'sections to explore'],
+    ['7', 'How2Sell modules'],
+    ['3', 'languages'],
+    ['0', 'cost to join'],
+  ];
+  return (
+    <section className="shell pb-16 md:pb-24">
+      <Reveal className="rounded-[2rem] bg-[#33001a] p-7 text-[var(--ivory)] md:p-12">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-12">
+          <div>
+            <Eyebrow light>{t('In numbers')}</Eyebrow>
+            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{t('MKPips at a glance')}</h2>
+          </div>
+          <p className="leading-relaxed text-[var(--ivory)]/80">
+            {t('No promises about profits. Just experience in the industry, a free academy in three languages, and introductions to regulated brokers.')}
+          </p>
+        </div>
+        <dl className="mt-10 grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[var(--ivory)]/15 rtl:lg:divide-x-reverse">
+          {items.map(([n, label]) => (
+            <div key={label} className="lg:px-6 lg:first:ps-0">
+              <dd className="font-latin font-display text-4xl font-light md:text-5xl" dir="ltr">{n}</dd>
+              <dt className="mt-2 text-xs text-[var(--ivory)]/70">{t(label)}</dt>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </section>
+  );
+}
+
+/** 7. Register: photo panel beside the sign-up form. */
+function Register() {
+  const { t } = useI18n();
+  return (
+    <section className="shell">
+      <div className="grid gap-5 rounded-[2rem] border border-line bg-[var(--bg-2)] p-3 md:grid-cols-[0.9fr_1.1fr] md:p-4">
+        <div className="relative isolate flex min-h-[18rem] overflow-hidden rounded-[1.5rem] text-[var(--ivory)]">
+          <img src="/tabs/about-hd.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1a000d]/90 via-[#1a000d]/40 to-[#1a000d]/20" aria-hidden="true" />
+          <div className="mt-auto p-6 md:p-8">
+            <Eyebrow light>{t('Register')}</Eyebrow>
+            <h2 className="mt-3 text-3xl leading-tight font-semibold">{t('Start today. It is free.')}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ivory)]/85">
+              {t('One account opens Learn2Trade, How2Sell, Partners/IB and your own journey roadmap. Prefer to talk first? Register, then book a free call.')}
+            </p>
+          </div>
+        </div>
+        <RegisterCard />
+      </div>
+    </section>
+  );
+}
+
+/** The landing page, in the order a visitor needs it: what this is, what you get, how it works, then sign up. */
 export default function Home() {
   usePageMeta();
   const compliance = useCompliance();
@@ -15,37 +324,27 @@ export default function Home() {
   return (
     <>
       <div className="border-b border-line bg-red/8">
-          <p className="shell flex gap-2 py-2.5 text-xs leading-relaxed">
-            <TriangleAlert className="mt-px size-4 shrink-0 text-red" aria-hidden="true" />
-            <span>
-              {compliance.riskWarning}{' '}
-              {!isBlank(compliance.retailLossPercent) && (
-                <>
-                  <PlaceholderText text={`${compliance.retailLossPercent}%`} /> {compliance.retailLossSentence}{' '}
-                </>
-              )}
-              <Link to="/risk-disclosure" className="font-medium whitespace-nowrap underline underline-offset-2">{t('Full risk disclosure')}</Link>
-            </span>
-          </p>
+        <p className="shell flex gap-2 py-2.5 text-xs leading-relaxed">
+          <TriangleAlert className="mt-px size-4 shrink-0 text-red" aria-hidden="true" />
+          <span>
+            {compliance.riskWarning}{' '}
+            {!isBlank(compliance.retailLossPercent) && (
+              <>
+                <PlaceholderText text={`${compliance.retailLossPercent}%`} /> {compliance.retailLossSentence}{' '}
+              </>
+            )}
+            <Link to="/risk-disclosure" className="font-medium whitespace-nowrap underline underline-offset-2">{t('Full risk disclosure')}</Link>
+          </span>
+        </p>
       </div>
 
-
-      <LandingHero />
-
-      <section className="shell pt-4 md:pt-8">
-        <Reveal className="glass relative overflow-hidden p-8 text-center md:p-16">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(36rem_18rem_at_50%_110%,var(--glow-1),transparent_70%)]" aria-hidden="true" />
-          <h2 className="text-3xl leading-tight font-semibold md:text-5xl">{t('Start with a conversation.')}</h2>
-          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted">{t('Tell us what you trade and what has gone wrong before. You will get a straight answer, with no obligation to open an account.')}</p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button to="/book">
-              <CalendarDays className="size-4" aria-hidden="true" />
-              {t('Book a Free Consultation')}
-            </Button>
-            <Button href="#register" variant="ghost" target={undefined} rel={undefined}>{t('Register free')}</Button>
-          </div>
-        </Reveal>
-      </section>
+      <Hero />
+      <About />
+      <StandFor />
+      <WhatYouGet />
+      <Steps />
+      <Numbers />
+      <Register />
     </>
   );
 }

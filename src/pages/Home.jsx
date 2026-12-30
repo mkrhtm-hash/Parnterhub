@@ -24,7 +24,7 @@ function Eyebrow({ children, light = false, className = '' }) {
 
 /** 1. Full-width photo header. The four HD photos cross-fade slowly behind the headline. */
 function Hero() {
-  const { t, ti } = useI18n();
+  const { t } = useI18n();
   const { status } = useClient();
   const reduced = useReducedMotion();
   const [i, setI] = useState(0);
@@ -51,10 +51,11 @@ function Hero() {
         <div className="absolute inset-0 -z-10 bg-[#030a1c]/30" aria-hidden="true" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_55%,rgb(3_10_28/0.55),transparent)]" aria-hidden="true" />
 
-        <div className="m-auto max-w-4xl p-6 text-center text-[var(--white)] sm:p-10 md:p-14">
+        <div className="m-auto max-w-5xl p-6 text-center text-[var(--white)] sm:p-10 md:p-14">
           <Eyebrow light className="justify-center">{t('Free to join · FX and CFD broker introducer')}</Eyebrow>
-          <h1 className="hero-glow mt-4 text-[2rem] leading-[1.06] font-bold tracking-wide uppercase sm:text-5xl md:text-[3.6rem]">
-            {ti('Find the right broker. {em}', { em: <span className="italic opacity-90">{t('Learn to trade. Learn to sell.')}</span> })}
+          <h1 className="hero-glow mt-4 font-bold tracking-wide uppercase">
+            <span className="block text-[2rem] leading-[1.06] sm:text-5xl md:text-[3.6rem]">{t('Find the right broker.')}</span>
+            <span className="mt-4 block text-[1.35rem] leading-tight italic opacity-90 sm:mt-5 sm:text-3xl md:text-[2.5rem]">{t('Learn to trade. Learn to sell.')}</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--white)]/85 md:text-lg">
             {t('We introduce you to regulated brokers that suit you, and teach you how trading and introducing clients really work. Register once, free, and every section opens.')}

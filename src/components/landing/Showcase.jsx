@@ -7,7 +7,7 @@ import { tabs } from '../../data/tabs';
 import { useT } from '../../i18n/I18nContext';
 import { useClient } from '../../context/ClientContext';
 
-/** Cross-fades through a tab's photos, so each bubble and card stays alive. */
+/** Cross-fades through a tab's photos, so each card stays alive. */
 export function SwapImage({ images, every = 4200, className = '', alt = '' }) {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -107,101 +107,128 @@ function TabPopup({ tab, onClose }) {
   );
 }
 
-const RADIUS = 35; // % of the gallery, from the centre to each bubble
-const STEP = 2800; // ms each bubble stays in the spotlight
+const STEP = 5000; // ms each picture stays on screen (also in index.css, for reduced motion)
 
 /**
- * Four photo bubbles on a ring. They light up one after another in a loop; the centre shows the one in
- * the spotlight. Hovering or focusing pauses the loop; choosing a bubble pops up its introduction card.
+ * One cinematic picture at a time, looping through the four tabs. Each frame slowly pushes in (Ken Burns),
+ * then cross-fades to the next. A glass caption sits on the picture and story-style bars at the top show the
+ * timing; hovering or focusing pauses it. Choosing the picture pops up the tab's introduction card.
  */
-export default function OrbitGallery() {
+export default function Showcase() {
   const t = useT();
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused || open) return undefined;
-    const timer = setInterval(() => setActive((n) => (n + 1) % tabs.length), STEP);
-    return () => clearInterval(timer);
-  }, [paused, open]);
-
+  const next = () => setActive((n) => (n + 1) % tabs.length);
   const current = tabs[active];
+  const still = paused || Boolean(open);
+
   return (
     <>
       <div
-        className="relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[24rem]"
-        dir="ltr"
+        className="cine relative"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
       >
-        <div className="absolute inset-[15%] rounded-full border border-[var(--ivory)]/25" aria-hidden="true" />
-        <div className="absolute inset-[31%] rounded-full border border-dashed border-[var(--ivory)]/20" aria-hidden="true" />
+        {/* Soft glow behind the frame, tinted by the panel. */}
+        <div className="pointer-events-none absolute -inset-3 rounded-[2.2rem] bg-[var(--ivory)]/10 blur-2xl" aria-hidden="true" />
 
-        {/* Centre: the tab in the spotlight. */}
-        <div className="absolute inset-0 grid place-items-center">
+        <div className="cine-frame relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#1a000d] sm:aspect-[16/10]">
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={current.id}
+              src={current.hero}
+              alt=""
+              decoding="async"
+              initial={{ opacity: 0, scale: reduced ? 1 : 1.16, x: reduced ? 0 : active % 2 ? '-2%' : '2%' }}
+              animate={{
+                opacity: 1,
+                scale: reduced ? 1 : 1.03,
+                x: 0,
+                transition: { opacity: { duration: 1.2, ease: 'easeOut' }, default: { duration: (STEP + 1200) / 1000, ease: 'linear' } },
+              }}
+              exit={{ opacity: 0, transition: { duration: 1.2, ease: 'easeIn' } }}
+              className="absolute inset-0 size-full object-cover"
+            />
+          </AnimatePresence>
+          {/* Preload the rest so each cross-fade is instant. */}
+          <div className="hidden" aria-hidden="true">
+            {tabs.map((tab) => <img key={tab.id} src={tab.hero} alt="" />)}
+          </div>
+
+          {/* Cinematic grade: vignette, letterbox shade and a glass sheen. */}
+          <div className="cine-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="cine-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
+
+          {/* The whole picture opens the card. */}
           <button
             type="button"
             onClick={() => setOpen(current)}
             aria-haspopup="dialog"
-            className="grid size-[31%] place-items-center rounded-full bg-[var(--ivory)] p-2 text-center text-[var(--burgundy)] shadow-[0_0_60px_-10px_rgb(250_247_242/0.7)] focus-visible:outline-[var(--ivory)]"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={current.id}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.35 }}
-                className="flex flex-col items-center gap-0.5"
-              >
-                <span className="font-display text-sm font-bold leading-tight sm:text-base">{t(current.label)}</span>
-                <span className="text-[0.65rem] font-semibold opacity-75">{t('Tap to open')}</span>
-              </motion.span>
-            </AnimatePresence>
-          </button>
-        </div>
+            aria-label={t('Open {tab}', { tab: t(current.label) })}
+            className="absolute inset-0 z-[1] focus-visible:outline-[var(--ivory)] focus-visible:-outline-offset-4"
+          />
 
-        <ul className="absolute inset-0">
-          {tabs.map((tab, i) => {
-            const angle = (i / tabs.length) * 2 * Math.PI - Math.PI / 2;
-            const on = i === active;
-            return (
-              <li
-                key={tab.id}
-                className="absolute w-[24%]"
-                style={{ left: `${50 + RADIUS * Math.cos(angle)}%`, top: `${50 + RADIUS * Math.sin(angle)}%`, transform: 'translate(-50%, -50%)', zIndex: on ? 2 : 1 }}
-              >
-                <motion.button
+          {/* Story bars: each fills over STEP; when it finishes the next picture comes in. */}
+          <ol className="absolute inset-x-4 top-4 z-[2] grid grid-cols-4 gap-2" dir="ltr">
+            {tabs.map((tab, i) => (
+              <li key={tab.id}>
+                <button
                   type="button"
-                  onClick={() => setOpen(tab)}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  animate={reduced ? { opacity: on ? 1 : 0.6 } : { scale: on ? 1.14 : 0.9, opacity: on ? 1 : 0.6 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-                  className="relative block w-full focus-visible:outline-[var(--ivory)]"
-                  aria-haspopup="dialog"
+                  onClick={() => setActive(i)}
                   aria-label={t(tab.label)}
+                  aria-current={i === active ? 'true' : undefined}
+                  className="group block w-full pt-1 pb-2 text-start"
                 >
-                  <SwapImage
-                    images={i % 2 ? [...tab.images].reverse() : tab.images}
-                    every={3600 + i * 500}
-                    className={`aspect-square w-full rounded-full border-[3px] border-[var(--ivory)] transition-shadow duration-500 ${on ? 'shadow-[0_0_0_5px_rgb(250_247_242/0.25),0_0_40px_rgb(250_247_242/0.45)]' : 'shadow-xl'}`}
-                  />
-                  <span className="absolute inset-x-0 -bottom-2 mx-auto w-max rounded-full bg-[var(--ivory)] px-2.5 py-0.5 text-[0.7rem] font-bold whitespace-nowrap text-[var(--burgundy)] shadow">
+                  <span className="block h-[3px] overflow-hidden rounded-full bg-[var(--ivory)]/25">
+                    {i < active && <span className="block h-full w-full bg-[var(--ivory)]" />}
+                    {i === active && (
+                      <span
+                        key={`${active}`}
+                        onAnimationEnd={next}
+                        className="cine-fill block h-full bg-[var(--ivory)]"
+                        style={{ animationDuration: `${STEP}ms`, animationPlayState: still ? 'paused' : 'running' }}
+                      />
+                    )}
+                  </span>
+                  <span className={`mt-1.5 hidden truncate text-[0.65rem] font-semibold tracking-wide uppercase transition-opacity sm:block sm:text-[0.7rem] ${i === active ? 'text-[var(--ivory)]' : 'text-[var(--ivory)]/55 group-hover:text-[var(--ivory)]/85'}`}>
                     {t(tab.label)}
                   </span>
-                </motion.button>
+                </button>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ol>
+
+          {/* Glass caption. */}
+          <div className="cine-glass pointer-events-none absolute inset-x-3 bottom-3 z-[2] rounded-2xl p-4 sm:inset-x-4 sm:bottom-4 sm:p-5">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -8, filter: 'blur(6px)' }}
+                transition={{ duration: 0.45, ease: 'easeOut' }}
+                className="flex items-end justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <p className="font-latin text-[0.7rem] font-semibold tracking-[0.2em] text-[var(--ivory)]/70" dir="ltr">
+                    0{active + 1} / 0{tabs.length}
+                  </p>
+                  <p className="cine-emboss mt-1 font-display text-2xl leading-none font-bold tracking-wide uppercase sm:text-3xl">{t(current.label)}</p>
+                  <p className="mt-2 line-clamp-2 text-sm leading-snug text-[var(--ivory)]/85">{t(current.title)}</p>
+                </div>
+                <span className="cine-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold whitespace-nowrap text-[var(--ivory)]">
+                  {t('Tap to open')}
+                  <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden="true" />
+                </span>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
-      <p className="mt-3 text-center text-xs text-[var(--ivory)]/75">{t('Tap a bubble to see what is inside.')}</p>
       {createPortal(<AnimatePresence>{open && <TabPopup tab={open} onClose={() => setOpen(null)} />}</AnimatePresence>, document.body)}
     </>
   );

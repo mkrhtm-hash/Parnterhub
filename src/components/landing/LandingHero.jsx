@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { BookOpenCheck, Handshake, Megaphone, Route, ShieldCheck } from 'lucide-react';
-import OrbitGallery from './OrbitGallery';
+import Showcase from './Showcase';
 import RegisterCard from './RegisterCard';
 import { useI18n } from '../../i18n/I18nContext';
 
@@ -18,7 +18,7 @@ const chips = [
   ['0', 'cost to join'],
 ];
 
-/** The top of the landing page: the burgundy panel with the orbit gallery, beside the sign-up card. */
+/** The top of the landing page: the burgundy panel with the picture showcase, beside the sign-up card. */
 export default function LandingHero() {
   const { t, ti } = useI18n();
   return (
@@ -42,7 +42,7 @@ export default function LandingHero() {
         </p>
 
         <div className="mt-6">
-          <OrbitGallery />
+          <Showcase />
         </div>
 
         <ul className="mt-6 flex flex-wrap gap-2">

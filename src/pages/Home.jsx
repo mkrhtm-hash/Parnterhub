@@ -7,7 +7,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { useCompliance } from '../context/SiteDataContext';
 import { useI18n } from '../i18n/I18nContext';
 
-/** The landing page: the orbit panel and sign-up card, then a closing call to action. */
+/** The landing page: the showcase panel and sign-up card, then a closing call to action. */
 export default function Home() {
   usePageMeta();
   const compliance = useCompliance();

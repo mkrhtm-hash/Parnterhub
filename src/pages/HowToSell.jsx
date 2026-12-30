@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown, CircleCheck, CircleX, Clock, Lightbulb, Scale } from 'lucide-react';
 import { PageHeader, Reveal } from '../components/ui/Primitives';
-import { SwapImage } from '../components/landing/OrbitGallery';
+import { SwapImage } from '../components/landing/Showcase';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useT } from '../i18n/I18nContext';
 import { doList, dontList, modules } from '../data/how2sell';

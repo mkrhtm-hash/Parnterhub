@@ -25,7 +25,7 @@ This starts the site and a small local API server on port 3101. That server load
 | Tables | `db/schema.sql` |
 | Starting data | `db/seed.sql` |
 | API routes | `api/` (`_lib` holds shared helpers and is not a route) |
-| Landing orbit gallery and sign-up card | `src/components/landing/`, tab texts in `src/data/tabs.js` |
+| Landing picture showcase and sign-up card | `src/components/landing/`, tab texts in `src/data/tabs.js` |
 | How2Sell course | `src/data/how2sell.js` |
 | Top-bar tabs, academy sidebar and which pages are locked | `src/components/layout/nav.js` |
 | Wording that shows even if the database is down | `src/data/staticContent.js` |
@@ -115,7 +115,7 @@ You can also read bookings and opinions at `/admin`, which is protected by the `
 
 ## Registration, the academy and locked tabs
 
-Visitors see only the landing page (the burgundy panel with the orbit gallery, the sign-up card, and the earlier landing content below), the sign-in page and the legal pages. Every other tab (About, Partners/IB, Learn2Trade, How2Sell, Services, How It Works, Book a call) shows a lock and opens after registration. A visitor who opens a locked link is sent to `/account?next=...` and returns to that tab once registered. Signed-in clients land on `/dashboard` and see the academy sidebar beside each page.
+Visitors see only the landing page (the burgundy panel with the picture showcase, the sign-up card, and a closing call to action), the sign-in page and the legal pages. Every other tab (About, Partners/IB, Learn2Trade, How2Sell, Services, How It Works, Book a call) shows a lock and opens after registration. A visitor who opens a locked link is sent to `/account?next=...` and returns to that tab once registered. Signed-in clients land on `/dashboard` and see the academy sidebar beside each page.
 
 - Locking is done by `RequireClient` in `src/components/layout/AcademyShell.jsx`; the list of locked pages is the `RequireClient` block in `src/App.jsx`.
 - The legal pages stay public on purpose: the sign-up consent links to the Terms and Privacy Policy, so people must be able to read them first.

@@ -100,7 +100,7 @@ function About() {
         </Link>
       </Reveal>
       <Reveal className="mt-10 md:mt-14">
-        <img src="/tabs/partners-hd.webp" alt="" loading="lazy" className="aspect-[16/9] w-full rounded-[2rem] object-cover sm:aspect-[21/8]" />
+        <img src="/tabs/partners-hd.webp" alt="" loading="lazy" className="aspect-[16/9] w-full rounded-[2rem] object-cover object-[center_25%] sm:aspect-[12/5]" />
       </Reveal>
     </section>
   );
@@ -159,7 +159,7 @@ function WhatYouGet() {
               aria-haspopup="dialog"
               className="group relative block aspect-[4/3] w-full sm:aspect-[4/5] overflow-hidden rounded-[1.5rem] text-start text-[var(--white)]"
             >
-              <img src={tab.hero} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img src={tab.hero} alt="" loading="lazy" style={tab.heroFocus ? { objectPosition: tab.heroFocus } : undefined} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <span className="absolute inset-0 bg-gradient-to-b from-[#030a1c]/45 via-transparent via-40% to-[#030a1c]/75" aria-hidden="true" />
               <span className="absolute inset-x-0 top-0 p-5">
                 <span className="block text-xl font-semibold">{t(tab.label)}</span>

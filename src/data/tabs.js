@@ -20,6 +20,8 @@ export const tabs = [
     label: 'Partners/IB',
     to: '/partners',
     hero: '/tabs/partners-hd.webp',
+    // Keeps both people's faces and the handshake in view when the photo is cropped tall (the landing card).
+    heroFocus: '49% center',
     images: ['/tabs/partners-hd.webp', '/tabs/partners-1.webp', '/tabs/partners-2.webp'],
     title: 'Brokers we work with, and partners who refer',
     intro: 'See the regulated brokers we introduce clients to, each with its regulator and licence number. If you have an audience, become an introducing broker (IB) with clear rules and real support.',

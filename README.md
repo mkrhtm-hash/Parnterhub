@@ -80,7 +80,7 @@ Messages from the Your Opinion tab are private. Read them in the Neon SQL Editor
 SELECT * FROM learning_feedback ORDER BY created_at DESC;
 ```
 
-For a real broker, set `is_sample` to `false` and add `verify_url` if you can link directly to its register entry.
+Only Neomarkets is listed. Hantec Markets, ZYZ Capital and the fictional sample brokers were removed on 31 Dec 2026, and the last lines of `db/seed.sql` keep them out if `db:setup` runs again. To add a broker, insert it into `brokers` and `broker_licences`, and remove its id from that `DELETE` line. Filters and the Compare button on the broker page appear once two or more brokers are listed. For a real broker, set `is_sample` to `false` and add `verify_url` if you can link directly to its register entry.
 
 ## Languages
 
@@ -130,7 +130,13 @@ Clients create an account from the landing page card or at `/account` with their
 
 - **The stops for each service** are in `shared/journeys.js` (title, short note, and how many days after sign-up each stop is due). Changing that file affects new sign-ups only. If you change a stop's wording, add its Urdu and Arabic in `src/i18n/ur.json` and `ar.json` too.
 - **Updating a client's roadmap:** in `/admin`, open **Clients**, then a client. Tick a stop when it is done, change its date, or edit its note. You can also add or remove a service.
-- **Forgotten passwords:** there is no email service, so use **Reset password** on the client in `/admin`. It shows a new password once; send it to the client privately. They can change it under My Journey. A reset signs them out everywhere.
+- **Forgotten passwords:** **Forgot password?** on the sign-in page emails a link to choose a new password. The link works once, expires after 30 minutes, and stops working as soon as the password changes. One email per account can be sent every 2 minutes, and the page never says whether an email is registered. Emails go out in the visitor's site language (English, Urdu or Arabic) from a Gmail account:
+  1. Use a Gmail account for the site, ideally a new one such as a TradeStep support address rather than a personal one.
+  2. Turn on 2-Step Verification for it (Google Account > Security).
+  3. Create an app password at https://myaccount.google.com/apppasswords. Google shows 16 letters once.
+  4. Add `GMAIL_USER` (the Gmail address) and `GMAIL_APP_PASSWORD` (the 16 letters) to `.env` and in Vercel under **Settings > Environment Variables**, then redeploy.
+
+  Until both are set, the form tells visitors to message you on WhatsApp instead. `SITE_URL` (default `https://www.tradestep.me`) sets the address used in the link. You can still use **Reset password** on the client in `/admin`: it shows a new password once, so send it to the client privately. Either kind of reset signs the client out everywhere.
 - Passwords are stored as scrypt hashes, never as text. Sign-ins use a cookie signed with `JWT_SECRET`. Clients only ever see their own roadmap, and only `/admin` can tick stops.
 - Tables: `clients`, `client_services` and `journey_stops` in `db/schema.sql`. `npm run db:setup` creates them.
 

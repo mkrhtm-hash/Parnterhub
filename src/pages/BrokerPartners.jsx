@@ -40,7 +40,7 @@ export default function BrokerPartners() {
       })),
     [brokers, regulators],
   );
-  usePageMeta('Broker Partners', 'Filter and compare broker partners by regulator, platform and instrument, with a link to verify each licence. Listings marked Sample data are fictional.');
+  usePageMeta('Broker Partners', 'The regulated brokers TradeStep works with, each with its regulator, licence number and a link to verify it.');
   const toast = useToast();
   const t = useT();
   const [params, setParams] = useSearchParams();
@@ -71,6 +71,7 @@ export default function BrokerPartners() {
 
   const compared = compareIds.map((id) => brokers.find((b) => b.id === id));
   const hasFilters = Object.values(filters).some(Boolean);
+  const canCompare = brokers.length > 1;
   const setFilter = (key) => (value) => setFilters((f) => ({ ...f, [key]: value }));
 
   const toggleCompare = (id) => {
@@ -98,30 +99,41 @@ export default function BrokerPartners() {
       </PageHeader>
 
       <section className="shell">
-        <div className="mb-6 flex gap-3 rounded-2xl border border-dashed border-green/60 bg-green/8 p-4 text-sm leading-relaxed">
-          <SampleBadge className="h-fit shrink-0" />
-          <p className="text-muted">
-            {t("Neomarkets, Hantec Markets and ZYZ Capital are real brokers that TradeStep works with: their details come from their own websites. ZYZ Capital shows a company registration in Saint Lucia rather than a regulator's licence. The other brokers are fictional examples with made-up figures and licence numbers that will not appear on any register.")}
+        {brokers.some((b) => b.isSample) ? (
+          <div className="mb-6 flex gap-3 rounded-2xl border border-dashed border-green/60 bg-green/8 p-4 text-sm leading-relaxed">
+            <SampleBadge className="h-fit shrink-0" />
+            <p className="text-muted">
+              {t('Brokers marked Sample data are fictional examples with made-up figures and licence numbers that will not appear on any register.')}
+            </p>
+          </div>
+        ) : (
+          <p className="mb-6 rounded-2xl border border-line bg-[var(--glass)] p-4 text-sm leading-relaxed text-muted">
+            {t("The brokers listed here are real brokers that TradeStep works with. Their details come from their own websites. Check each licence on the regulator's register before you open an account.")}
           </p>
-        </div>
+        )}
 
-        <div className="glass grid gap-3 p-4 sm:grid-cols-3 md:p-5">
-          <FilterSelect label="Regulator" value={filters.regulator} onChange={setFilter('regulator')} allLabel="All regulators" options={regulatorOptions} />
-          <FilterSelect label="Platform" value={filters.platform} onChange={setFilter('platform')} allLabel="All platforms" options={platforms.map((p) => ({ value: p, label: p }))} />
-          <FilterSelect label="Instrument" value={filters.instrument} onChange={setFilter('instrument')} allLabel="All instruments" options={instruments.map((i) => ({ value: i.id, label: i.label }))} />
-        </div>
+        {/* Filters and comparison only help with two or more brokers. */}
+        {canCompare && (
+          <>
+            <div className="glass grid gap-3 p-4 sm:grid-cols-3 md:p-5">
+              <FilterSelect label="Regulator" value={filters.regulator} onChange={setFilter('regulator')} allLabel="All regulators" options={regulatorOptions} />
+              <FilterSelect label="Platform" value={filters.platform} onChange={setFilter('platform')} allLabel="All platforms" options={platforms.map((p) => ({ value: p, label: p }))} />
+              <FilterSelect label="Instrument" value={filters.instrument} onChange={setFilter('instrument')} allLabel="All instruments" options={instruments.map((i) => ({ value: i.id, label: i.label }))} />
+            </div>
 
-        <div className="mt-5 mb-4 flex min-h-11 items-center justify-between gap-3">
-          <p className="text-sm text-muted" role="status">
-            {t('Showing {shown} of {total} brokers', { shown: shown.length, total: brokers.length })}
-          </p>
-          {hasFilters && (
-            <button type="button" onClick={() => setFilters(noFilters)} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-blue">
-              <RotateCcw className="size-3.5" aria-hidden="true" />
-              {t('Clear filters')}
-            </button>
-          )}
-        </div>
+            <div className="mt-5 mb-4 flex min-h-11 items-center justify-between gap-3">
+              <p className="text-sm text-muted" role="status">
+                {t('Showing {shown} of {total} brokers', { shown: shown.length, total: brokers.length })}
+              </p>
+              {hasFilters && (
+                <button type="button" onClick={() => setFilters(noFilters)} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-blue">
+                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                  {t('Clear filters')}
+                </button>
+              )}
+            </div>
+          </>
+        )}
 
         {shown.length === 0 ? (
           <div className="glass p-10 text-center md:p-14">
@@ -134,11 +146,11 @@ export default function BrokerPartners() {
             </div>
           </div>
         ) : (
-          <motion.div layout className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <motion.div layout className={canCompare ? 'grid gap-4 md:grid-cols-2 lg:grid-cols-3' : 'mx-auto grid max-w-md gap-4'}>
             <AnimatePresence initial={false}>
               {shown.map((broker) => (
                 <motion.div key={broker.id} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.22 }}>
-                  <BrokerCard broker={broker} selected={compareIds.includes(broker.id)} onToggleCompare={toggleCompare} />
+                  <BrokerCard broker={broker} selected={compareIds.includes(broker.id)} onToggleCompare={canCompare ? toggleCompare : undefined} />
                 </motion.div>
               ))}
             </AnimatePresence>

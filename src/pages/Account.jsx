@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Check, KeyRound, LoaderCircle, LogIn, LogOut, Plus, RotateCcw, TriangleAlert, UserPlus } from 'lucide-react';
+import { Check, KeyRound, LoaderCircle, LogIn, LogOut, Mail, Plus, RotateCcw, TriangleAlert, UserPlus } from 'lucide-react';
 import Button from '../components/ui/Button';
 import { PageHeader } from '../components/ui/Primitives';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -136,7 +136,7 @@ function SignUp({ onDone }) {
   );
 }
 
-function SignIn({ onDone }) {
+function SignIn({ onDone, onForgot }) {
   const { t } = useI18n();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -158,13 +158,128 @@ function SignIn({ onDone }) {
   return (
     <form onSubmit={submit} noValidate className="grid gap-5">
       <Field id="si-email" label="Email"><input id="si-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field" /></Field>
-      <Field id="si-password" label="Password" hint="Forgotten it? Message us on WhatsApp and we will set a new one for you.">
-        <input id="si-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="field" />
-      </Field>
+      <div>
+        <Field id="si-password" label="Password">
+          <input id="si-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="field" />
+        </Field>
+        <button type="button" onClick={() => onForgot(email)} className="mt-2 text-sm font-medium text-blue underline underline-offset-2">
+          {t('Forgot password?')}
+        </button>
+      </div>
       {error && <p role="alert" className="text-sm text-danger">{t(error)}</p>}
       <Button type="submit" disabled={busy || !email || !password} className="w-full sm:w-auto">
         {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <LogIn className="size-4" aria-hidden="true" />}
         {t('Sign in')}
+      </Button>
+    </form>
+  );
+}
+
+/** Asks for a reset link by email. */
+function ForgotPassword({ initialEmail, onBack }) {
+  const { t, lang } = useI18n();
+  const [email, setEmail] = useState(initialEmail);
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError('Please enter a valid email address.');
+    setBusy(true);
+    setError('');
+    try {
+      setSent((await call('POST', { action: 'forgot', email, lang })).message);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="grid gap-5">
+      <div>
+        <h2 className="text-lg font-semibold">{t('Forgot your password?')}</h2>
+        <p className="mt-1 text-sm text-muted">{t('Enter the email you registered with. We will send you a link to choose a new password.')}</p>
+      </div>
+      {sent ? (
+        <p role="status" className="flex gap-2 rounded-2xl border border-green/40 bg-green/8 p-4 text-sm leading-relaxed">
+          <Check className="mt-0.5 size-4 shrink-0 text-green" aria-hidden="true" />
+          {t(sent)}
+        </p>
+      ) : (
+        <form onSubmit={submit} noValidate className="grid gap-5">
+          <Field id="fp-email" label="Email" error={error}>
+            <input id="fp-email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? 'fp-email-error' : undefined} />
+          </Field>
+          <Button type="submit" disabled={busy || !email} className="w-full sm:w-auto">
+            {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Mail className="size-4" aria-hidden="true" />}
+            {t('Send reset link')}
+          </Button>
+        </form>
+      )}
+      <button type="button" onClick={onBack} className="justify-self-start text-sm font-medium text-blue underline underline-offset-2">
+        {t('Back to sign in')}
+      </button>
+    </div>
+  );
+}
+
+/** Sets a new password from the link in the reset email, then signs the client in. */
+function ResetPassword({ token, onDone, onRestart }) {
+  const { t } = useI18n();
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [error, setError] = useState('');
+  const [expired, setExpired] = useState(!token);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (password.length < 8) return setError('Please use at least 8 characters.');
+    if (password !== confirm) return setError('The two passwords do not match.');
+    setBusy(true);
+    setError('');
+    try {
+      onDone(await call('POST', { action: 'reset', token, newPassword: password }));
+    } catch (err) {
+      if (err.field) setError(err.message);
+      else setExpired(true);
+      setBusy(false);
+    }
+  };
+
+  if (expired) {
+    return (
+      <div className="grid gap-5">
+        <p role="alert" className="flex gap-2 text-sm text-danger">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {t('This link has expired or has already been used. Please ask for a new one.')}
+        </p>
+        <Button variant="ghost" onClick={onRestart} className="justify-self-start">
+          <Mail className="size-4" aria-hidden="true" />
+          {t('Send me a new link')}
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} noValidate className="grid gap-5">
+      <div>
+        <h2 className="text-lg font-semibold">{t('Choose a new password')}</h2>
+        <p className="mt-1 text-sm text-muted">{t('After saving, you will be signed in.')}</p>
+      </div>
+      <Field id="rp-password" label="New password" hint="At least 8 characters.">
+        <input id="rp-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className="field" />
+      </Field>
+      <Field id="rp-confirm" label="Type it again" error={error}>
+        <input id="rp-confirm" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="field" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? 'rp-confirm-error' : undefined} />
+      </Field>
+      <Button type="submit" disabled={busy || !password || !confirm} className="w-full sm:w-auto">
+        {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <KeyRound className="size-4" aria-hidden="true" />}
+        {t('Save new password')}
       </Button>
     </form>
   );
@@ -273,7 +388,9 @@ export default function Account() {
   const { status, data, refresh, signedIn, signOut } = useClient();
   const next = params.get('next');
   const wanted = next ? mainLinks.find((l) => next.startsWith(l.to)) : null;
-  const [mode, setMode] = useState(params.get('mode') === 'signin' ? 'signin' : 'signup');
+  const [mode, setMode] = useState(['signin', 'forgot', 'reset'].includes(params.get('mode')) ? params.get('mode') : 'signup');
+  const [forgotEmail, setForgotEmail] = useState('');
+  const token = params.get('token') ?? '';
   const isMember = status === 'signedIn';
   usePageMeta(isMember ? 'My Journey' : 'Register', 'Create a free account to open Learn2Trade, How2Sell, Partners/IB and your journey with TradeStep.');
 
@@ -325,20 +442,25 @@ export default function Account() {
 
         {status === 'signedOut' && (
           <div className="glass mx-auto max-w-2xl p-5 md:p-8">
-            <div role="group" aria-label={t('Account')} className="mb-6 grid grid-cols-2 gap-1 rounded-2xl border border-line bg-[var(--glass)] p-1.5">
-              {[['signup', 'Create account'], ['signin', 'Sign in']].map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={mode === id}
-                  onClick={() => setMode(id)}
-                  className={`min-h-11 rounded-xl px-4 text-sm font-semibold transition-colors ${mode === id ? 'bg-brand text-on-accent' : 'text-muted hover:text-ink'}`}
-                >
-                  {t(label)}
-                </button>
-              ))}
-            </div>
-            {mode === 'signup' ? <SignUp onDone={ready} /> : <SignIn onDone={ready} />}
+            {(mode === 'signup' || mode === 'signin') && (
+              <div role="group" aria-label={t('Account')} className="mb-6 grid grid-cols-2 gap-1 rounded-2xl border border-line bg-[var(--glass)] p-1.5">
+                {[['signup', 'Create account'], ['signin', 'Sign in']].map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={mode === id}
+                    onClick={() => setMode(id)}
+                    className={`min-h-11 rounded-xl px-4 text-sm font-semibold transition-colors ${mode === id ? 'bg-brand text-on-accent' : 'text-muted hover:text-ink'}`}
+                  >
+                    {t(label)}
+                  </button>
+                ))}
+              </div>
+            )}
+            {mode === 'signup' && <SignUp onDone={ready} />}
+            {mode === 'signin' && <SignIn onDone={ready} onForgot={(email) => { setForgotEmail(email); setMode('forgot'); }} />}
+            {mode === 'forgot' && <ForgotPassword initialEmail={forgotEmail} onBack={() => setMode('signin')} />}
+            {mode === 'reset' && <ResetPassword token={token} onDone={ready} onRestart={() => setMode('forgot')} />}
             <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted">
               <Check className="mt-0.5 size-3.5 shrink-0 text-green" aria-hidden="true" />
               {t('We never ask for trading passwords, card details or ID documents here.')}

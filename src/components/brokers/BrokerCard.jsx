@@ -114,19 +114,21 @@ export default function BrokerCard({ broker, selected, onToggleCompare }) {
         </div>
       </div>
 
-      <div className="mt-auto pt-6">
-        <button
-          type="button"
-          aria-pressed={selected}
-          onClick={() => onToggleCompare(broker.id)}
-          className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-full border text-sm font-semibold transition-colors ${
-            selected ? 'border-blue bg-blue/12 text-blue' : 'border-line hover:border-blue/60'
-          }`}
-        >
-          {selected ? <Check className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
-          {t(selected ? 'Added to compare' : 'Add to compare')}
-        </button>
-      </div>
+      {onToggleCompare && (
+        <div className="mt-auto pt-6">
+          <button
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onToggleCompare(broker.id)}
+            className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-full border text-sm font-semibold transition-colors ${
+              selected ? 'border-blue bg-blue/12 text-blue' : 'border-line hover:border-blue/60'
+            }`}
+          >
+            {selected ? <Check className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
+            {t(selected ? 'Added to compare' : 'Add to compare')}
+          </button>
+        </div>
+      )}
     </article>
   );
 }

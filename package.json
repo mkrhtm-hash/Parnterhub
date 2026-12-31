@@ -26,6 +26,7 @@
     "framer-motion": "^14.10.1",
     "jose": "^6.2.15",
     "lucide-react": "^1.70.0",
+    "nodemailer": "^7.0.13",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.5"

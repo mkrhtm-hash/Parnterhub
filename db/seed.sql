@@ -514,3 +514,9 @@ INSERT INTO broker_licences (broker_id, regulator_code, licence_number, sort_ord
    'Ground Floor, The Sotheby Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia',
    'https://www.zyzcapitalltd.com/license-regulation/', 'registration')
 ON CONFLICT DO NOTHING;
+
+-- Only Neomarkets is listed (decided 31 Dec 2026). Hantec Markets, ZYZ Capital and the five fictional sample brokers
+-- are removed; their licences and leverage go with them (ON DELETE CASCADE). The inserts above stay for history,
+-- and this runs last so re-running db:setup does not bring them back.
+DELETE FROM brokers WHERE id <> 'neomarkets';
+DELETE FROM regulators WHERE code = 'IBC' AND NOT EXISTS (SELECT 1 FROM broker_licences WHERE regulator_code = 'IBC');

@@ -139,6 +139,8 @@ CREATE TABLE IF NOT EXISTS clients (
   last_sign_in  timestamptz
 );
 CREATE INDEX IF NOT EXISTS clients_created_at_idx ON clients (created_at DESC);
+-- When the last password reset email was sent, so the form can send at most one every 2 minutes per account.
+ALTER TABLE clients ADD COLUMN IF NOT EXISTS reset_sent_at timestamptz;
 
 -- The services a client signed up for (ids from shared/journeys.js).
 CREATE TABLE IF NOT EXISTS client_services (

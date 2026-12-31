@@ -62,6 +62,28 @@ export function readClientSession(req) {
 export const sessionMatches = (session, passwordHash) =>
   timingSafeEqual(digest(session.signature), digest(sign(session.id, session.expires, passwordHash)));
 
+// Password reset links: "<id>.<expires>.<signature>", valid for 30 minutes. The signature covers the end of the
+// password hash, so a link stops working as soon as the password changes: each link can be used only once.
+const RESET_SECONDS = 30 * 60;
+const signReset = (id, expires, passwordHash) =>
+  createHmac('sha256', secret()).update(`password-reset:${id}:${expires}:${String(passwordHash).slice(-16)}`).digest('base64url');
+
+export function resetToken(client) {
+  const expires = String(Math.floor(Date.now() / 1000) + RESET_SECONDS);
+  return `${client.id}.${expires}.${signReset(client.id, expires, client.passwordHash)}`;
+}
+
+/** Reads a reset token. Returns { id, expires, signature } to check against the database, or null if malformed or expired. */
+export function readResetToken(token) {
+  if (!secret() || typeof token !== 'string' || token.length > 200) return null;
+  const [id, expires, signature] = token.split('.');
+  if (!/^\d+$/.test(id ?? '') || !/^\d+$/.test(expires ?? '') || !signature || Number(expires) <= Date.now() / 1000) return null;
+  return { id, expires, signature };
+}
+
+export const resetMatches = (reset, passwordHash) =>
+  timingSafeEqual(digest(reset.signature), digest(signReset(reset.id, reset.expires, passwordHash)));
+
 export const validServices = (list) => [...new Set((Array.isArray(list) ? list : []).filter((id) => findJourney(id)))];
 
 /** Adds services to a client and copies each service's stops onto their roadmap, dated from today. */

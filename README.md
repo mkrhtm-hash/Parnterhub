@@ -2,6 +2,8 @@
 
 Broker-introducer and academy website for FX and CFD traders and introducers. React, Vite, Tailwind CSS, Framer Motion, React Router and lucide-react, with a Neon Postgres database behind functions in `/api`.
 
+Live at **https://www.tradestep.me**. `tradestep.me` redirects there, and the Vercel address https://parnterhub-58va.vercel.app still works.
+
 ## Run it
 
 First time only:
@@ -157,6 +159,19 @@ To change what Noor says, edit `scripts/voice-agent.js` and run it again. Call t
 
 ## Deploying
 
-`vercel.json` already sends page routes to `index.html`. Add `DATABASE_URL` and `JWT_SECRET` in the Vercel project settings.
+The site runs on Vercel (project `parnterhub-58va`). Every push to `main` deploys to production. `vercel.json` already sends page routes to `index.html`. Add `DATABASE_URL`, `JWT_SECRET` and `ADMIN_PASSWORD` in the Vercel project settings.
 
-Social platforms need a full URL for the sharing image. Before launch, change `/og-image.png` in `index.html` to `https://yourdomain.com/og-image.png`, for both the `og:image` and `twitter:image` tags.
+### Domain
+
+The domain `tradestep.me` is registered with AEServer (my.aeserver.com). Its DNS is managed there under **Domains > tradestep.me > DNS Management**, using AEServer's default nameservers:
+
+| Name | Type | Content |
+|---|---|---|
+| `tradestep.me` | A | `76.76.21.21` |
+| `www.tradestep.me` | CNAME | `af2cb57acd27b9b2.vercel-dns-017.com` |
+
+In Vercel (**Settings > Domains**), `www.tradestep.me` is the main address, connected to Production. `tradestep.me` redirects to it with a 308. Vercel issues and renews the HTTPS certificate automatically. If Vercel shows "Invalid Configuration", compare the records above with the ones it asks for.
+
+AEServer's DNS page shows a DNSSEC notice. You can ignore it: DNSSEC isn't switched on at the registry for this domain, so it has no effect. Leave the DNSSEC settings as they are.
+
+`index.html` uses the full `https://www.tradestep.me` address for the sharing image (`og:image`, `twitter:image`), `og:url` and the canonical link. If the domain changes, update those.

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Handshake, RotateCcw, Scale, SearchX, X } from 'lucide-react';
 import BrokerCard from '../components/brokers/BrokerCard';
 import CompareDialog from '../components/brokers/CompareDialog';
+import PartnerOffers from '../components/brokers/PartnerOffers';
 import Button from '../components/ui/Button';
 import { PageHeader, SampleBadge } from '../components/ui/Primitives';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -99,6 +100,7 @@ export default function BrokerPartners() {
       </PageHeader>
 
       <section className="shell">
+        {brokers.some((b) => b.id === 'neomarkets') && <PartnerOffers broker={brokers.find((b) => b.id === 'neomarkets')} />}
         {brokers.some((b) => b.isSample) ? (
           <div className="mb-6 flex gap-3 rounded-2xl border border-dashed border-green/60 bg-green/8 p-4 text-sm leading-relaxed">
             <SampleBadge className="h-fit shrink-0" />

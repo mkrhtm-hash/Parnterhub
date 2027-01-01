@@ -523,3 +523,9 @@ DELETE FROM regulators WHERE code = 'IBC' AND NOT EXISTS (SELECT 1 FROM broker_l
 
 -- Neomarkets account opening page with TradeStep's partner id (added 1 Jan 2027).
 UPDATE brokers SET signup_url = 'https://client.marketsneo.com/en/registration/index?partner_id=901497' WHERE id = 'neomarkets';
+
+-- Neomarkets figures refreshed from neomarketspartners.com (rebate tiers, partner FAQ), checked 1 Jan 2027.
+UPDATE brokers SET
+  highlights = '[{"title": "Rebates up to 70%", "note": "Of spread and commission, by partner tier (per Neomarkets)"}, {"title": "Withdrawal 100% Trusted", "note": "Card withdrawals within one business day, no commission (per Neomarkets)"}]'::jsonb,
+  leverage = 'Floating, up to 1:5000 depending on instrument and position size'
+WHERE id = 'neomarkets';

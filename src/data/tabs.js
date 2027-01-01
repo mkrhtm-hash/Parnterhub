@@ -9,6 +9,8 @@ export const tabs = [
     label: 'About',
     to: '/about',
     hero: '/tabs/about-hd.webp',
+    // Keeps the introducer in view when the photo is cropped tall (the landing card).
+    heroFocus: '42% center',
     images: ['/tabs/about-hd.webp', '/tabs/about-1.webp', '/tabs/about-2.webp'],
     title: 'An introducer you can talk to',
     intro: 'TradeStep introduces clients to regulated FX and CFD brokers and runs a free academy, guided by 15+ years in the industry. We explain your options; the decision is always yours.',

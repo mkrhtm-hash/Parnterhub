@@ -425,7 +425,7 @@ function Register() {
     <section className="shell">
       <div className="glow grid gap-5 rounded-[2rem] border border-line bg-[var(--bg-2)] p-3 md:grid-cols-[0.9fr_1.1fr] md:p-4">
         <div className="relative isolate flex min-h-[18rem] overflow-hidden rounded-[1.5rem] text-[var(--white)]">
-          <img src="/tabs/about-hd.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+          <img src="/tabs/register-hd.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover object-[87%_center]" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#030a1c]/85 via-[#030a1c]/20 via-45% to-transparent" aria-hidden="true" />
           <div className="mt-auto p-6 text-center md:p-8">
             <Eyebrow light className="justify-center">{t('Register')}</Eyebrow>

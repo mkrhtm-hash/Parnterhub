@@ -302,3 +302,42 @@ html[lang='ar'] :is(h1, h2, h3, h4) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Home page: a soft light follows the cursor over cards (.glow), and photo cards lean slightly towards it (.tilt).
+   The cursor position is set as --gx/--gy and --rx/--ry by useCursorEffects in pages/Home.jsx. Off on touch screens
+   and for visitors who ask for less motion. */
+.glow {
+  position: relative;
+  isolation: isolate;
+}
+.glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(280px circle at var(--gx, 50%) var(--gy, 50%), var(--glow-color, rgb(11 31 75 / 0.09)), transparent 70%);
+}
+.glow:hover::after {
+  opacity: 1;
+}
+.glow-light {
+  --glow-color: rgb(255 255 255 / 0.2);
+}
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.3s ease-out;
+}
+@media (hover: none) {
+  .glow::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none;
+  }
+}

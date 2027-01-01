@@ -1,7 +1,7 @@
 /**
  * The four areas shown in the landing page's showcase and on the dashboard.
  * Photos: `hero` (1920x1080) from Pexels (Pexels License: free for commercial use, no attribution needed); the
- * others from StockSnap (CC0). All turned into Navy and White duotones and kept in public/tabs. Examples are illustrations, not real clients or results.
+ * others from StockSnap (CC0). The `hero` photos have a light navy tint so they stay bright; the others are Navy and White duotones. All kept in public/tabs. Examples are illustrations, not real clients or results.
  */
 export const tabs = [
   {
@@ -20,8 +20,8 @@ export const tabs = [
     label: 'Partners/IB',
     to: '/partners',
     hero: '/tabs/partners-hd.webp',
-    // Keeps both people's faces and the handshake in view when the photo is cropped tall (the landing card).
-    heroFocus: '49% center',
+    // Keeps the three people in view when the photo is cropped tall (the landing card).
+    heroFocus: '38% center',
     images: ['/tabs/partners-hd.webp', '/tabs/partners-1.webp', '/tabs/partners-2.webp'],
     title: 'Brokers we work with, and partners who refer',
     intro: 'See the regulated brokers we introduce clients to, each with its regulator and licence number. If you have an audience, become an introducing broker (IB) with clear rules and real support.',
@@ -33,6 +33,8 @@ export const tabs = [
     label: 'Learn2Trade',
     to: '/learning',
     hero: '/tabs/learn-hd.webp',
+    // Keeps the trader's face in view when the photo is cropped tall (the landing card).
+    heroFocus: '18% center',
     images: ['/tabs/learn-hd.webp', '/tabs/learn-1.webp', '/tabs/learn-2.webp'],
     title: 'Learn how trading works before you risk money',
     intro: 'Short videos, eBooks and step-by-step lessons on FX and CFDs: leverage, margin, trading costs and risk, explained in plain words.',

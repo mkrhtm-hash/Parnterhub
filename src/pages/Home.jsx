@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Eye, HandCoins, LogIn, TriangleAlert, UserPlus } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion, useSpring } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness, Compass, Eye, GraduationCap, HandCoins, Handshake, LogIn, Megaphone, Route, TriangleAlert, UserPlus } from 'lucide-react';
+import HeroPanel from '../components/landing/HeroPanel';
 import RegisterCard from '../components/landing/RegisterCard';
+import ServiceNetwork from '../components/landing/ServiceNetwork';
 import { TabPopup } from '../components/landing/TabPopup';
 import { isBlank, PlaceholderText, Reveal } from '../components/ui/Primitives';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -22,64 +24,194 @@ function Eyebrow({ children, light = false, className = '' }) {
   );
 }
 
-/** 1. Full-width photo header. The four HD photos cross-fade slowly behind the headline. */
+const services = [
+  { id: 'partners', label: 'Partners/IB', to: '/partners', Icon: Handshake, place: 'start-2 -top-14' },
+  { id: 'services', label: 'Services', to: '/services', Icon: BriefcaseBusiness, place: 'end-0 -top-9' },
+  { id: 'learn', label: 'Learn2Trade', to: '/learning', Icon: GraduationCap, place: 'start-[34%] -bottom-16' },
+  { id: 'sell', label: 'How2Sell', to: '/how2sell', Icon: Megaphone, place: '-start-2 -bottom-9' },
+  { id: 'journey', label: 'Your journey', to: '/dashboard', Icon: Route, place: 'end-0 -bottom-10' },
+];
+
+/** 1. Bright header: the services network behind the headline, and a preview of the member area with the services wired around it. */
 function Hero() {
   const { t } = useI18n();
   const { status } = useClient();
   const reduced = useReducedMotion();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => setI((n) => (n + 1) % tabs.length), 6000);
-    return () => clearInterval(timer);
-  }, []);
   const member = status === 'signedIn';
+  const boxRef = useRef(null);
+  const chipRefs = useRef({});
+  const pointerRef = useRef({ x: 0, y: 0, active: false });
+  const anchorsRef = useRef([]);
+  const hotRef = useRef(null);
+  const [hot, setHot] = useState(null);
+  const tiltX = useSpring(0, { stiffness: 120, damping: 18 });
+  const tiltY = useSpring(0, { stiffness: 120, damping: 18 });
+
+  // Centres of the service labels, in px inside the header, so the network can wire lines into them.
+  const measure = useCallback(() => {
+    const box = boxRef.current?.getBoundingClientRect();
+    if (!box) return;
+    anchorsRef.current = services.flatMap((s) => {
+      const el = chipRefs.current[s.id];
+      if (!el || !el.offsetParent) return [];
+      const r = el.getBoundingClientRect();
+      return [{ id: s.id, x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, hot: s.id === hotRef.current }];
+    });
+  }, []);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(measure);
+    observer.observe(boxRef.current);
+    const late = setTimeout(measure, 800);
+    return () => {
+      observer.disconnect();
+      clearTimeout(late);
+    };
+  }, [measure]);
+
+  const onMove = (e) => {
+    const box = boxRef.current.getBoundingClientRect();
+    const x = e.clientX - box.left;
+    const y = e.clientY - box.top;
+    pointerRef.current = { x, y, active: true };
+    measure();
+    let nearest = null;
+    let best = 150;
+    for (const a of anchorsRef.current) {
+      const d = Math.hypot(a.x - x, a.y - y);
+      if (d < best) [best, nearest] = [d, a.id];
+    }
+    if (nearest !== hotRef.current) {
+      hotRef.current = nearest;
+      setHot(nearest);
+      for (const a of anchorsRef.current) a.hot = a.id === nearest;
+    }
+    if (!reduced) {
+      tiltY.set((x / box.width - 0.5) * 8);
+      tiltX.set(-(y / box.height - 0.5) * 6);
+    }
+  };
+  const onLeave = () => {
+    pointerRef.current = { ...pointerRef.current, active: false };
+    hotRef.current = null;
+    setHot(null);
+    for (const a of anchorsRef.current) a.hot = false;
+    tiltX.set(0);
+    tiltY.set(0);
+  };
 
   return (
     <section className="shell pt-4 md:pt-6">
-      <div className="relative isolate flex min-h-[34rem] overflow-hidden rounded-[2rem] bg-[#030a1c] md:min-h-[40rem]">
-        <AnimatePresence initial={false}>
-          <motion.img
-            key={tabs[i].id}
-            src={tabs[i].hero}
-            alt=""
-            initial={{ opacity: 0, scale: reduced ? 1 : 1.08 }}
-            animate={{ opacity: 1, scale: 1, transition: { opacity: { duration: 1.4 }, scale: { duration: 7.4, ease: 'linear' } } }}
-            exit={{ opacity: 0, transition: { duration: 1.4 } }}
-            className="absolute inset-0 -z-10 size-full object-cover"
-          />
-        </AnimatePresence>
-        <div className="absolute inset-0 -z-10 bg-[#030a1c]/30" aria-hidden="true" />
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_55%,rgb(3_10_28/0.55),transparent)]" aria-hidden="true" />
+      <div
+        ref={boxRef}
+        onPointerMove={e => e.pointerType === 'mouse' && onMove(e)}
+        onPointerLeave={onLeave}
+        className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-[linear-gradient(155deg,#ffffff_0%,#f1f5fc_55%,#e4ecf9_100%)]"
+      >
+        <ServiceNetwork pointerRef={pointerRef} anchorsRef={anchorsRef} reduced={reduced} className="absolute inset-0 -z-10 size-full" />
+        <div className="absolute -end-40 -top-40 -z-10 size-[34rem] rounded-full bg-[radial-gradient(circle,rgb(11_31_75/0.10),transparent_65%)]" aria-hidden="true" />
 
-        <div className="m-auto max-w-5xl p-6 text-center text-[var(--white)] sm:p-10 md:p-14">
-          <Eyebrow light className="justify-center">{t('Free to join · FX and CFD broker introducer')}</Eyebrow>
-          <h1 className="hero-glow mt-4 font-bold tracking-wide uppercase">
-            <span className="block text-[2rem] leading-[1.06] sm:text-5xl md:text-[3.6rem]">{t('Find the right broker.')}</span>
-            <span className="mt-4 block text-[1.35rem] leading-tight italic opacity-90 sm:mt-5 sm:text-3xl md:text-[2.5rem]">{t('Learn to trade. Learn to sell.')}</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--white)]/85 md:text-lg">
-            {t('We introduce you to regulated brokers that suit you, and teach you how trading and introducing clients really work. Register once, free, and every section opens.')}
-          </p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            {member ? (
-              <Link to="/dashboard" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--white)] px-7 text-sm font-semibold text-[var(--navy)]">
-                {t('Go to my dashboard')} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
-              </Link>
-            ) : (
-              <>
-                <a href="#register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--white)] px-7 text-sm font-semibold text-[var(--navy)]">
-                  <UserPlus className="size-4" aria-hidden="true" /> {t('Register free')}
-                </a>
-                <Link to="/account?mode=signin" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--white)]/50 px-7 text-sm font-semibold text-[var(--white)] hover:bg-[var(--white)]/10">
-                  <LogIn className="size-4" aria-hidden="true" /> {t('Sign in')}
+        <div className="grid items-center gap-12 p-6 pb-12 sm:p-10 sm:pb-14 md:p-14 lg:min-h-[40rem] lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+          <div className="text-center lg:text-start">
+            <Eyebrow className="justify-center lg:justify-start">{t('Free to join · FX and CFD broker introducer')}</Eyebrow>
+            <h1 className="mt-4 font-bold tracking-wide text-[var(--navy)] uppercase">
+              <span className="block text-[2rem] leading-[1.06] sm:text-5xl md:text-[3.4rem]">{t('Find the right broker.')}</span>
+              <span className="mt-4 block text-[1.35rem] leading-tight italic opacity-80 sm:mt-5 sm:text-3xl md:text-[2.3rem]">{t('Learn to trade. Learn to sell.')}</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg lg:mx-0">
+              {t('We introduce you to regulated brokers that suit you, and teach you how trading and introducing clients really work. Register once, free, and every section opens.')}
+            </p>
+            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+              {member ? (
+                <Link to="/dashboard" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--navy)] px-7 text-sm font-semibold text-[var(--white)] shadow-lg shadow-[#0b1f4b]/20">
+                  {t('Go to my dashboard')} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
                 </Link>
-              </>
-            )}
+              ) : (
+                <>
+                  <a href="#register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--navy)] px-7 text-sm font-semibold text-[var(--white)] shadow-lg shadow-[#0b1f4b]/20">
+                    <UserPlus className="size-4" aria-hidden="true" /> {t('Register free')}
+                  </a>
+                  <Link to="/account?mode=signin" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--navy)]/30 bg-[var(--white)]/70 px-7 text-sm font-semibold text-[var(--navy)] hover:bg-[var(--white)]">
+                    <LogIn className="size-4" aria-hidden="true" /> {t('Sign in')}
+                  </Link>
+                </>
+              )}
+            </div>
+            <ul className="mt-8 flex flex-wrap justify-center gap-2 sm:hidden">
+              {services.map(({ id, label, to, Icon }) => (
+                <li key={id}>
+                  <Link to={to} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-[var(--white)] px-3.5 text-xs font-semibold shadow-sm">
+                    <Icon className="size-3.5" aria-hidden="true" /> {t(label)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative mx-auto my-6 w-full max-w-md sm:my-16 lg:max-w-[27rem]">
+            <motion.div style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 1200 }}>
+              <HeroPanel />
+            </motion.div>
+            <ul className="hidden sm:block">
+              {services.map(({ id, label, to, Icon, place }, n) => (
+                <li key={id} className={`absolute z-10 ${place}`}>
+                  <motion.div
+                    animate={reduced ? undefined : { y: [0, -7, 0] }}
+                    transition={{ duration: 4 + n * 0.7, repeat: Infinity, ease: 'easeInOut', delay: n * 0.4 }}
+                  >
+                    <Link
+                      ref={(el) => (chipRefs.current[id] = el)}
+                      to={to}
+                      className={`relative inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold shadow-[0_10px_30px_-12px_rgb(11_31_75/0.5)] transition duration-300 ${hot === id ? 'scale-110 border-[var(--navy)] bg-[var(--navy)] text-[var(--white)]' : 'border-line bg-[var(--white)] text-[var(--navy)] hover:border-[var(--navy)]'}`}
+                    >
+                      {hot === id && <span className="absolute inset-0 animate-ping rounded-full border border-[var(--navy)]/40" aria-hidden="true" />}
+                      <Icon className="size-4" aria-hidden="true" /> {t(label)}
+                    </Link>
+                  </motion.div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
     </section>
   );
+}
+
+/** Moves the cursor light over .glow cards and leans .tilt cards towards the cursor (see index.css). */
+function useCursorEffects() {
+  useEffect(() => {
+    let tilted = null;
+    const reset = () => {
+      if (!tilted) return;
+      tilted.style.setProperty('--rx', '0deg');
+      tilted.style.setProperty('--ry', '0deg');
+      tilted = null;
+    };
+    const onMove = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const glow = e.target.closest?.('.glow');
+      if (glow) {
+        const r = glow.getBoundingClientRect();
+        glow.style.setProperty('--gx', `${e.clientX - r.left}px`);
+        glow.style.setProperty('--gy', `${e.clientY - r.top}px`);
+      }
+      const tilt = e.target.closest?.('.tilt');
+      if (tilt !== tilted) reset();
+      if (tilt) {
+        const r = tilt.getBoundingClientRect();
+        tilt.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`);
+        tilt.style.setProperty('--rx', `${-((e.clientY - r.top) / r.height - 0.5) * 8}deg`);
+        tilted = tilt;
+      }
+    };
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerleave', reset);
+    return () => {
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', reset);
+    };
+  }, []);
 }
 
 /** 2. About: one clear statement of what TradeStep is. */
@@ -100,7 +232,7 @@ function About() {
         </Link>
       </Reveal>
       <Reveal className="mt-10 md:mt-14">
-        <img src="/tabs/partners-hd.webp" alt="" loading="lazy" className="aspect-[16/9] w-full rounded-[2rem] object-cover object-[center_25%] sm:aspect-[12/5]" />
+        <img src="/tabs/team-hd.webp" alt="" loading="lazy" className="tilt aspect-[16/9] w-full rounded-[2rem] object-cover object-[center_30%] sm:aspect-[12/5]" />
       </Reveal>
     </section>
   );
@@ -117,7 +249,7 @@ function StandFor() {
   ];
   return (
     <section className="shell pb-16 md:pb-24">
-      <Reveal className="rounded-[2rem] border border-line bg-[var(--bg-2)] p-7 md:p-12">
+      <Reveal className="glow rounded-[2rem] border border-line bg-[var(--bg-2)] p-7 md:p-12">
         <h2 className="text-center text-3xl font-semibold md:text-4xl">{t('What we stand for')}</h2>
         <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
           {items.map(({ Icon, title, text }) => (
@@ -157,10 +289,10 @@ function WhatYouGet() {
               type="button"
               onClick={() => setOpen(tab)}
               aria-haspopup="dialog"
-              className="group relative block aspect-[4/3] w-full sm:aspect-[4/5] overflow-hidden rounded-[1.5rem] text-start text-[var(--white)]"
+              className="glow glow-light tilt group relative block aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] text-start text-[var(--white)] sm:aspect-[4/5]"
             >
               <img src={tab.hero} alt="" loading="lazy" style={tab.heroFocus ? { objectPosition: tab.heroFocus } : undefined} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute inset-0 bg-gradient-to-b from-[#030a1c]/45 via-transparent via-40% to-[#030a1c]/75" aria-hidden="true" />
+              <span className="absolute inset-0 bg-gradient-to-b from-[#030a1c]/55 via-transparent via-40% to-[#030a1c]/80" aria-hidden="true" />
               <span className="absolute inset-x-0 top-0 p-5">
                 <span className="block text-xl font-semibold">{t(tab.label)}</span>
               </span>
@@ -193,7 +325,7 @@ function Steps() {
   const go = (d) => setI((n) => (n + d + steps.length) % steps.length);
   return (
     <section className="shell pb-16 md:pb-24">
-      <Reveal className="relative overflow-hidden rounded-[2rem] bg-[var(--navy)] p-7 text-[var(--white)] md:p-12">
+      <Reveal className="glow glow-light relative overflow-hidden rounded-[2rem] bg-[var(--navy)] p-7 text-[var(--white)] md:p-12">
         <div className="flex flex-col items-center gap-5 text-center">
           <div>
             <Eyebrow light className="justify-center">{t('How it works')}</Eyebrow>
@@ -263,7 +395,7 @@ function Numbers() {
   ];
   return (
     <section className="shell pb-16 md:pb-24">
-      <Reveal className="rounded-[2rem] bg-[#06122e] p-7 text-[var(--white)] md:p-12">
+      <Reveal className="glow glow-light rounded-[2rem] bg-[#06122e] p-7 text-[var(--white)] md:p-12">
         <div className="mx-auto max-w-2xl text-center">
           <div>
             <Eyebrow light className="justify-center">{t('In numbers')}</Eyebrow>
@@ -291,7 +423,7 @@ function Register() {
   const { t } = useI18n();
   return (
     <section className="shell">
-      <div className="grid gap-5 rounded-[2rem] border border-line bg-[var(--bg-2)] p-3 md:grid-cols-[0.9fr_1.1fr] md:p-4">
+      <div className="glow grid gap-5 rounded-[2rem] border border-line bg-[var(--bg-2)] p-3 md:grid-cols-[0.9fr_1.1fr] md:p-4">
         <div className="relative isolate flex min-h-[18rem] overflow-hidden rounded-[1.5rem] text-[var(--white)]">
           <img src="/tabs/about-hd.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#030a1c]/85 via-[#030a1c]/20 via-45% to-transparent" aria-hidden="true" />
@@ -312,6 +444,7 @@ function Register() {
 /** The landing page, in the order a visitor needs it: what this is, what you get, how it works, then sign up. */
 export default function Home() {
   usePageMeta();
+  useCursorEffects();
   const compliance = useCompliance();
   const { t } = useI18n();
   return (

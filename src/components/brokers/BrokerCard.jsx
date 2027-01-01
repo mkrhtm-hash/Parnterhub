@@ -114,8 +114,26 @@ export default function BrokerCard({ broker, selected, onToggleCompare }) {
         </div>
       </div>
 
-      {onToggleCompare && (
-        <div className="mt-auto pt-6">
+      {(broker.signupUrl || onToggleCompare) && (
+        <div className="mt-auto grid gap-3 pt-6">
+          {broker.signupUrl && (
+            <div>
+              <a
+                href={broker.signupUrl}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--navy)] px-5 text-sm font-semibold text-[var(--white)] shadow-lg shadow-[#0b1f4b]/20 transition-transform hover:-translate-y-0.5"
+              >
+                {t('Open an account with {name}', { name: broker.name })}
+                <ExternalLink className="size-4" aria-hidden="true" />
+                <span className="sr-only">{t('(opens in a new tab)')}</span>
+              </a>
+              <p className="mt-2 text-center text-xs leading-snug text-faint">
+                {t('Partner link. TradeStep may be paid by {name} if you open an account. It costs you nothing extra.', { name: broker.name })}
+              </p>
+            </div>
+          )}
+          {onToggleCompare && (
           <button
             type="button"
             aria-pressed={selected}
@@ -127,6 +145,7 @@ export default function BrokerCard({ broker, selected, onToggleCompare }) {
             {selected ? <Check className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
             {t(selected ? 'Added to compare' : 'Add to compare')}
           </button>
+          )}
         </div>
       )}
     </article>

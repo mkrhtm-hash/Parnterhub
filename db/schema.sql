@@ -48,6 +48,8 @@ ALTER TABLE brokers ADD COLUMN IF NOT EXISTS logo text;
 ALTER TABLE brokers ADD COLUMN IF NOT EXISTS highlights jsonb NOT NULL DEFAULT '[]'::jsonb;
 -- Maximum leverage as the broker states it, e.g. 'Up to 1:500'. Empty hides the line.
 ALTER TABLE brokers ADD COLUMN IF NOT EXISTS leverage text NOT NULL DEFAULT '';
+-- TradeStep's partner link to the broker's own account opening page. Empty hides the button.
+ALTER TABLE brokers ADD COLUMN IF NOT EXISTS signup_url text;
 
 CREATE TABLE IF NOT EXISTS broker_licences (
   broker_id      text NOT NULL REFERENCES brokers (id) ON DELETE CASCADE,

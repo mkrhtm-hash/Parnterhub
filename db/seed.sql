@@ -520,3 +520,6 @@ ON CONFLICT DO NOTHING;
 -- and this runs last so re-running db:setup does not bring them back.
 DELETE FROM brokers WHERE id <> 'neomarkets';
 DELETE FROM regulators WHERE code = 'IBC' AND NOT EXISTS (SELECT 1 FROM broker_licences WHERE regulator_code = 'IBC');
+
+-- Neomarkets account opening page with TradeStep's partner id (added 1 Jan 2027).
+UPDATE brokers SET signup_url = 'https://client.marketsneo.com/en/registration/index?partner_id=901497' WHERE id = 'neomarkets';

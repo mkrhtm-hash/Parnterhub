@@ -26,6 +26,7 @@ export default route({
         commission: b.commission,
         support: b.support,
         verifyUrl: b.verify_url ?? undefined,
+        signupUrl: b.signup_url ?? undefined,
         platforms: b.platforms,
         instruments: b.instruments,
         availableIn: b.available_in,

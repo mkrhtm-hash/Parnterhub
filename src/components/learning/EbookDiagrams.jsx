@@ -425,7 +425,119 @@ const MoneyLoop = () => (
   />
 );
 
+
+/* ---------- Lesson diagrams (Learn2Trade sidebar lessons) ---------- */
+
+// Charts use real green and red, because on a price chart the colour itself carries the meaning.
+const up = '#16a34a';
+const down = '#dc2626';
+
+function RiskReward() {
+  return (
+    <Svg height={190} label="A buy trade with the entry in the middle, a stop loss 20 pips below and a target 40 pips above. The risk-to-reward ratio is 1:2.">
+      <rect x="120" y="20" width="200" height="80" rx="6" fill={up} fillOpacity="0.12" stroke={up} strokeOpacity="0.5" />
+      <rect x="120" y="100" width="200" height="40" rx="6" fill={down} fillOpacity="0.12" stroke={down} strokeOpacity="0.5" />
+      <path d="M120 100 H320" stroke={blue} strokeWidth="2.5" />
+      <T x={110} y={24} anchor="end" fill={up} weight={600}>Target</T>
+      <T x={110} y={104} anchor="end" fill={blue} weight={600}>Entry</T>
+      <T x={110} y={144} anchor="end" fill={down} weight={600}>Stop loss</T>
+      <T x={220} y={64} anchor="middle" fill={ink}>Reward: 40 pips</T>
+      <T x={220} y={125} anchor="middle" fill={ink}>Risk: 20 pips</T>
+      <T x={220} y={176} size={13} anchor="middle" fill={ink} weight={600}>Risk to reward = 1:2</T>
+    </Svg>
+  );
+}
+
+const candle = (x, open, close, high, low, w = 18) => {
+  const rising = close < open; // smaller y is a higher price
+  const top = Math.min(open, close);
+  const body = Math.max(Math.abs(open - close), 2);
+  const c = rising ? up : down;
+  return (
+    <g key={`${x}-${open}-${close}`}>
+      <path d={`M${x} ${high} V${low}`} stroke={c} strokeWidth="2" />
+      <rect x={x - w / 2} y={top} width={w} height={body} rx="2" fill={c} fillOpacity="0.9" />
+    </g>
+  );
+};
+
+function CandleAnatomy() {
+  const label = (x, y, text, anchor = 'start') => <T x={x} y={y} anchor={anchor}>{text}</T>;
+  return (
+    <Svg height={200} label="Two candles. On the rising candle the close is at the top of the body and the open at the bottom. On the falling candle the open is at the top and the close at the bottom. The wicks show the high and the low.">
+      {candle(110, 140, 60, 30, 175, 34)}
+      {candle(290, 60, 140, 30, 175, 34)}
+      {label(134, 34, 'High')}
+      {label(134, 64, 'Close price')}
+      {label(134, 144, 'Open price')}
+      {label(134, 178, 'Low')}
+      {label(314, 34, 'High')}
+      {label(314, 64, 'Open price')}
+      {label(314, 144, 'Close price')}
+      {label(314, 178, 'Low')}
+      <T x={110} y={16} anchor="middle" fill={up} weight={600}>Rising</T>
+      <T x={290} y={16} anchor="middle" fill={down} weight={600}>Falling</T>
+      <T x={62} y={104} anchor="end" size={11}>Body</T>
+      <path d="M66 100 H90" stroke={muted} strokeDasharray="3 3" />
+      <T x={242} y={44} anchor="end" size={11}>Wick</T>
+      <path d="M246 40 H286" stroke={muted} strokeDasharray="3 3" />
+    </Svg>
+  );
+}
+
+function CandlePatterns() {
+  const cell = (i, title, candles) => {
+    const x = (i % 3) * 133 + 4;
+    const y = Math.floor(i / 3) * 120 + 4;
+    return (
+      <g key={title} transform={`translate(${x} ${y})`}>
+        <rect width="125" height="112" rx="12" fill="none" stroke={line} />
+        {candles}
+        <T x={62.5} y={102} anchor="middle" fill={ink} weight={600} size={11}>{title}</T>
+      </g>
+    );
+  };
+  return (
+    <Svg height={248} label="Six candlestick patterns: doji, hammer, shooting star, bullish engulfing, bearish engulfing and morning star.">
+      {cell(0, 'Doji', [candle(62, 50, 51, 18, 82)])}
+      {cell(1, 'Hammer', [candle(62, 30, 22, 18, 82)])}
+      {cell(2, 'Shooting star', [candle(62, 74, 80, 18, 84)])}
+      {cell(3, 'Bullish engulfing', [candle(50, 40, 62, 34, 68), candle(76, 70, 28, 22, 76)])}
+      {cell(4, 'Bearish engulfing', [candle(50, 62, 40, 34, 68), candle(76, 30, 72, 24, 78)])}
+      {cell(5, 'Morning star', [candle(36, 22, 62, 18, 66, 14), candle(62, 70, 66, 62, 78, 14), candle(88, 62, 28, 24, 66, 14)])}
+    </Svg>
+  );
+}
+
+function Divergence() {
+  const panel = (x, title, price, indicator, warn) => (
+    <g>
+      <rect x={x} y="8" width="185" height="200" rx="14" fill="none" stroke={line} />
+      <T x={x + 92.5} y="30" size={13} fill={warn === 'bear' ? down : up} weight={600} anchor="middle">{title}</T>
+      <T x={x + 12} y="50" size={10}>Price</T>
+      <polyline points={price} fill="none" stroke={blue} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={`M${x + 10} 124 H${x + 175}`} stroke={line} />
+      <T x={x + 12} y="140" size={10}>Indicator (e.g. RSI)</T>
+      <polyline points={indicator} fill="none" stroke={muted} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+    </g>
+  );
+  return (
+    <Svg height={216} label="Two charts. Bearish divergence: the price makes a higher high while the indicator makes a lower high. Bullish divergence: the price makes a lower low while the indicator makes a higher low.">
+      {panel(8, 'Bearish divergence', '22,110 55,72 80,92 120,56 150,80 180,100', '22,196 55,152 80,176 120,166 150,184 180,196', 'bear')}
+      <path d="M63 72 L128 56" stroke={down} strokeDasharray="4 3" />
+      <path d="M63 152 L128 166" stroke={down} strokeDasharray="4 3" />
+      {panel(207, 'Bullish divergence', '221,60 254,96 279,78 319,110 349,86 379,64', '221,150 254,196 279,172 319,184 349,166 379,152', 'bull')}
+      <path d="M262 96 L327 110" stroke={up} strokeDasharray="4 3" />
+      <path d="M262 196 L327 184" stroke={up} strokeDasharray="4 3" />
+    </Svg>
+  );
+}
+
 export const diagrams = {
+  'risk-reward': RiskReward,
+  'candle-anatomy': CandleAnatomy,
+  'candle-patterns': CandlePatterns,
+  divergence: Divergence,
   'long-short': LongShort,
   quote: Quote,
   'pip-ladder': PipLadder,
@@ -452,7 +564,7 @@ export const diagrams = {
 export default function EbookDiagram({ name, caption }) {
   const Diagram = diagrams[name];
   if (!Diagram) return null;
-  const isSvg = ['long-short', 'quote', 'pip-ladder', 'leverage', 'margin-levels', 'costs', 'orders', 'gap', 'brand-entities'].includes(name);
+  const isSvg = ['long-short', 'quote', 'pip-ladder', 'leverage', 'margin-levels', 'costs', 'orders', 'gap', 'brand-entities', 'risk-reward', 'candle-anatomy', 'candle-patterns', 'divergence'].includes(name);
   return (
     <figure data-diagram={name} className="mt-6 break-inside-avoid">
       <div className={isSvg ? '-mx-2 rounded-2xl border border-line bg-[var(--glass)] px-1.5 py-2 sm:mx-0 sm:p-5' : ''}>

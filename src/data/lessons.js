@@ -1,0 +1,108 @@
+/**
+ * Short lessons in the Learn2Trade sidebar, written for TradeStep. Each one reads on a single page
+ * at /learning/<id>, using the same blocks as the eBooks (see src/data/ebooks.js).
+ * Worked examples use round, made-up numbers to show the arithmetic. They are not prices or forecasts.
+ */
+
+export const lessons = [
+  {
+    id: 'risk-management',
+    title: 'Risk management',
+    subtitle: 'How to decide what you could lose before you place a trade, and keep one bad trade from becoming a bad month.',
+    blocks: [
+      { h: 'Decide your risk before you trade' },
+      { p: 'Before you think about how much a trade could make, decide how much you are willing to lose on it. Many traders risk a small, fixed share of their account on each trade, often 1 to 2 percent. That keeps any single loss small enough to recover from.' },
+      { example: { title: 'Risking 1% of a $1,000 account', lines: ['Account balance: $1,000', 'Risk on this trade at 1%: $10', 'Stop loss: 20 pips from the entry', 'EUR/USD pays about $10 per pip for 1 lot', 'Size: $10 ÷ (20 pips × $10) = 0.05 lots'] } },
+      { note: 'The position size calculator under Tools does this sum for you.' },
+      { h: 'Know where you would get out' },
+      { p: 'A stop loss is an order that closes your trade if the price reaches a level you choose. Set it where your reason for the trade would be proven wrong, not at a random distance. Then size the trade so that reaching the stop costs only the amount you decided on.' },
+      { p: 'A stop loss is not a guarantee. When prices jump, for example over a weekend or after big news, your trade can close at a worse price than the stop. This is called slippage.' },
+      { h: 'Compare the risk with the possible reward' },
+      { p: 'The risk-to-reward ratio compares the distance to your stop loss with the distance to your target. With 1:2, you aim to make twice what you risk. You can then be wrong more often than right and still keep your account steady, but only if you follow the plan.' },
+      { diagram: 'risk-reward', caption: 'A trade that risks 20 pips to aim for 40 pips has a risk-to-reward ratio of 1:2.' },
+      { h: 'Losing streaks happen' },
+      { p: 'Even a careful plan has runs of losses. The size of each loss decides whether a streak is a setback or the end of the account.' },
+      { example: { title: 'Ten losses in a row', lines: ['Risking 1% each time: the account falls about 10%', 'Risking 10% each time: the account falls about 65%', 'After a 65% fall you need a gain of almost 190% to get back to where you started'] } },
+      { h: 'Leverage makes every number bigger' },
+      { p: 'Leverage lets you open a large position with a small deposit. It does not change how much the market moves, but it makes every move count for more in your account, both gains and losses. Use your position size, not the maximum leverage, to decide your risk.' },
+      { h: 'A short checklist before every trade' },
+      { list: ['I know the exact price where I would get out.', 'The loss at that price is an amount I accept.', 'I checked the economic calendar for big news.', 'I am not trading to win back a recent loss.', 'I will write the trade down, win or lose.'] },
+      { warn: 'CFDs are complex and most retail accounts lose money trading them. Only trade with money you can afford to lose.' },
+    ],
+  },
+  {
+    id: 'candlestick-patterns',
+    title: 'Candlestick patterns',
+    subtitle: 'How to read a candle, and the common shapes traders watch for.',
+    blocks: [
+      { h: 'How to read a candle' },
+      { p: 'A candlestick chart shows four prices for each period, such as one hour or one day: the open, the high, the low and the close. The thick part is the body, between the open and the close. The thin lines, called wicks or shadows, show how far the price reached above and below the body.' },
+      { diagram: 'candle-anatomy', caption: 'A rising candle closes above its open. A falling candle closes below its open.' },
+      { p: 'A long body shows that one side was in control for the whole period. Long wicks show that the price moved a long way and was then pushed back.' },
+      { h: 'Common patterns' },
+      { diagram: 'candle-patterns', caption: 'Six patterns traders often look for. Colours show rising and falling candles.' },
+      { list: ['Doji: the open and close are almost the same. Buyers and sellers were balanced, which can come before a change of direction.', 'Hammer: a small body near the top and a long lower wick, after a fall. Sellers pushed the price down, but buyers pushed it back up.', 'Shooting star: a small body near the bottom and a long upper wick, after a rise. Buyers pushed up, but sellers pushed it back down.', 'Bullish engulfing: a rising candle whose body covers the whole body of the falling candle before it.', 'Bearish engulfing: a falling candle whose body covers the whole body of the rising candle before it.', 'Morning star: a fall, a small candle, then a strong rise. It can mark the end of a fall.'] },
+      { h: 'Use patterns with care' },
+      { list: ['Context matters. A hammer at a level where the price has turned before means more than one in the middle of nowhere.', 'Wait for the candle to close. A pattern can disappear in the last minutes of the period.', 'Longer time frames, such as daily candles, tend to give fewer false signals than one-minute candles.', 'No pattern works every time. Always use a stop loss.'] },
+      { warn: 'Patterns describe what the price has done. They do not tell you what it will do next.' },
+    ],
+  },
+  {
+    id: 'divergences',
+    title: 'Divergences',
+    subtitle: 'When the price and a momentum indicator disagree, and what that can tell you.',
+    blocks: [
+      { h: 'What a divergence is' },
+      { p: 'A divergence happens when the price and a momentum indicator, such as the RSI or the MACD, move in different directions. The indicator measures how strongly the price is moving. If the price keeps making new highs but with less strength each time, the move may be running out of energy.' },
+      { h: 'Bearish divergence' },
+      { p: 'The price makes a higher high, but the indicator makes a lower high. Buyers pushed the price further, but with less force. Traders read this as a warning that a rise may slow down or turn.' },
+      { h: 'Bullish divergence' },
+      { p: 'The price makes a lower low, but the indicator makes a higher low. Sellers pushed the price lower, but with less force. Traders read this as a warning that a fall may slow down or turn.' },
+      { diagram: 'divergence', caption: 'Left: the price rises while the indicator falls. Right: the price falls while the indicator rises.' },
+      { h: 'Hidden divergence' },
+      { p: 'A hidden divergence is the opposite shape. In a rising market, the price makes a higher low while the indicator makes a lower low. Some traders read it as a sign that the existing trend may carry on.' },
+      { h: 'The limits of divergence' },
+      { list: ['A divergence can last a long time while the price keeps going the same way.', 'It shows weakening momentum, not an exact turning point.', 'Many traders wait for the price itself to confirm a turn, for example by breaking a recent low or high.', 'Compare highs with highs and lows with lows, on the same time frame.'] },
+      { warn: 'Indicators are calculated from past prices. They can help you understand a move, but they cannot predict one.' },
+    ],
+  },
+];
+
+export const findLesson = (id) => lessons.find((lesson) => lesson.id === id);
+
+/** Plain-English meanings, in alphabetical order. */
+export const glossary = [
+  { term: 'Ask', meaning: 'The price at which you can buy. It is slightly higher than the bid.' },
+  { term: 'Base currency', meaning: 'The first currency in a pair. In EUR/USD, the euro is the base currency.' },
+  { term: 'Bid', meaning: 'The price at which you can sell. It is slightly lower than the ask.' },
+  { term: 'Candlestick', meaning: 'A chart shape showing the open, high, low and close for one period.' },
+  { term: 'CFD', meaning: 'Contract for difference: an agreement to exchange the change in a price, without owning the asset.' },
+  { term: 'Demo account', meaning: 'A practice account with pretend money and real prices.' },
+  { term: 'Divergence', meaning: 'When the price and a momentum indicator move in different directions.' },
+  { term: 'Drawdown', meaning: 'How far an account has fallen from its highest point, usually shown as a percentage.' },
+  { term: 'Economic calendar', meaning: 'A list of upcoming reports and announcements that can move prices.' },
+  { term: 'Equity', meaning: 'Your balance plus or minus the profit or loss on your open trades.' },
+  { term: 'Free margin', meaning: 'The part of your equity not being used as margin, available for new trades.' },
+  { term: 'Leverage', meaning: 'Trading a position larger than your deposit. It makes gains and losses bigger.' },
+  { term: 'Limit order', meaning: 'An order to buy or sell at a better price than the current one.' },
+  { term: 'Long', meaning: 'A buy position. It gains if the price rises.' },
+  { term: 'Lot', meaning: 'A standard trade size. One lot of a currency pair is usually 100,000 units of the base currency.' },
+  { term: 'Margin', meaning: 'The deposit your broker holds to keep a leveraged position open.' },
+  { term: 'Margin call', meaning: 'A warning that your equity is getting too low to support your open trades.' },
+  { term: 'Margin level', meaning: 'Equity divided by used margin, shown as a percentage.' },
+  { term: 'Moving average', meaning: 'The average price over a set number of periods, drawn as a line to smooth out the noise.' },
+  { term: 'Negative balance protection', meaning: 'A rule at some brokers that stops your account going below zero.' },
+  { term: 'Pip', meaning: 'A small unit of price movement. For most currency pairs it is the fourth decimal place, 0.0001.' },
+  { term: 'Quote currency', meaning: 'The second currency in a pair. In EUR/USD, the US dollar is the quote currency.' },
+  { term: 'Resistance', meaning: 'A price level where rises have stalled before.' },
+  { term: 'RSI', meaning: 'Relative Strength Index: a momentum indicator from 0 to 100.' },
+  { term: 'Short', meaning: 'A sell position. It gains if the price falls.' },
+  { term: 'Slippage', meaning: 'When an order fills at a different price from the one you asked for, usually in fast markets.' },
+  { term: 'Spread', meaning: 'The gap between the bid and the ask. It is one of the costs of trading.' },
+  { term: 'Stop loss', meaning: 'An order that closes a trade at a chosen price to limit a loss.' },
+  { term: 'Stop out', meaning: 'When the broker closes your trades automatically because your margin level fell too low.' },
+  { term: 'Support', meaning: 'A price level where falls have stalled before.' },
+  { term: 'Swap', meaning: 'A small charge or credit for keeping a position open overnight.' },
+  { term: 'Take profit', meaning: 'An order that closes a trade at a chosen price to lock in a gain.' },
+  { term: 'Volatility', meaning: 'How much and how quickly a price moves.' },
+];

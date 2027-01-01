@@ -3,10 +3,13 @@ import { LoaderCircle, LogOut } from 'lucide-react';
 import { useClient } from '../../context/ClientContext';
 import { useT } from '../../i18n/I18nContext';
 import { academyGroups } from './nav';
+import { LearningNav, StartTrading } from '../learning/LearningNav';
 
 function Sidebar() {
   const t = useT();
   const { data, signOut } = useClient();
+  // On Learn2Trade pages the sidebar becomes the learning menu, with the Start trading card under it.
+  const learning = useLocation().pathname.startsWith('/learning');
   return (
     <aside className="hidden xl:block">
       <nav aria-label={t('Academy')} className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-3xl border border-line bg-[var(--glass)] p-3">
@@ -15,7 +18,13 @@ function Sidebar() {
             {t('Hello, {name}', { name: data.client.name.split(' ')[0] })}
           </p>
         )}
-        {academyGroups.map((group) => (
+        {learning && (
+          <div className="mt-3 grid gap-4">
+            <StartTrading compact />
+            <LearningNav />
+          </div>
+        )}
+        {!learning && academyGroups.map((group) => (
           <div key={group.title} className="mt-3 first:mt-1">
             <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{t(group.title)}</p>
             <ul className="grid gap-0.5">

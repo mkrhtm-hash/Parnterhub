@@ -8,7 +8,7 @@ import { useCompliance } from '../context/SiteDataContext';
 import { findEbook } from '../data/ebooks';
 import EbookDiagram from '../components/learning/EbookDiagrams';
 
-function Block({ block }) {
+export function Block({ block }) {
   const { t } = useI18n();
   if (block.diagram) return <EbookDiagram name={block.diagram} caption={block.caption} />;
   if (block.h) return <h3 className="mt-7 text-lg font-semibold">{block.h}</h3>;

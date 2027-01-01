@@ -1,24 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import { Navigate, NavLink, useParams } from 'react-router-dom';
-import { BookOpen, CalendarDays, ChartCandlestick, Check, Clock, Download, PlayCircle, Presentation, SearchX, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
+import { BookOpen, CalendarDays, ChartCandlestick, Check, ChevronDown, Clock, Download, PlayCircle, Presentation, Search, SearchX, X } from 'lucide-react';
 import Button from '../components/ui/Button';
 import OpinionForm from '../components/learning/OpinionForm';
 import LearningPathway from '../components/learning/LearningPathway';
 import Book from './Book';
+import { Block } from './Ebook';
+import Calculators from '../components/learning/Calculators';
+import MarketWidget from '../components/learning/MarketWidget';
+import { findLesson, glossary } from '../data/lessons';
+import { learningGroups, LearningNav, StartTrading } from '../components/learning/LearningNav';
 import { IconTile, PageHeader, Reveal } from '../components/ui/Primitives';
 import { expertSessions } from '../../shared/expertSessions';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useCompliance, useSiteData } from '../context/SiteDataContext';
 import { useI18n } from '../i18n/I18nContext';
 
-const sections = [
-  { slug: 'start-here', label: 'Start here' },
-  { slug: 'videos', label: 'Videos', kind: 'video' },
-  { slug: 'ebooks', label: 'eBook', kind: 'ebook' },
-  { slug: 'webinars', label: 'Webinar', kind: 'webinar' },
-  { slug: 'market-expert', label: 'Book with Market Expert' },
-  { slug: 'your-opinion', label: 'Your Opinion' },
-];
+const sections = learningGroups.flatMap((g) => g.items).filter((i) => i.slug);
 
 const kinds = {
   video: { label: 'Video', Icon: PlayCircle, tone: 'blue' },
@@ -194,6 +192,61 @@ function LessonCard({ item, onPlay }) {
   );
 }
 
+function Lesson({ id }) {
+  const { tr } = useI18n();
+  const lesson = useMemo(() => tr(findLesson(id)), [tr, id]);
+  return (
+    <article className="glass p-6 md:p-10">
+      <h2 className="text-2xl font-semibold md:text-3xl">{lesson.title}</h2>
+      <p className="mt-2 leading-relaxed text-muted">{lesson.subtitle}</p>
+      <div className="max-w-3xl">
+        {lesson.blocks.map((block, i) => <Block key={i} block={block} />)}
+      </div>
+    </article>
+  );
+}
+
+function Glossary() {
+  const { t, tr } = useI18n();
+  const entries = useMemo(() => tr(glossary), [tr]);
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLowerCase();
+  const shown = q ? entries.filter((e) => `${e.term} ${e.meaning}`.toLowerCase().includes(q)) : entries;
+  return (
+    <div className="glass p-6 md:p-8">
+      <h2 className="text-2xl font-semibold">{t('Glossary')}</h2>
+      <p className="mt-1 text-sm text-muted">{t('Trading words explained in plain language.')}</p>
+      <label className="relative mt-5 block max-w-md">
+        <span className="sr-only">{t('Search the glossary')}</span>
+        <Search className="pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-faint" aria-hidden="true" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Search, for example margin')} className="field !ps-9" />
+      </label>
+      {shown.length === 0 ? (
+        <p className="mt-6 text-sm text-muted">{t('No matching words.')}</p>
+      ) : (
+        <dl className="mt-6 grid gap-x-8 md:grid-cols-2">
+          {shown.map((e) => (
+            <div key={e.term} className="border-t border-line py-3.5">
+              <dt className="font-semibold">{e.term}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-muted">{e.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  );
+}
+
+function SectionTitle({ title, intro }) {
+  const { t } = useI18n();
+  return (
+    <div className="mb-5">
+      <h2 className="text-2xl font-semibold">{t(title)}</h2>
+      {intro && <p className="mt-1 text-sm leading-relaxed text-muted">{t(intro)}</p>}
+    </div>
+  );
+}
+
 export default function Learning() {
   const { learning } = useSiteData().data;
   const { notAdvice } = useCompliance();
@@ -202,6 +255,9 @@ export default function Learning() {
   const { t } = useI18n();
   usePageMeta(section ? `${t(section.label)} | ${t('Learn2Trade')}` : 'Learn2Trade', 'A step-by-step learning pathway with videos, ebooks and webinars on brokers, CFDs, leverage and trading costs, plus one-to-one sessions with a market expert.');
   const [video, setVideo] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => setMenuOpen(false), [pathname]);
 
   if (!section) return <Navigate to="/learning/start-here" replace />;
   const shown = learning.filter((item) => item.kind === section.kind);
@@ -215,21 +271,38 @@ export default function Learning() {
       />
 
       <section className="shell">
-        <nav aria-label={t('Learning sections')} className="grid max-w-5xl grid-cols-2 gap-1 rounded-2xl border border-line bg-[var(--glass)] p-1.5 sm:grid-cols-3 lg:grid-cols-6">
-          {sections.map(({ slug: to, label }) => (
-            <NavLink
-              key={to}
-              to={`/learning/${to}`}
-              className={({ isActive }) => `flex min-h-11 items-center justify-center rounded-xl px-2 py-1.5 text-center text-sm leading-tight font-semibold transition-colors ${isActive ? 'bg-brand text-on-accent' : 'text-muted hover:text-ink'}`}
-            >
-              {t(label)}
-            </NavLink>
-          ))}
-        </nav>
+        {/* From xl up, the site's left sidebar shows these learning tools. Below that, they open from this menu. */}
+        <div className="mb-6 xl:hidden">
+          <button type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)} className="glass flex min-h-12 w-full items-center justify-between gap-3 px-4 text-sm font-semibold">
+            <span className="flex items-center gap-2.5"><section.Icon className="size-[1.125rem] text-blue" aria-hidden="true" />{t(section.label)}</span>
+            <span className="flex items-center gap-1.5 text-muted">{t('Menu')}<ChevronDown className={`size-4 transition-transform ${menuOpen ? 'rotate-180' : ''}`} aria-hidden="true" /></span>
+          </button>
+          {menuOpen && <div className="glass mt-2 p-3"><LearningNav onNavigate={() => setMenuOpen(false)} /></div>}
+        </div>
 
-        <div className="mt-6">
-          {slug === 'start-here' ? (
+        <div>
+          <div className="min-w-0">
+            {slug === 'start-here' ? (
             <LearningPathway />
+          ) : section.lesson ? (
+            <Lesson id={slug} />
+          ) : slug === 'glossary' ? (
+            <Glossary />
+          ) : slug === 'calculators' ? (
+            <>
+              <SectionTitle title="Calculators" intro="Work out position size, pip value, margin and profit or loss before you trade." />
+              <Calculators />
+            </>
+          ) : slug === 'live-charts' ? (
+            <>
+              <SectionTitle title="Live charts" intro="Follow gold, currencies and indices on a live chart. Use the symbol search to change the market." />
+              <MarketWidget kind="chart" />
+            </>
+          ) : slug === 'economic-calendar' ? (
+            <>
+              <SectionTitle title="Economic calendar" intro="Upcoming reports and announcements that can move prices. Check it before you trade." />
+              <MarketWidget kind="calendar" />
+            </>
           ) : slug === 'market-expert' ? (
             <>
               <ExpertIntro />
@@ -252,9 +325,9 @@ export default function Learning() {
               ))}
             </div>
           )}
-        </div>
 
         <p className="mt-6 text-xs leading-relaxed text-faint">{notAdvice}</p>
+        <div className="mt-8 xl:hidden"><StartTrading /></div>
 
         {slug !== 'market-expert' && <Reveal className="glass mt-10 flex flex-col items-center gap-5 p-7 text-center md:p-10">
           <div>
@@ -266,6 +339,8 @@ export default function Learning() {
             {t('Book a call')}
           </Button>
         </Reveal>}
+          </div>
+        </div>
       </section>
 
       {video && <VideoDialog video={video} onClose={() => setVideo(null)} />}

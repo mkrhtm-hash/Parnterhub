@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
-import { BookOpen, CalendarDays, ChartCandlestick, Check, ChevronDown, Clock, Download, PlayCircle, Presentation, Search, SearchX, X } from 'lucide-react';
+import { BookOpen, CalendarDays, ChartCandlestick, Check, ChevronDown, Clock, Download, PlayCircle, Presentation, SearchX, X } from 'lucide-react';
 import Button from '../components/ui/Button';
 import OpinionForm from '../components/learning/OpinionForm';
 import LearningPathway from '../components/learning/LearningPathway';
@@ -8,7 +8,9 @@ import Book from './Book';
 import { Block } from './Ebook';
 import Calculators from '../components/learning/Calculators';
 import MarketWidget from '../components/learning/MarketWidget';
-import { findLesson, glossary } from '../data/lessons';
+import { findLesson } from '../data/lessons';
+import { findCourse } from '../data/courses';
+import { CourseLesson, CoursesView, DivergenceLesson, GlossaryView, SectionedLesson } from '../components/learning/LessonViews';
 import { learningGroups, LearningNav, StartTrading } from '../components/learning/LearningNav';
 import { IconTile, PageHeader, Reveal } from '../components/ui/Primitives';
 import { expertSessions } from '../../shared/expertSessions';
@@ -192,51 +194,6 @@ function LessonCard({ item, onPlay }) {
   );
 }
 
-function Lesson({ id }) {
-  const { tr } = useI18n();
-  const lesson = useMemo(() => tr(findLesson(id)), [tr, id]);
-  return (
-    <article className="glass p-6 md:p-10">
-      <h2 className="text-2xl font-semibold md:text-3xl">{lesson.title}</h2>
-      <p className="mt-2 leading-relaxed text-muted">{lesson.subtitle}</p>
-      <div className="max-w-3xl">
-        {lesson.blocks.map((block, i) => <Block key={i} block={block} />)}
-      </div>
-    </article>
-  );
-}
-
-function Glossary() {
-  const { t, tr } = useI18n();
-  const entries = useMemo(() => tr(glossary), [tr]);
-  const [query, setQuery] = useState('');
-  const q = query.trim().toLowerCase();
-  const shown = q ? entries.filter((e) => `${e.term} ${e.meaning}`.toLowerCase().includes(q)) : entries;
-  return (
-    <div className="glass p-6 md:p-8">
-      <h2 className="text-2xl font-semibold">{t('Glossary')}</h2>
-      <p className="mt-1 text-sm text-muted">{t('Trading words explained in plain language.')}</p>
-      <label className="relative mt-5 block max-w-md">
-        <span className="sr-only">{t('Search the glossary')}</span>
-        <Search className="pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-faint" aria-hidden="true" />
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Search, for example margin')} className="field !ps-9" />
-      </label>
-      {shown.length === 0 ? (
-        <p className="mt-6 text-sm text-muted">{t('No matching words.')}</p>
-      ) : (
-        <dl className="mt-6 grid gap-x-8 md:grid-cols-2">
-          {shown.map((e) => (
-            <div key={e.term} className="border-t border-line py-3.5">
-              <dt className="font-semibold">{e.term}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-muted">{e.meaning}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-    </div>
-  );
-}
-
 function SectionTitle({ title, intro }) {
   const { t } = useI18n();
   return (
@@ -250,9 +207,10 @@ function SectionTitle({ title, intro }) {
 export default function Learning() {
   const { learning } = useSiteData().data;
   const { notAdvice } = useCompliance();
-  const { section: slug } = useParams();
+  const { section: slug, item } = useParams();
   const section = sections.find((s) => s.slug === slug);
-  const { t } = useI18n();
+  const { t, tr } = useI18n();
+  const lesson = useMemo(() => (section?.lesson ? tr(findLesson(section.slug)) : null), [tr, section]);
   usePageMeta(section ? `${t(section.label)} | ${t('Learn2Trade')}` : 'Learn2Trade', 'A step-by-step learning pathway with videos, ebooks and webinars on brokers, CFDs, leverage and trading costs, plus one-to-one sessions with a market expert.');
   const [video, setVideo] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -260,6 +218,8 @@ export default function Learning() {
   useEffect(() => setMenuOpen(false), [pathname]);
 
   if (!section) return <Navigate to="/learning/start-here" replace />;
+  if (item && slug !== 'courses') return <Navigate to={`/learning/${slug}`} replace />;
+  if (item && !findCourse(item)) return <Navigate to="/learning/courses" replace />;
   const shown = learning.filter((item) => item.kind === section.kind);
 
   return (
@@ -284,10 +244,14 @@ export default function Learning() {
           <div className="min-w-0">
             {slug === 'start-here' ? (
             <LearningPathway />
-          ) : section.lesson ? (
-            <Lesson id={slug} />
+          ) : slug === 'courses' ? (
+            item ? <CourseLesson id={item} /> : <CoursesView Icon={section.Icon} />
+          ) : lesson?.cards ? (
+            <DivergenceLesson lesson={lesson} Icon={section.Icon} />
+          ) : lesson ? (
+            <SectionedLesson lesson={lesson} Icon={section.Icon} />
           ) : slug === 'glossary' ? (
-            <Glossary />
+            <GlossaryView Icon={section.Icon} />
           ) : slug === 'calculators' ? (
             <>
               <SectionTitle title="Calculators" intro="Work out position size, pip value, margin and profit or loss before you trade." />

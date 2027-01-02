@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import {
   Activity, BookA, BookOpen, Calculator, CalendarDays, ChartCandlestick, ChartLine, Compass, ExternalLink,
-  LayoutDashboard, MessageCircle, MessageSquareText, PlayCircle, Presentation, ShieldCheck, UserRound,
+  GraduationCap, LayoutDashboard, MessageCircle, MessageSquareText, PlayCircle, Presentation, ShieldCheck, UserRound,
 } from 'lucide-react';
 import { useSiteData } from '../../context/SiteDataContext';
 import { useT } from '../../i18n/I18nContext';
@@ -12,6 +12,7 @@ export const learningGroups = [
     label: 'Learn',
     items: [
       { slug: 'start-here', label: 'Start here', Icon: Compass },
+      { slug: 'courses', label: 'Courses', Icon: GraduationCap },
       { slug: 'videos', label: 'Videos', kind: 'video', Icon: PlayCircle },
       { slug: 'ebooks', label: 'eBook', kind: 'ebook', Icon: BookOpen },
       { slug: 'webinars', label: 'Webinar', kind: 'webinar', Icon: Presentation },

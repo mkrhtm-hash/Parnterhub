@@ -1,5 +1,5 @@
 import { Children, cloneElement, isValidElement } from 'react';
-import { ArrowRight, Check, FileText, Home, IdCard, PiggyBank, Receipt, Wallet, X } from 'lucide-react';
+import { ArrowRight, Check, FileText, Home, IdCard, Receipt, Umbrella, Wallet, X } from 'lucide-react';
 import { useT } from '../../i18n/I18nContext';
 
 /** Translates the words inside a text element, including <tspan> parts. Numbers and symbols pass through unchanged. */
@@ -378,7 +378,7 @@ const MoneyBuckets = () => (
   <Cards
     cards={[
       { Icon: Receipt, title: 'Bills and essentials', text: 'Rent, food, school fees, loan payments.', tone: 'red', tag: 'Never' },
-      { Icon: PiggyBank, title: 'Emergency savings', text: 'Money you would need if something went wrong.', tone: 'red', tag: 'Never' },
+      { Icon: Umbrella, title: 'Emergency savings', text: 'Money you would need if something went wrong.', tone: 'red', tag: 'Never' },
       { Icon: Wallet, title: 'Money you can afford to lose', text: 'Losing all of it would not change your life.', tone: 'green', tag: 'Only this' },
     ]}
   />

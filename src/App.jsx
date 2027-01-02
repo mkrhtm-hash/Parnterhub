@@ -45,7 +45,7 @@ export default function App() {
           <Route path="partners" element={<DataGate><BrokerPartners /></DataGate>} />
           <Route path="partner-with-us" element={<PartnerWithUs />} />
           <Route path="learning" element={<Navigate to="/learning/start-here" replace />} />
-          <Route path="learning/:section" element={<DataGate><Learning /></DataGate>} />
+          <Route path="learning/:section/:item?" element={<DataGate><Learning /></DataGate>} />
           <Route path="learning/ebooks/:bookId/:page?" element={<Ebook />} />
           <Route path="how2sell" element={<HowToSell />} />
           <Route path="about" element={<DataGate><About /></DataGate>} />
